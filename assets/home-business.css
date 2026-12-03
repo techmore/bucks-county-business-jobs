@@ -255,6 +255,10 @@
   font-size: 0.85rem;
 }
 
+.business-kitchen + .business-kitchen {
+  margin-top: 14px;
+}
+
 .business-steps {
   margin: 0 0 22px;
   padding-left: 1.5rem;
