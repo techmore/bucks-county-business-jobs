@@ -7,13 +7,15 @@
     bread: { price: 24, unitsPerSession: 32, sessions: 4, unitCost: 6, monthlyOverhead: 150, hoursPerSession: 12, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 },
     dinner: { price: 42, unitsPerSession: 18, sessions: 4, unitCost: 16, monthlyOverhead: 150, hoursPerSession: 7, ownerHourlyRate: 25, rentalPerHour: 25, rentedHoursPerSession: 4 },
     sandwich: { price: 8, unitsPerSession: 47, sessions: 8, unitCost: 4.13, monthlyOverhead: 150, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 4 },
-    route: { price: 9, unitsPerSession: 28, unsoldPerSession: 4, sessions: 12, unitCost: 4.75, monthlyOverhead: 250, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 3 },
+    route: { price: 9, unitsPerSession: 28, unsoldPerSession: 2, sessions: 8, unitCost: 4.75, monthlyOverhead: 250, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 3 },
     hosting: { price: 99, unitsPerSession: 1, sessions: 31, unitCost: 12, monthlyOverhead: 80, hoursPerSession: 2, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 },
     website: { price: 300, unitsPerSession: 1, sessions: 10, unitCost: 12, monthlyOverhead: 80, hoursPerSession: 3, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 }
   };
   const whole = new Intl.NumberFormat("en-US");
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
   const hourly = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const startingTarget = (offer) => offer === "route" ? 2000 : Number(form.elements.target.defaultValue);
+  let activePreset = form.elements.preset.value;
   const resultFields = results.querySelectorAll("[data-result]");
   const unitFields = new Set(["monthlyUnits", "monthlyUnsold", "requiredPerSession", "breakEvenUnits", "afterLaborBreakEvenUnits"]);
 
@@ -63,14 +65,20 @@
   }
 
   form.addEventListener("input", ({ target }) => {
-    if (target.name === "preset") applyPreset(target.value);
+    if (target.name === "preset") {
+      if (form.elements.target.valueAsNumber === startingTarget(activePreset)) {
+        form.elements.target.value = startingTarget(target.value);
+      }
+      activePreset = target.value;
+      applyPreset(activePreset);
+    }
     render();
   });
   form.addEventListener("submit", (event) => event.preventDefault());
   form.addEventListener("reset", (event) => {
     event.preventDefault();
-    form.elements.target.value = form.elements.target.defaultValue;
-    applyPreset(form.elements.preset.value);
+    form.elements.target.value = startingTarget(activePreset);
+    applyPreset(activePreset);
     render();
   });
   render();

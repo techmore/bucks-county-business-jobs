@@ -76,6 +76,12 @@ assert.equal(BusinessModel.calculate({ ...route, unitCost: 3.5 }).cashRemaining,
 assert.equal(BusinessModel.calculate({ ...route, unitsPerSession: 24, unsoldPerSession: 8 }).cashRemaining, -346);
 assert.throws(() => BusinessModel.calculate({ ...route, unsoldPerSession: -1 }), /Unsold units/);
 
+const starterRoute = BusinessModel.calculate({ ...route, target: 2000, sessions: 8, unsoldPerSession: 2 });
+assert.equal(starterRoute.revenue, 2016);
+assert.equal(starterRoute.requiredPerSession, 28);
+assert.equal(starterRoute.cashRemaining, 50);
+assert.equal(BusinessModel.calculate({ ...route, sessions: 8, unsoldPerSession: 2, unitCost: 3.5 }).cashRemaining, 350);
+
 const hosting = BusinessModel.calculate({ ...bread, price: 99, sessions: 31, unitCost: 12,
   unitsPerSession: 1, hoursPerSession: 2, monthlyOverhead: 80 });
 assert.equal(hosting.requiredUnits, 31);
