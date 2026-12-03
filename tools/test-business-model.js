@@ -82,6 +82,14 @@ assert.equal(starterRoute.requiredPerSession, 28);
 assert.equal(starterRoute.cashRemaining, 50);
 assert.equal(BusinessModel.calculate({ ...route, sessions: 8, unsoldPerSession: 2, unitCost: 3.5 }).cashRemaining, 350);
 
+const hashbrownCombo = BusinessModel.calculate({ ...route, target: 2000, price: 10, sessions: 8,
+  unitsPerSession: 25, unsoldPerSession: 2, unitCost: 3.75 });
+assert.equal(hashbrownCombo.revenue, 2000);
+assert.equal(hashbrownCombo.requiredPerSession, 25);
+assert.equal(hashbrownCombo.cashCosts, 1636);
+assert.equal(hashbrownCombo.cashRemaining, 364);
+assert.equal(hashbrownCombo.monthlyUnsold, 16);
+
 const hosting = BusinessModel.calculate({ ...bread, price: 99, sessions: 31, unitCost: 12,
   unitsPerSession: 1, hoursPerSession: 2, monthlyOverhead: 80 });
 assert.equal(hosting.requiredUnits, 31);
