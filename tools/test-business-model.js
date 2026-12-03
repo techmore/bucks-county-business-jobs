@@ -97,6 +97,7 @@ assert.equal(valueBreakfast.revenue, 2012.64);
 assert.equal(valueBreakfast.requiredPerSession, 42);
 assert.equal(valueBreakfast.cashRemaining, 257.84);
 assert.equal(BusinessModel.calculate({ ...valueBreakfastInputs, unitCost: 3.09 }).cashRemaining, 123.68);
+assert.equal(BusinessModel.calculate({ ...valueBreakfastInputs, unitCost: 3.04 }).cashRemaining, 140.88);
 
 const hosting = BusinessModel.calculate({ ...bread, price: 99, sessions: 31, unitCost: 12,
   unitsPerSession: 1, hoursPerSession: 2, monthlyOverhead: 80 });
