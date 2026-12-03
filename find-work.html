@@ -27,10 +27,16 @@
       <p class="eyebrow">Find work near me</p>
       <h1>Find local work.</h1>
       <p class="lead">Search near your ZIP for employers with hiring signals, careers pages, and other places worth contacting.</p>
+      <div class="actions" aria-label="Ways to find work">
+        <a class="button" href="#employer-sources">Browse employer postings</a>
+        <a class="button ghost" href="#public-job-boards">Job boards and training</a>
+      </div>
       <div class="actions" aria-label="Quick hiring searches">
-        <a class="button secondary" href="find-work.html?zip=18947&amp;r=10&amp;evidence=strong&amp;sort=evidence#local-search">Pipersville hiring signals</a>
-        <a class="button secondary" href="find-work.html?zip=18942&amp;r=10&amp;evidence=strong&amp;sort=evidence#local-search">Ottsville hiring signals</a>
-        <a class="button secondary" href="find-work.html?zip=18901&amp;r=10&amp;evidence=strong&amp;sort=evidence#local-search">Doylestown hiring signals</a>
+        <a class="button secondary" href="find-work.html?zip=18947&amp;r=10&amp;evidence=strong&amp;freshness=30&amp;sort=evidence#local-search">Pipersville hiring signals</a>
+        <a class="button secondary" href="find-work.html?zip=18942&amp;r=10&amp;evidence=strong&amp;freshness=30&amp;sort=evidence#local-search">Ottsville hiring signals</a>
+        <a class="button secondary" href="find-work.html?zip=18917&amp;r=10&amp;evidence=strong&amp;freshness=30&amp;sort=evidence#local-search">Dublin hiring signals</a>
+        <a class="button secondary" href="find-work.html?zip=18951&amp;r=10&amp;evidence=strong&amp;freshness=30&amp;sort=evidence#local-search">Quakertown hiring signals</a>
+        <a class="button secondary" href="find-work.html?zip=18901&amp;r=10&amp;evidence=strong&amp;freshness=30&amp;sort=evidence#local-search">Doylestown hiring signals</a>
       </div>
     </section>
 
@@ -82,6 +88,15 @@
               <option value="online">All online leads and established employers</option>
             </select>
           </label>
+          <label>
+            <span class="eyebrow">Website checked</span>
+            <select data-path="freshness">
+              <option value="any">Any date</option>
+              <option value="14">Within 14 days</option>
+              <option value="30">Within 30 days</option>
+              <option value="90">Within 90 days</option>
+            </select>
+          </label>
           <label class="check"><input type="checkbox" data-path="fast"> Only industries that usually hire fast</label>
         </div>
       </form>
@@ -110,32 +125,108 @@
       <p style="text-align:center;margin-top:16px;"><button class="button secondary" type="button" data-path="more" hidden>Show more</button></p>
     </section>
 
-    <section class="section" aria-labelledby="employer-sources">
+    <section class="section" id="employer-sources" aria-labelledby="employer-heading">
       <div class="section-head">
-        <div><h2 id="employer-sources">Jobs to check directly</h2></div>
-        <p>These employer pages described the roles below when reviewed on <time datetime="2026-12-03">December 3, 2026</time>. Check the posting before you apply.</p>
+        <div><h2 id="employer-heading">Employer postings</h2></div>
+        <p>These employer pages listed the roles below when checked on <time datetime="2026-12-03">December 3, 2026</time>. Open the employer’s posting for current availability and application instructions.</p>
       </div>
-      <div class="card-grid">
+      <div class="card-grid" id="local-employer-postings">
         <article class="company-card">
           <p class="eyebrow">Ottsville · Skilled trades</p>
-          <h3>Plumbing installation apprentice</h3>
-          <p>Cooper Mechanical accepts qualified applications and looks for plumbing or related trade experience.</p>
-          <a class="button secondary" href="https://coopermech.com/employment-opportunities/">Visit Cooper Mechanical</a>
+          <h3>Cooper Mechanical</h3>
+          <p>Plumbing installation apprentice. The employer looks for plumbing or related trade experience.</p>
+          <a class="button secondary" href="https://coopermech.com/employment-opportunities/">View Cooper Mechanical roles</a>
         </article>
         <article class="company-card">
           <p class="eyebrow">Quakertown · Home care</p>
-          <h3>In-home caregiver</h3>
-          <p>The Quakertown Comfort Keepers office advertises caregiver jobs and links to its application.</p>
-          <a class="button secondary" href="https://www.comfortkeepers.com/offices/pennsylvania/quakertown/resources/resources/caregiver-jobs-in-quakertown-pa/">Visit Comfort Keepers</a>
+          <h3>Comfort Keepers</h3>
+          <p>In-home caregiver. The local office advertises caregiver jobs and links to its application.</p>
+          <a class="button secondary" href="https://www.comfortkeepers.com/offices/pennsylvania/quakertown/resources/resources/caregiver-jobs-in-quakertown-pa/">View caregiver jobs</a>
         </article>
         <article class="company-card">
-          <p class="eyebrow">Bucks County · Public service</p>
-          <h3>County government jobs</h3>
-          <p>The county's job board lists current openings, qualifications, and application instructions.</p>
-          <a class="button secondary" href="https://www.buckscounty.gov/Jobs.aspx">Browse county openings</a>
+          <p class="eyebrow">Pipersville · Trades and IT</p>
+          <h3>Worth &amp; Company</h3>
+          <p>Sheet metal fabricator, pipe welder, prefabrication assembler and IT support specialist. The company also lists prefabrication work in Quakertown.</p>
+          <a class="button secondary" href="https://www.worthandcompany.com/join-our-team/open-positions/">View Worth openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Ottsville · Food and grocery</p>
+          <h3>Kimberton Whole Foods</h3>
+          <p>Part-time produce stocker and full-time barista and food prep.</p>
+          <a class="button secondary" href="https://recruiting.paylocity.com/recruiting/jobs/All/8507f790-9c25-462b-bc0d-afcd97ebe4d2/Kimberton-Whole-Foods-Inc">View Kimberton openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Ottsville · Building materials</p>
+          <h3>Wehrung’s</h3>
+          <p>Full-time outside sales associate for lumber and building materials.</p>
+          <a class="button secondary" href="https://www.wehrungs.com/careers">View Wehrung’s openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Quakertown · Warehouse</p>
+          <h3>Parexel</h3>
+          <p>Day-shift warehouse associate. The posting asks for prior warehouse support experience.</p>
+          <a class="button secondary" href="https://jobs.parexel.com/en/job/quakertown/warehouse-associate/877/103409523168">View warehouse posting</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Center Valley · Distribution</p>
+          <h3>ALDI</h3>
+          <p>Full-time and part-time warehouse associate listings at the Center Valley distribution center.</p>
+          <a class="button secondary" href="https://careers.aldi.us/employment/center-valley-warehouse-associates-jobs/61/54433/6252001-6254927-5197646-5183670/4">Browse warehouse jobs</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Doylestown · Hospital services</p>
+          <h3>Doylestown Hospital</h3>
+          <p>Part-time daytime food service worker, full-time patient access coordinator and daytime housekeeping aide.</p>
+          <a class="button secondary" href="https://careers.pennmedicine.org/search/doylestown-health/jobs?redirect=1&amp;source=vanity-print">View hospital openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Quakertown · Library services</p>
+          <h3>Bucks County Free Library</h3>
+          <p>Part-time customer service associate, 16 hours a week at the Quakertown branch.</p>
+          <a class="button secondary" href="https://buckslib.org/library-jobs/">View library openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Doylestown · Education</p>
+          <h3>Central Bucks School District</h3>
+          <p>Full-time special education assistant at Kutz Elementary. Look for job 8058 on the district board.</p>
+          <a class="button secondary" href="https://www.applitrack.com/cbsd/onlineapp/default.aspx?all=1">View district openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Upper Bucks · Education</p>
+          <h3>Palisades School District</h3>
+          <p>Substitute school nurses. Check the district’s employment page for credential and application requirements.</p>
+          <a class="button secondary" href="https://www.palisd.org/apps/pages/index.jsp?pREC_ID=2743658&amp;type=d&amp;uREC_ID=4468319">View Palisades openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Quakertown · Restaurant</p>
+          <h3>Chick-fil-A Quakertown</h3>
+          <p>Full-time and part-time team member and kitchen crew roles.</p>
+          <a class="button secondary" href="https://www.chick-fil-a.com/locations/pa/quakertown">View restaurant openings</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Lahaska · Hospitality and retail</p>
+          <h3>Peddler’s Village</h3>
+          <p>Restaurant and hospitality listings plus a board for village shops and eateries. Check the careers page for open interview times.</p>
+          <a class="button secondary" href="https://peddlersvillage.com/careers/">View village careers</a>
         </article>
       </div>
-      <p class="actions"><a class="button secondary" href="https://www.buckscounty.gov/1676/Job-Seekers">Free job search help from PA CareerLink</a><a class="button secondary" href="https://www.bucksiu.org/careers/career-opportunities">Bucks IU education jobs</a></p>
+    </section>
+
+    <section class="section" id="public-job-boards" aria-labelledby="public-job-heading">
+      <div class="section-head">
+        <div><h2 id="public-job-heading">Public job boards and training</h2></div>
+        <p>Check official listings for government and school openings. PA CareerLink can help with your search, interview practice, and training eligibility.</p>
+      </div>
+      <ul class="actions work-board-links">
+        <li><a class="button secondary" href="https://www.buckscounty.gov/Jobs.aspx">Bucks County government jobs</a></li>
+        <li><a class="button secondary" href="https://www.quakertown.org/services/employment-opportunities">Quakertown Borough jobs</a></li>
+        <li><a class="button secondary" href="https://www.palisd.org/apps/pages/index.jsp?pREC_ID=2743658&amp;type=d&amp;uREC_ID=4468319">Palisades School District jobs</a></li>
+        <li><a class="button secondary" href="https://www.bucksiu.org/careers/career-opportunities">Bucks IU education jobs</a></li>
+        <li><a class="button secondary" href="https://www.bucks.edu/employment/">Bucks County Community College jobs</a></li>
+        <li><a class="button secondary" href="https://www.ymcarivercrossing.org/hr">River Crossing YMCA careers</a></li>
+        <li><a class="button secondary" href="https://www.pa.gov/agencies/dcnr/programs-and-services/about/careers">Pennsylvania parks and seasonal work</a></li>
+        <li><a class="button secondary" href="https://www.buckscounty.gov/1676/Job-Seekers">PA CareerLink job search and training</a></li>
+      </ul>
     </section>
   </main>
 

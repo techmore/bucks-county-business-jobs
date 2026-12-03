@@ -628,3 +628,14 @@ select {
 .photo { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
 .photo img { display: block; width: 100%; max-height: 320px; object-fit: cover; }
 .photo figcaption { font-size: 0.78rem; color: var(--muted); padding: 6px 10px; }
+
+#local-search,
+#employer-sources,
+#public-job-boards {
+  scroll-margin-top: 170px;
+}
+
+.work-board-links {
+  list-style: none;
+  padding-left: 0;
+}

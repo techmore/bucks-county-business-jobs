@@ -6,6 +6,8 @@
   const PAGE_SIZE = 30;
   const EVIDENCE = { hiring: 40, careers_page: 25, shared_site: 12, not_checked: 4, no_online_info: 0 };
   const EVIDENCE_FILTERS = ["all", "strong", "leads", "online"];
+  const FRESHNESS_FILTERS = ["any", "14", "30", "90"];
+  const DAY_MS = 86_400_000;
   const RADII = ["5", "10", "15", "25"];
   const SORTS = ["best", "evidence", "nearest"];
   const fmt = new Intl.NumberFormat("en-US");
@@ -62,7 +64,14 @@
   const industryOf = (company) => window.INDUSTRY[company.category] || window.DEFAULT_INDUSTRY;
   const statusOf = (company) => (Object.hasOwn(window.STATUS, company.hiring_status) ? company.hiring_status : "no_online_info");
   const hasStrongSignal = (company) => statusOf(company) === "hiring" && company.hiring_signal === "hiring_likely" && Boolean(safeUrl(company.hiring_evidence_url));
-  const checkedDate = (company) => /^\d{4}-\d{2}-\d{2}$/.test(company.hiring_last_checked || "") ? company.hiring_last_checked : "";
+  const freshnessFilter = (value) => FRESHNESS_FILTERS.includes(value) ? value : "any";
+
+  function checkedDate(company) {
+    const value = company.hiring_last_checked;
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : "";
+  }
 
   // ZIP centers come from the businesses in the directory (median location), with the most common town name.
   function zipCenters(companies) {
@@ -143,12 +152,21 @@
     const radius = Number(field("radius").value);
     const fastOnly = field("fast").checked;
     const evidenceFilter = field("evidence").value;
+    const freshness = freshnessFilter(field("freshness")?.value);
+    const now = new Date();
+    // Treat the audit date as a calendar day, avoiding elapsed-hour differences around DST.
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const earliest = freshness === "any" ? null : today - Number(freshness) * DAY_MS;
     const list = [];
     for (const company of state.companies) {
       const distance = miles(state.origin.lat, state.origin.lon, company.latitude, company.longitude);
       if (distance > radius) continue;
       if (fastOnly && industryOf(company).speed !== "fast") continue;
       if (!matchesEvidence(company, evidenceFilter)) continue;
+      if (earliest !== null) {
+        const date = Date.parse(checkedDate(company));
+        if (!(date >= earliest && date <= today)) continue;
+      }
       const match = matchesFor(company);
       if (state.picks.size && !match.hits.length) continue;
       const evidence = evidenceScore(company);
@@ -218,7 +236,7 @@
       : "";
     target.innerHTML = list.length
       ? list.slice(0, state.shown).map(card).join("")
-      : `<p class="panel">Nothing matches yet. Try a bigger distance or fewer picks.</p>`;
+      : `<p class="panel">Nothing matches yet. Try a bigger distance or fewer filters.</p>`;
     more.hidden = list.length <= state.shown;
     target.querySelectorAll("[data-save]").forEach((button) => button.addEventListener("click", () => toggleSave(button.dataset.save)));
   }
@@ -230,12 +248,14 @@
       sort: field("sort").value,
       fast: field("fast").checked,
       evidence: field("evidence").value,
+      freshness: freshnessFilter(field("freshness")?.value),
       picks: [...state.picks]
     };
     Object.assign(state.profile, { zip, ...settings });
     const filterLabel = field("evidence").selectedOptions?.[0]?.textContent.trim();
     const filters = [...state.picks].map((key) => key.split(/:(.*)/s)[1]);
     if (settings.evidence !== "all" && filterLabel) filters.push(filterLabel);
+    if (settings.freshness !== "any") filters.push(`Checked within ${settings.freshness} days`);
     const label = `${state.origin.label} · ${settings.radius} mi${filters.length ? ` · ${filters.join(", ")}` : ""}`;
     const recent = (state.profile.recent || []).filter((entry) => entry.label !== label);
     recent.unshift({ label, zip: state.origin.zip, lat: state.origin.lat, lon: state.origin.lon, originLabel: state.origin.label, ...settings });
@@ -247,6 +267,7 @@
     if (settings.sort !== "best") params.set("sort", settings.sort);
     if (settings.fast) params.set("fast", "1");
     if (settings.evidence !== "all") params.set("evidence", settings.evidence);
+    if (settings.freshness !== "any") params.set("freshness", settings.freshness);
     history.replaceState(null, "", `${location.pathname}?${params}${location.hash || ""}`);
   }
 
@@ -273,6 +294,8 @@
         field("sort").value = entry.sort || "best";
         field("fast").checked = Boolean(entry.fast);
         field("evidence").value = entry.evidence || "all";
+        const freshness = field("freshness");
+        if (freshness) freshness.value = freshnessFilter(entry.freshness);
         state.picks = new Set(entry.picks || []);
         syncChips();
         state.origin = entry.zip && state.centers.has(entry.zip) ? originForZip(entry.zip) : { lat: entry.lat, lon: entry.lon, label: entry.originLabel || entry.label.split(":")[0], zip: entry.zip };
@@ -315,7 +338,7 @@
     renderChips();
 
     const params = new URLSearchParams(location.search);
-    const fromUrl = ["zip", "r", "sort", "fast", "evidence", "picks"].some((key) => params.has(key));
+    const fromUrl = ["zip", "r", "sort", "fast", "evidence", "freshness", "picks"].some((key) => params.has(key));
     const profile = fromUrl ? {} : state.profile;
     const radius = params.get("r") || profile.radius;
     const sort = params.get("sort") || profile.sort;
@@ -325,6 +348,8 @@
     field("sort").value = SORTS.includes(sort) ? sort : "best";
     field("fast").checked = params.get("fast") === "1" || Boolean(profile.fast);
     field("evidence").value = EVIDENCE_FILTERS.includes(evidence) ? evidence : "all";
+    const freshness = field("freshness");
+    if (freshness) freshness.value = freshnessFilter(params.get("freshness") || profile.freshness);
     state.picks = new Set(params.get("picks") ? params.get("picks").split("|") : profile.picks || []);
     syncChips();
     renderShortcuts();
