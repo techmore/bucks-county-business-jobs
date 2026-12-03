@@ -13,6 +13,7 @@
       <a class="brand" href="index.html"><span class="brand-mark">BC</span><span>Bucks County Business &amp; Jobs</span></a>
       <div class="nav-links">
         <a href="find-work.html" aria-current="page">Find Work</a>
+        <a href="home-business.html">Home Business</a>
         <a href="index.html">Map</a>
         <a href="directory.html">Directory</a>
         <a href="about.html">About</a>
@@ -24,11 +25,16 @@
   <main class="pathway">
     <section class="page-hero">
       <p class="eyebrow">Find work near me</p>
-      <h1>Start with your ZIP.</h1>
-      <p class="lead">Tell us where you are and what kind of work you want. We'll list nearby businesses, with the ones showing real evidence of hiring and established local employers first.</p>
+      <h1>Find local work.</h1>
+      <p class="lead">Search near your ZIP for employers with hiring signals, careers pages, and other places worth contacting.</p>
+      <div class="actions" aria-label="Quick hiring searches">
+        <a class="button secondary" href="find-work.html?zip=18947&amp;r=10&amp;evidence=strong&amp;sort=evidence#local-search">Pipersville hiring signals</a>
+        <a class="button secondary" href="find-work.html?zip=18942&amp;r=10&amp;evidence=strong&amp;sort=evidence#local-search">Ottsville hiring signals</a>
+        <a class="button secondary" href="find-work.html?zip=18901&amp;r=10&amp;evidence=strong&amp;sort=evidence#local-search">Doylestown hiring signals</a>
+      </div>
     </section>
 
-    <section class="path-steps">
+    <section class="path-steps" id="local-search" aria-label="Search the local directory">
       <form class="panel path-form" data-path-form>
         <div class="path-row">
           <label>
@@ -67,8 +73,16 @@
             <summary><span class="eyebrow">Skills you have</span> <span class="meta" data-picked="skill"></span></summary>
             <div class="chips" data-chips="skill"></div>
           </details>
+          <label>
+            <span class="eyebrow">Hiring evidence</span>
+            <select data-path="evidence">
+              <option value="all">All employers</option>
+              <option value="strong">Stronger hiring signals</option>
+              <option value="leads">Careers pages and possible openings</option>
+              <option value="online">All online leads and established employers</option>
+            </select>
+          </label>
           <label class="check"><input type="checkbox" data-path="fast"> Only industries that usually hire fast</label>
-          <label class="check"><input type="checkbox" data-path="evidence-only"> Only places with hiring evidence</label>
         </div>
       </form>
 
@@ -87,12 +101,41 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">3 · Places to try</p>
-          <h2 data-path-count>Enter a ZIP to start</h2>
+          <h2 data-path-count aria-live="polite">Enter a ZIP to start</h2>
+          <p class="meta" data-path-evidence-summary></p>
         </div>
-        <p>Ranked by hiring evidence (openings seen on their own site, careers pages, established local employers), how well they match what you picked, and distance. Roles and skills are typical for each industry, so a place without online postings may still be hiring: call or stop in.</p>
+        <p>Directory signals come from website scans. Open the source to check the role, location, and availability. Typical roles describe the industry. For places without a listing, ask the employer directly.</p>
       </div>
       <div class="path-results" data-path-results></div>
       <p style="text-align:center;margin-top:16px;"><button class="button secondary" type="button" data-path="more" hidden>Show more</button></p>
+    </section>
+
+    <section class="section" aria-labelledby="employer-sources">
+      <div class="section-head">
+        <div><h2 id="employer-sources">Jobs to check directly</h2></div>
+        <p>These employer pages described the roles below when reviewed on <time datetime="2026-12-03">December 3, 2026</time>. Check the posting before you apply.</p>
+      </div>
+      <div class="card-grid">
+        <article class="company-card">
+          <p class="eyebrow">Ottsville · Skilled trades</p>
+          <h3>Plumbing installation apprentice</h3>
+          <p>Cooper Mechanical accepts qualified applications and looks for plumbing or related trade experience.</p>
+          <a class="button secondary" href="https://coopermech.com/employment-opportunities/">Visit Cooper Mechanical</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Quakertown · Home care</p>
+          <h3>In-home caregiver</h3>
+          <p>The Quakertown Comfort Keepers office advertises caregiver jobs and links to its application.</p>
+          <a class="button secondary" href="https://www.comfortkeepers.com/offices/pennsylvania/quakertown/resources/resources/caregiver-jobs-in-quakertown-pa/">Visit Comfort Keepers</a>
+        </article>
+        <article class="company-card">
+          <p class="eyebrow">Bucks County · Public service</p>
+          <h3>County government jobs</h3>
+          <p>The county's job board lists current openings, qualifications, and application instructions.</p>
+          <a class="button secondary" href="https://www.buckscounty.gov/Jobs.aspx">Browse county openings</a>
+        </article>
+      </div>
+      <p class="actions"><a class="button secondary" href="https://www.buckscounty.gov/1676/Job-Seekers">Free job search help from PA CareerLink</a><a class="button secondary" href="https://www.bucksiu.org/careers/career-opportunities">Bucks IU education jobs</a></p>
     </section>
   </main>
 

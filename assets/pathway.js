@@ -5,6 +5,9 @@
   const PROFILE_KEY = "bcbj-profile-v1";
   const PAGE_SIZE = 30;
   const EVIDENCE = { hiring: 40, careers_page: 25, shared_site: 12, not_checked: 4, no_online_info: 0 };
+  const EVIDENCE_FILTERS = ["all", "strong", "leads", "online"];
+  const RADII = ["5", "10", "15", "25"];
+  const SORTS = ["best", "evidence", "nearest"];
   const fmt = new Intl.NumberFormat("en-US");
   const $ = (selector) => document.querySelector(selector);
   const field = (name) => document.querySelector(`[data-path='${name}']`);
@@ -57,7 +60,9 @@
   }
   const zipOf = (company) => ((company.address || "").match(/\b(\d{5})(?:-\d{4})?\s*$/) || [])[1] || null;
   const industryOf = (company) => window.INDUSTRY[company.category] || window.DEFAULT_INDUSTRY;
-  const statusOf = (company) => (window.STATUS[company.hiring_status] ? company.hiring_status : "no_online_info");
+  const statusOf = (company) => (Object.hasOwn(window.STATUS, company.hiring_status) ? company.hiring_status : "no_online_info");
+  const hasStrongSignal = (company) => statusOf(company) === "hiring" && company.hiring_signal === "hiring_likely" && Boolean(safeUrl(company.hiring_evidence_url));
+  const checkedDate = (company) => /^\d{4}-\d{2}-\d{2}$/.test(company.hiring_last_checked || "") ? company.hiring_last_checked : "";
 
   // ZIP centers come from the businesses in the directory (median location), with the most common town name.
   function zipCenters(companies) {
@@ -125,17 +130,25 @@
     return EVIDENCE[statusOf(company)] + (company.established_employer ? 25 : company.established ? 8 : 0);
   }
 
+  function matchesEvidence(company, filter) {
+    const status = statusOf(company);
+    if (filter === "strong") return hasStrongSignal(company);
+    if (filter === "leads") return status === "careers_page" || (status === "hiring" && !hasStrongSignal(company));
+    if (filter === "online") return status === "hiring" || status === "careers_page" || company.established_employer;
+    return true;
+  }
+
   function results() {
     if (!state.origin) return [];
     const radius = Number(field("radius").value);
     const fastOnly = field("fast").checked;
-    const evidenceOnly = field("evidence-only").checked;
+    const evidenceFilter = field("evidence").value;
     const list = [];
     for (const company of state.companies) {
       const distance = miles(state.origin.lat, state.origin.lon, company.latitude, company.longitude);
       if (distance > radius) continue;
       if (fastOnly && industryOf(company).speed !== "fast") continue;
-      if (evidenceOnly && !["hiring", "careers_page"].includes(statusOf(company)) && !company.established_employer) continue;
+      if (!matchesEvidence(company, evidenceFilter)) continue;
       const match = matchesFor(company);
       if (state.picks.size && !match.hits.length) continue;
       const evidence = evidenceScore(company);
@@ -143,14 +156,24 @@
     }
     const sort = field("sort").value;
     if (sort === "nearest") list.sort((a, b) => a.distance - b.distance);
-    else if (sort === "evidence") list.sort((a, b) => b.evidence - a.evidence || a.distance - b.distance);
+    else if (sort === "evidence") list.sort((a, b) =>
+      Number(hasStrongSignal(b.company)) - Number(hasStrongSignal(a.company))
+      || EVIDENCE[statusOf(b.company)] - EVIDENCE[statusOf(a.company)]
+      || checkedDate(b.company).localeCompare(checkedDate(a.company))
+      || a.distance - b.distance
+    );
     else list.sort((a, b) => b.best - a.best);
     return list;
   }
 
   function card(item) {
     const { company, distance, match } = item;
-    const status = window.STATUS[statusOf(company)];
+    const statusKey = statusOf(company);
+    const status = window.STATUS[statusKey];
+    const strongSignal = hasStrongSignal(company);
+    const label = statusKey === "hiring" ? (strongSignal ? "Stronger hiring signal" : "Possible opening") : status.label;
+    const color = statusKey === "hiring" && !strongSignal ? window.STATUS.careers_page.color : status.color;
+    const checked = checkedDate(company);
     const info = industryOf(company);
     const saved = (state.profile.saved || []).includes(company.slug);
     const jobsUrl = safeUrl(company.hiring_evidence_url);
@@ -164,12 +187,13 @@
           </div>
           <button type="button" class="star" data-save="${esc(company.slug)}" aria-pressed="${saved}" title="${saved ? "Saved" : "Save this place"}">${saved ? "★" : "☆"}</button>
         </div>
-        <p><span class="status-pill" style="--c:${esc(status.color)}">${esc(status.label)}</span>${company.established_employer ? ` <span class="pop-badge">Established local employer</span>` : company.established ? ` <span class="meta">Established 10+ years</span>` : ""}</p>
+        <p><span class="status-pill" style="--c:${esc(color)}">${esc(label)}</span>${company.established_employer ? ` <span class="pop-badge">Established local employer</span>` : company.established ? ` <span class="meta">Established 10+ years</span>` : ""}</p>
+        ${checked ? `<p class="meta">Website checked <time datetime="${esc(checked)}">${esc(checked)}</time></p>` : ""}
         ${company.hiring_track ? `<p class="meta">${esc(company.hiring_track)}.</p>` : ""}
         ${match.hits.length ? `<p class="meta"><b>Matches:</b> ${esc(match.hits.join(", "))}</p>` : `<p class="meta"><b>Typical roles:</b> ${esc(info.roles.slice(0, 4).join(", "))}</p>`}
         <div class="card-actions">
           <a class="button secondary" href="company/${encodeURIComponent(company.slug)}.html">Details</a>
-          ${site ? `<a class="button ghost" href="${esc(site)}" rel="noopener">${jobsUrl ? "Jobs page" : "Website"}</a>` : ""}
+          ${site ? `<a class="button ghost" href="${esc(site)}" rel="noopener">${jobsUrl ? "Check source" : "Website"}</a>` : ""}
           ${company.phone ? `<a class="button ghost" href="tel:${esc(String(company.phone).replace(/[^\d+]/g, ""))}">Call</a>` : ""}
           <a class="button ghost" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${company.latitude},${company.longitude}`)}" rel="noopener">Directions</a>
         </div>
@@ -181,12 +205,17 @@
     const more = field("more");
     if (!state.origin) {
       document.querySelector("[data-path-count]").textContent = "Enter a ZIP to start";
+      $("[data-path-evidence-summary]").textContent = "";
       target.innerHTML = "";
       more.hidden = true;
       return;
     }
-    const hiring = list.filter((item) => statusOf(item.company) === "hiring").length;
-    document.querySelector("[data-path-count]").textContent = `${fmt.format(list.length)} places within ${field("radius").value} miles${hiring ? `, ${fmt.format(hiring)} showing openings` : ""}`;
+    const hiring = list.filter((item) => hasStrongSignal(item.company)).length;
+    const leads = list.filter((item) => matchesEvidence(item.company, "leads")).length;
+    document.querySelector("[data-path-count]").textContent = `${fmt.format(list.length)} ${list.length === 1 ? "place" : "places"} within ${field("radius").value} miles`;
+    $("[data-path-evidence-summary]").textContent = list.length
+      ? `${fmt.format(hiring)} with stronger hiring signals · ${fmt.format(leads)} with a careers page or a possible opening`
+      : "";
     target.innerHTML = list.length
       ? list.slice(0, state.shown).map(card).join("")
       : `<p class="panel">Nothing matches yet. Try a bigger distance or fewer picks.</p>`;
@@ -196,27 +225,29 @@
 
   function remember() {
     const zip = field("zip").value.trim();
-    Object.assign(state.profile, {
-      zip,
+    const settings = {
       radius: field("radius").value,
       sort: field("sort").value,
       fast: field("fast").checked,
-      evidenceOnly: field("evidence-only").checked,
+      evidence: field("evidence").value,
       picks: [...state.picks]
-    });
-    if (state.origin) {
-      const label = `${state.origin.label}${state.picks.size ? `: ${[...state.picks].map((key) => key.split(/:(.*)/s)[1]).join(", ")}` : ""} · ${field("radius").value} mi`;
-      const recent = (state.profile.recent || []).filter((entry) => entry.label !== label);
-      recent.unshift({ label, zip: state.origin.zip || "", lat: state.origin.lat, lon: state.origin.lon, picks: [...state.picks], radius: field("radius").value });
-      state.profile.recent = recent.slice(0, 6);
-    }
+    };
+    Object.assign(state.profile, { zip, ...settings });
+    const filterLabel = field("evidence").selectedOptions?.[0]?.textContent.trim();
+    const filters = [...state.picks].map((key) => key.split(/:(.*)/s)[1]);
+    if (settings.evidence !== "all" && filterLabel) filters.push(filterLabel);
+    const label = `${state.origin.label} · ${settings.radius} mi${filters.length ? ` · ${filters.join(", ")}` : ""}`;
+    const recent = (state.profile.recent || []).filter((entry) => entry.label !== label);
+    recent.unshift({ label, zip: state.origin.zip, lat: state.origin.lat, lon: state.origin.lon, originLabel: state.origin.label, ...settings });
+    state.profile.recent = recent.slice(0, 6);
     saveProfile(state.profile);
     renderShortcuts();
-    const params = new URLSearchParams();
-    if (zip) params.set("zip", zip);
-    params.set("r", field("radius").value);
-    if (state.picks.size) params.set("picks", [...state.picks].join("|"));
-    history.replaceState(null, "", `${location.pathname}?${params}`);
+    const params = new URLSearchParams({ zip, r: settings.radius });
+    if (settings.picks.length) params.set("picks", settings.picks.join("|"));
+    if (settings.sort !== "best") params.set("sort", settings.sort);
+    if (settings.fast) params.set("fast", "1");
+    if (settings.evidence !== "all") params.set("evidence", settings.evidence);
+    history.replaceState(null, "", `${location.pathname}?${params}${location.hash || ""}`);
   }
 
   function toggleSave(slug) {
@@ -239,9 +270,12 @@
         const entry = recent[Number(button.dataset.recent)];
         field("zip").value = entry.zip || "";
         field("radius").value = entry.radius || "10";
+        field("sort").value = entry.sort || "best";
+        field("fast").checked = Boolean(entry.fast);
+        field("evidence").value = entry.evidence || "all";
         state.picks = new Set(entry.picks || []);
         syncChips();
-        state.origin = entry.zip && state.centers.has(entry.zip) ? originForZip(entry.zip) : { lat: entry.lat, lon: entry.lon, label: entry.label.split(":")[0], zip: entry.zip };
+        state.origin = entry.zip && state.centers.has(entry.zip) ? originForZip(entry.zip) : { lat: entry.lat, lon: entry.lon, label: entry.originLabel || entry.label.split(":")[0], zip: entry.zip };
         run(true);
       })
     );
@@ -262,28 +296,35 @@
     if (resetPaging) state.shown = PAGE_SIZE;
     const where = document.querySelector("[data-path-where]");
     const zip = field("zip").value.trim();
+    if (state.origin && state.origin.zip !== zip) state.origin = null;
     if (/^\d{5}$/.test(zip) && (!state.origin || state.origin.zip !== zip)) {
       state.origin = originForZip(zip);
-      if (!state.origin) where.textContent = `We don't have businesses listed in ${zip} yet. Try a nearby ZIP or "Use my location".`;
     }
     if (state.origin) where.textContent = `Searching around ${state.origin.label}.`;
+    else if (/^\d{5}$/.test(zip)) where.textContent = `We don't have businesses listed in ${zip} yet. Try a nearby ZIP or "Use my location".`;
+    else where.textContent = zip ? "Enter a five-digit ZIP." : "";
     render(results());
     if (state.origin) remember();
   }
 
   async function init() {
     const response = await fetch("companies.json");
+    if (!response.ok) throw new Error(`Directory request failed (${response.status})`);
     state.companies = await response.json();
     state.centers = zipCenters(state.companies);
     renderChips();
 
     const params = new URLSearchParams(location.search);
-    const profile = state.profile;
+    const fromUrl = ["zip", "r", "sort", "fast", "evidence", "picks"].some((key) => params.has(key));
+    const profile = fromUrl ? {} : state.profile;
+    const radius = params.get("r") || profile.radius;
+    const sort = params.get("sort") || profile.sort;
+    const evidence = params.get("evidence") || profile.evidence || (profile.evidenceOnly ? "online" : "all");
     field("zip").value = params.get("zip") || profile.zip || "";
-    field("radius").value = params.get("r") || profile.radius || "10";
-    field("sort").value = profile.sort || "best";
-    field("fast").checked = Boolean(profile.fast);
-    field("evidence-only").checked = Boolean(profile.evidenceOnly);
+    field("radius").value = RADII.includes(radius) ? radius : "10";
+    field("sort").value = SORTS.includes(sort) ? sort : "best";
+    field("fast").checked = params.get("fast") === "1" || Boolean(profile.fast);
+    field("evidence").value = EVIDENCE_FILTERS.includes(evidence) ? evidence : "all";
     state.picks = new Set(params.get("picks") ? params.get("picks").split("|") : profile.picks || []);
     syncChips();
     renderShortcuts();

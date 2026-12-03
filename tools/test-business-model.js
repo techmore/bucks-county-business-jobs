@@ -1,0 +1,73 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const BusinessModel = require("../assets/business-model");
+
+const bread = {
+  target: 3000,
+  price: 24,
+  unitCost: 6,
+  sessions: 4,
+  hoursPerSession: 12,
+  rentalPerHour: 0,
+  monthlyOverhead: 150,
+  ownerHourlyRate: 20,
+  unitsPerSession: 32
+};
+
+assert.deepEqual(BusinessModel.calculate(bread), {
+  requiredUnits: 125,
+  requiredPerSession: 32,
+  monthlyUnits: 128,
+  revenue: 3072,
+  cashCosts: 918,
+  cashRemaining: 2154,
+  laborValue: 960,
+  afterLabor: 1194,
+  breakEvenUnits: 9,
+  afterLaborBreakEvenUnits: 62,
+  effectiveHourly: 44.875,
+  totalHours: 48,
+  rentalCost: 0
+});
+
+const sandwiches = BusinessModel.calculate({
+  ...bread,
+  price: 7.50,
+  unitCost: 4.13,
+  sessions: 8,
+  unitsPerSession: 50,
+  hoursPerSession: 5,
+  rentedHoursPerSession: 4,
+  rentalPerHour: 20
+});
+assert.equal(sandwiches.requiredUnits, 400);
+assert.equal(sandwiches.requiredPerSession, 50);
+assert.equal(sandwiches.rentalCost, 640);
+assert.equal(sandwiches.cashRemaining, 558);
+assert.equal(sandwiches.afterLabor, -242);
+assert.equal(sandwiches.breakEvenUnits, 235);
+assert.equal(sandwiches.afterLaborBreakEvenUnits, 472);
+assert.equal(BusinessModel.calculate({ ...bread, rentalPerHour: 20 }).rentalCost, 960);
+
+const noSales = BusinessModel.calculate({ ...bread, hoursPerSession: 0, unitsPerSession: 0 });
+assert.equal(noSales.revenue, 0);
+assert.equal(noSales.cashRemaining, -150);
+assert.equal(noSales.effectiveHourly, null);
+assert.equal(BusinessModel.calculate({ ...bread, target: 0 }).requiredUnits, 0);
+assert.equal(BusinessModel.calculate({ ...bread, unitCost: 24 }).breakEvenUnits, null);
+assert.equal(BusinessModel.calculate({ ...bread, unitCost: 25 }).afterLaborBreakEvenUnits, null);
+assert.equal(BusinessModel.calculate({ ...bread, target: 0.28, price: 0.07 }).requiredUnits, 4);
+
+assert.throws(() => BusinessModel.calculate({ ...bread, price: 0 }), /Price per sale/);
+assert.throws(() => BusinessModel.calculate({ ...bread, sessions: 0 }), /Monthly sessions/);
+assert.throws(() => BusinessModel.calculate({ ...bread, unitsPerSession: 1.5 }), /Sales per session/);
+assert.throws(() => BusinessModel.calculate({ ...bread, monthlyOverhead: NaN }), /Monthly overhead/);
+assert.throws(() => BusinessModel.calculate({ ...bread, rentedHoursPerSession: -1 }), /Rented hours/);
+assert.throws(() => BusinessModel.calculate({ ...bread, unitsPerSession: Number.MAX_SAFE_INTEGER }), /monthly totals/);
+
+const browser = vm.createContext({});
+vm.runInContext(fs.readFileSync(require.resolve("../assets/business-model"), "utf8"), browser);
+assert.equal(browser.BusinessModel.calculate(bread).revenue, 3072);
+
+console.log("Business model checks passed for browser and Node.");

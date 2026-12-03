@@ -1,0 +1,75 @@
+(() => {
+  const form = document.querySelector("#business-model-form");
+  const results = document.querySelector(".business-results");
+  const summary = document.querySelector("#business-target-summary");
+  const error = document.querySelector("#business-error");
+  const presets = {
+    bread: { price: 24, unitsPerSession: 32, sessions: 4, unitCost: 6, monthlyOverhead: 150, hoursPerSession: 12, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 },
+    dinner: { price: 42, unitsPerSession: 18, sessions: 4, unitCost: 16, monthlyOverhead: 150, hoursPerSession: 7, ownerHourlyRate: 25, rentalPerHour: 25, rentedHoursPerSession: 4 },
+    sandwich: { price: 8, unitsPerSession: 47, sessions: 8, unitCost: 4.13, monthlyOverhead: 150, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 4 },
+    website: { price: 300, unitsPerSession: 1, sessions: 10, unitCost: 12, monthlyOverhead: 80, hoursPerSession: 3, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 }
+  };
+  const whole = new Intl.NumberFormat("en-US");
+  const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+  const hourly = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const resultFields = results.querySelectorAll("[data-result]");
+  const unitFields = new Set(["monthlyUnits", "requiredPerSession", "afterLaborBreakEvenUnits"]);
+
+  function render() {
+    const fields = [...form.querySelectorAll("input[type=number]")];
+    try {
+      const invalid = fields.find((field) => !field.validity.valid);
+      if (invalid) {
+        const label = invalid.closest("label").textContent.trim();
+        throw new RangeError(`${label}. ${invalid.validationMessage}`);
+      }
+      const inputs = Object.fromEntries(fields.map((field) => [field.name, field.valueAsNumber]));
+      const model = BusinessModel.calculate(inputs);
+      const difference = Math.round((model.revenue - inputs.target) * 100) / 100;
+      const progress = difference < 0 ? `${dollars.format(-difference)} below target.` :
+        difference > 0 ? `${dollars.format(difference)} above target.` : "At target.";
+      summary.textContent = `${whole.format(model.requiredUnits)} units a month to reach ${dollars.format(inputs.target)}. ${progress}`;
+      for (const field of resultFields) {
+        const key = field.dataset.result;
+        const value = model[key];
+        if (value === null) {
+          field.textContent = key === "effectiveHourly" ? "—" : "Unreachable";
+          continue;
+        }
+        const format = unitFields.has(key) ? whole : key === "effectiveHourly" ? hourly : dollars;
+        field.textContent = format.format(value);
+      }
+      error.hidden = true;
+    } catch (problem) {
+      error.textContent = problem.message;
+      error.hidden = false;
+      summary.textContent = "Enter valid values to see your projection.";
+      for (const field of resultFields) field.textContent = "—";
+    }
+  }
+
+  function applyPreset(name) {
+    for (const [key, value] of Object.entries(presets[name])) form.elements[key].value = value;
+  }
+
+  for (const comparison of document.querySelectorAll("[data-comparison]")) {
+    const model = BusinessModel.calculate({ target: 3000, ...presets[comparison.dataset.comparison] });
+    const afterPay = dollars.format(Math.abs(model.afterLabor));
+    comparison.textContent = model.afterLabor < 0
+      ? afterPay + " short of owner pay"
+      : afterPay + " after owner pay";
+  }
+
+  form.addEventListener("input", ({ target }) => {
+    if (target.name === "preset") applyPreset(target.value);
+    render();
+  });
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("reset", (event) => {
+    event.preventDefault();
+    form.elements.target.value = form.elements.target.defaultValue;
+    applyPreset(form.elements.preset.value);
+    render();
+  });
+  render();
+})();

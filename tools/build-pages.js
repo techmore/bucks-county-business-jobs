@@ -267,6 +267,7 @@ function main() {
   const urls = [
     `  <url><loc>${SITE}</loc><lastmod>${today}</lastmod></url>`,
     `  <url><loc>${SITE}find-work.html</loc><lastmod>${today}</lastmod></url>`,
+    `  <url><loc>${SITE}home-business.html</loc></url>`,
     `  <url><loc>${SITE}directory.html</loc><lastmod>${today}</lastmod></url>`,
     `  <url><loc>${SITE}about.html</loc></url>`,
     ...indexed.map((business) => `  <url><loc>${SITE}company/${business.slug}.html</loc>${/^\d{4}-\d{2}-\d{2}$/.test(business.hiring_last_checked || "") ? `<lastmod>${business.hiring_last_checked}</lastmod>` : ""}</url>`)

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Business Planner | Bucks County Business &amp; Jobs</title>
+  <meta name="description" content="Compare home-based businesses near Pipersville and Tinicum, model monthly sales and owner pay, and plan a low-cost first launch.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/home-business.css">
+  <script src="assets/business-model.js" defer></script>
+  <script src="assets/home-business.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark">BC</span><span>Bucks County Business &amp; Jobs</span></a>
+      <div class="nav-links">
+        <a href="find-work.html">Find Work</a>
+        <a href="home-business.html" aria-current="page">Home Business</a>
+        <a href="index.html">Map</a>
+        <a href="directory.html">Directory</a>
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="business-planner">
+    <section class="business-intro" aria-labelledby="business-title">
+      <p class="eyebrow">Pipersville · Tinicum · Ottsville</p>
+      <h1 id="business-title">Plan a home-based business</h1>
+      <p class="lead">See how many orders it takes to reach $3,000 in monthly sales, what it costs to fill them, and what you can test before spending on equipment.</p>
+      <div class="business-jumps"><a href="#calculator">Revenue calculator</a><a href="#local-market">Local market</a><a href="#start">How to start</a><a href="#sandwich-pilot">Breakfast sandwich pilot</a></div>
+    </section>
+
+    <section id="calculator" aria-labelledby="calculator-title">
+      <div class="business-section-title">
+        <h2 id="calculator-title">Revenue calculator</h2>
+        <p>Compare the starting estimates, then adjust your offer below. Each model uses a four-week planning month.</p>
+      </div>
+      <form id="business-model-form">
+        <fieldset class="business-presets">
+          <legend>Choose an offer</legend>
+          <label class="business-option">
+            <input type="radio" name="preset" value="bread" checked>
+            <span><strong>Friday bread box</strong><small>Home-kitchen candidate</small><span class="business-volume">$24 / box · 32 boxes a week</span><span class="business-comparison" data-comparison="bread"></span></span>
+          </label>
+          <label class="business-option">
+            <input type="radio" name="preset" value="dinner">
+            <span><strong>Heat-and-eat dinners</strong><small>Commercial kitchen</small><span class="business-volume">$42 / tray · 18 trays a week</span><span class="business-comparison" data-comparison="dinner"></span></span>
+          </label>
+          <label class="business-option">
+            <input type="radio" name="preset" value="sandwich">
+            <span><strong>Crew breakfast orders</strong><small>Commercial kitchen</small><span class="business-volume">$8 / sandwich · 94 a week</span><span class="business-comparison" data-comparison="sandwich"></span></span>
+          </label>
+          <label class="business-option">
+            <input type="radio" name="preset" value="website">
+            <span><strong>Website and profile upkeep</strong><small>Remote service</small><span class="business-volume">$300 / month · 10 clients</span><span class="business-comparison" data-comparison="website"></span></span>
+          </label>
+        </fieldset>
+        <div class="business-workspace">
+          <div class="panel business-inputs">
+            <h3>Sales and costs</h3>
+            <div class="business-fields">
+              <label>Monthly revenue target ($)<input name="target" type="number" min="0" step="0.01" value="3000" required></label>
+              <label>Price per unit ($)<input name="price" type="number" min="0.01" step="0.01" value="24" required></label>
+              <label>Planned units per session<input name="unitsPerSession" type="number" min="0" step="1" value="32" required></label>
+              <label>Sessions per month<input name="sessions" type="number" min="1" step="1" value="4" required></label>
+              <label>Cash cost per unit ($)<input name="unitCost" type="number" min="0" step="0.01" value="6" required></label>
+              <label>Other monthly cash costs ($)<input name="monthlyOverhead" type="number" min="0" step="0.01" value="150" required></label>
+              <label>Your hours per session<input name="hoursPerSession" type="number" min="0" step="0.25" value="12" required></label>
+              <label>Your hourly pay target ($)<input name="ownerHourlyRate" type="number" min="0" step="0.01" value="25" required></label>
+              <label>Kitchen rental rate ($/hour)<input name="rentalPerHour" type="number" min="0" step="0.01" value="0" required></label>
+              <label>Kitchen hours per session<input name="rentedHoursPerSession" type="number" min="0" step="0.25" value="0" required></label>
+            </div>
+            <p class="meta">For food, a session is a production run and a unit is one order item. For website upkeep, a session is one client’s monthly service cycle. Count admin and fulfillment in your hours.</p>
+            <button type="reset" class="button ghost">Restore starting assumptions</button>
+            <p id="business-error" class="business-error" role="alert" hidden></p>
+          </div>
+          <section class="business-results" aria-labelledby="results-title">
+            <h3 id="results-title">Monthly projection</h3>
+            <p class="business-revenue" data-result="revenue">$3,072</p>
+            <p class="business-target" id="business-target-summary" role="status">125 units a month to reach $3,000.</p>
+            <dl>
+              <div><dt>Planned units</dt><dd data-result="monthlyUnits">128</dd></div>
+              <div><dt>Units per session to hit target</dt><dd data-result="requiredPerSession">32</dd></div>
+              <div><dt>Cash operating costs</dt><dd data-result="cashCosts">$918</dd></div>
+              <div><dt>Cash left before owner pay and taxes</dt><dd data-result="cashRemaining">$2,154</dd></div>
+              <div><dt>Value of your time</dt><dd data-result="laborValue">$1,200</dd></div>
+              <div class="business-result-total"><dt>Left after paying yourself</dt><dd data-result="afterLabor">$954</dd></div>
+              <div><dt>Cash left per owner hour</dt><dd data-result="effectiveHourly">$44.88</dd></div>
+              <div><dt>Break-even units at planned hours</dt><dd data-result="afterLaborBreakEvenUnits">75</dd></div>
+            </dl>
+            <p class="business-result-note">Projections exclude taxes and one-time equipment or startup costs. Replace the estimates with your measured costs and hours.</p>
+          </section>
+        </div>
+      </form>
+      <noscript><p>The projections above show the starting bread-box scenario. Enable JavaScript to edit it.</p></noscript>
+    </section>
+
+    <section id="local-market" aria-labelledby="local-title">
+      <div class="business-section-title">
+        <h2 id="local-title">What to test locally</h2>
+        <p>Nearby businesses show what customers can buy today. Demand for these specific offers still needs to be tested. Market check updated December 3, 2026.</p>
+      </div>
+      <div class="business-market">
+        <article class="panel">
+          <h3>Friday bread box</h3>
+          <p>Test a preordered country loaf and rosemary focaccia with a Friday after-work pickup. Luberto’s sells fresh sourdough, and The Village Bakery brings sourdough and focaccia to local markets. A Doylestown bakery lists a $10 plain loaf and $15 focaccia.</p>
+          <p class="business-sources"><a href="https://lubertosbakery.com/bakery/">Luberto’s</a> · <a href="https://www.thevillage-bakery.com/">The Village Bakery</a> · <a href="https://freshstart.farm/contact">Fresh Start Farm pickup</a> · <a href="https://fluffandfeatheracres.com/">Doylestown menu</a></p>
+        </article>
+        <article class="panel">
+          <h3>Heat-and-eat dinners</h3>
+          <p>Try one family-size entrée and side for a fixed pickup evening. Kimberton Whole Foods sells prepared foods in Ottsville, and Conquering Cuisine offers preorder dinners in Doylestown. The $42 tray is a test price.</p>
+          <p class="business-sources"><a href="https://www.kimbertonwholefoods.com/locations/ottsville/">Kimberton Ottsville</a> · <a href="https://conqueringcuisine.com/meal-packages.cfm">Conquering Cuisine</a></p>
+        </article>
+        <article class="panel">
+          <h3>Crew breakfast orders</h3>
+          <p>Test standing group orders for shops or crews on one route. Plumstead Diner lists pork roll, egg and cheese at $7.99, and Manhattan Bagel in Dublin already caters breakfast. The starting ingredient budget uses $3.73 per bagel sandwich.</p>
+          <p class="business-sources"><a href="https://plumsteaddiner.com/menu/">Plumstead Diner</a> · <a href="https://manhattanbagelshopspa.com/catering">Manhattan Bagel</a></p>
+        </article>
+        <article class="panel">
+          <h3>Website and profile upkeep</h3>
+          <p>Test one $300 monthly client before aiming for ten. Offer a contact-form check, up to an hour of minor website edits, and Google Business Profile updates. Keep the customer as profile owner and disclose that the profile itself is free.</p>
+          <p class="business-sources"><a href="https://councilsoft.com/services">Local price comparison</a> · <a href="https://support.google.com/business/answer/7353941?hl=en">Google third-party policy</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sandwich-pilot" aria-labelledby="sandwich-title">
+      <div class="business-section-title">
+        <h2 id="sandwich-title">Pilot a crew breakfast order</h2>
+        <p>A local $7.99 menu price gives you a benchmark. Test whether shops or crews will pay $8 per sandwich for a group order ready at a fixed morning time.</p>
+      </div>
+      <ol class="business-steps">
+        <li><strong>Time 12 pork roll, egg and cheese sandwiches on your current griddle.</strong> Use one bread choice. Include preheating, assembly, wrapping, and cleanup. Record the batch yield, total time, and ingredient cost from receipts.</li>
+        <li><strong>Find a buyer for 25 sandwiches at $8.</strong> Ask one shop, contractor, or office about a specific day and time and a $200 group order. Gauge interest before booking. Take payment and fulfill the order after the kitchen and licensing are in place.</li>
+        <li><strong>Aim for 94 sandwiches a week.</strong> Four orders of about 24 each reach that volume. At $8, 94 a week brings in $3,008 over four weeks. With two weekly kitchen sessions and a $25/hr owner pay target, food, packaging and payment fees need to land at about $2.90 per sandwich to cover costs at that volume. If you can consolidate the same orders into one weekly four-hour rental, test that in the calculator before adding accounts.</li>
+      </ol>
+      <p>Use your own griddle for practice. For sales, show the equipment label to the approved kitchen and Bucks County before relying on it. A kitchen that provides an approved griddle may simplify the setup.</p>
+      <p class="business-sources"><a href="https://plumsteaddiner.com/menu/">Plumstead Diner price</a> · <a href="https://www.buckscounty.gov/DocumentCenter/View/2067/Plan-Review-Application-and-Guide-for-Submitting-Application-SA-85SA-86#page=5">Bucks County equipment requirements</a></p>
+    </section>
+
+    <section id="start" aria-labelledby="start-title">
+      <div class="business-section-title">
+        <h2 id="start-title">Start with 15 boxes</h2>
+        <p>Bread has the lowest modeled cash costs of the three food ideas. If your kitchen qualifies, start with the oven you already have.</p>
+      </div>
+      <ol class="business-steps">
+        <li><strong>Measure one practice bake.</strong> Make both items, weigh the ingredients and record your hands-on time, bake cycles and packaging cost. Update the calculator with your measurements.</li>
+        <li><strong>Check your kitchen and pickup location.</strong> Pennsylvania’s Limited Food Establishment registration covers eligible shelf-stable baked goods, costs $35, and asks for submissions at least 60 days before operating. Confirm recipes, any pet or well-water conditions, and pickup traffic with the state and your township.</li>
+        <li><strong>Test interest at the real price.</strong> Before approval, gather a no-payment interest list for 15 boxes at $24 with the pickup window stated. After approval, run two prepaid drops. Look for 12 of 15 sales and at least six buyers returning for the second drop.</li>
+        <li><strong>Grow to the weekly sales target.</strong> At $24 per box, 15 weekly orders bring in $1,440 over four weeks, 24 bring in $2,304, and 32 bring in $3,072. That last step means 64 baked items a week and roughly 32 to 64 regular customers, depending on how often they buy.</li>
+      </ol>
+      <div class="panel business-kitchen">
+        <h3>For sandwiches and refrigerated meals</h3>
+        <p>Use a qualifying commercial kitchen and confirm your own license with Bucks County. Nefarious Eats in Quakertown lists daytime member rates of $25/hour through 20 hours per month and $24/hour for 21–40 hours, plus $250 onboarding and a $500 refundable deposit. Confirm rates, booking terms, and availability before quoting customers.</p>
+        <p class="business-sources"><a href="https://www.pa.gov/services/pda/apply-for-or-renew-a-limited-food-establishment-registration">PA home-food registration</a> · <a href="https://tinicumtownship.org/zoning-code-enforcement/">Tinicum zoning</a> · <a href="https://www.buckscounty.gov/DocumentCenter/View/3531/Shared-facility-agreement-SA-154">Bucks County shared-kitchen agreement</a> · <a href="https://www.nefariouseats.com/membership">Nefarious Eats rates</a> · <a href="https://www.buckscounty.gov/1176/Local-Small-Business-Resources">Bucks County business support</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Bucks County Business &amp; Jobs Directory © 2026</span>
+      <a href="https://techmore.github.io/">Part of Techmore</a>
+      <a href="https://github.com/techmore/bucks-county-business-jobs">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
