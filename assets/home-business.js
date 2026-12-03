@@ -7,13 +7,14 @@
     bread: { price: 24, unitsPerSession: 32, sessions: 4, unitCost: 6, monthlyOverhead: 150, hoursPerSession: 12, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 },
     dinner: { price: 42, unitsPerSession: 18, sessions: 4, unitCost: 16, monthlyOverhead: 150, hoursPerSession: 7, ownerHourlyRate: 25, rentalPerHour: 25, rentedHoursPerSession: 4 },
     sandwich: { price: 8, unitsPerSession: 47, sessions: 8, unitCost: 4.13, monthlyOverhead: 150, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 4 },
+    route: { price: 9, unitsPerSession: 28, unsoldPerSession: 4, sessions: 12, unitCost: 4.75, monthlyOverhead: 250, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 3 },
     website: { price: 300, unitsPerSession: 1, sessions: 10, unitCost: 12, monthlyOverhead: 80, hoursPerSession: 3, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 }
   };
   const whole = new Intl.NumberFormat("en-US");
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
   const hourly = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   const resultFields = results.querySelectorAll("[data-result]");
-  const unitFields = new Set(["monthlyUnits", "requiredPerSession", "breakEvenUnits", "afterLaborBreakEvenUnits"]);
+  const unitFields = new Set(["monthlyUnits", "monthlyUnsold", "requiredPerSession", "breakEvenUnits", "afterLaborBreakEvenUnits"]);
 
   function render() {
     const fields = [...form.querySelectorAll("input[type=number]")];
@@ -49,7 +50,7 @@
   }
 
   function applyPreset(name) {
-    for (const [key, value] of Object.entries(presets[name])) form.elements[key].value = value;
+    for (const [key, value] of Object.entries({ unsoldPerSession: 0, ...presets[name] })) form.elements[key].value = value;
   }
 
   for (const comparison of document.querySelectorAll("[data-comparison]")) {

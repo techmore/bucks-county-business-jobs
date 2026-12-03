@@ -19,6 +19,8 @@ assert.deepEqual(BusinessModel.calculate(bread), {
   requiredUnits: 125,
   requiredPerSession: 32,
   monthlyUnits: 128,
+  monthlyUnsold: 0,
+  wasteCost: 0,
   revenue: 3072,
   cashCosts: 918,
   cashRemaining: 2154,
@@ -59,6 +61,20 @@ assert.equal(atTwentyFive.cashRemaining, 537.12);
 assert.equal(atFifty.cashRemaining, atTwentyFive.cashRemaining);
 assert.equal(atFifty.effectiveHourly, atTwentyFive.effectiveHourly);
 assert.ok(atFifty.afterLaborBreakEvenUnits > atTwentyFive.afterLaborBreakEvenUnits);
+
+const route = { ...bread, price: 9, unitCost: 4.75, sessions: 12, unitsPerSession: 28,
+  hoursPerSession: 5, rentedHoursPerSession: 3, rentalPerHour: 24, monthlyOverhead: 250,
+  unsoldPerSession: 4 };
+const routeProjection = BusinessModel.calculate(route);
+assert.equal(routeProjection.revenue, 3024);
+assert.equal(routeProjection.cashCosts, 2938);
+assert.equal(routeProjection.cashRemaining, 86);
+assert.equal(routeProjection.monthlyUnsold, 48);
+assert.equal(routeProjection.wasteCost, 228);
+assert.equal(routeProjection.breakEvenUnits, 316);
+assert.equal(BusinessModel.calculate({ ...route, unitCost: 3.5 }).cashRemaining, 566);
+assert.equal(BusinessModel.calculate({ ...route, unitsPerSession: 24, unsoldPerSession: 8 }).cashRemaining, -346);
+assert.throws(() => BusinessModel.calculate({ ...route, unsoldPerSession: -1 }), /Unsold units/);
 
 const noSales = BusinessModel.calculate({ ...bread, hoursPerSession: 0, unitsPerSession: 0 });
 assert.equal(noSales.revenue, 0);

@@ -30,7 +30,8 @@
 
   function calculate({
     target, price, unitCost, sessions, hoursPerSession, rentalPerHour,
-    monthlyOverhead, ownerHourlyRate, unitsPerSession, rentedHoursPerSession = hoursPerSession
+    monthlyOverhead, ownerHourlyRate, unitsPerSession, rentedHoursPerSession = hoursPerSession,
+    unsoldPerSession = 0
   }) {
     const targetCents = cents(target, "Revenue target");
     const priceCents = cents(price, "Price per sale", 0.01);
@@ -40,15 +41,19 @@
     const ownerRateCents = cents(ownerHourlyRate, "Owner hourly rate");
     count(sessions, "Monthly sessions", 1);
     count(unitsPerSession, "Sales per session");
+    count(unsoldPerSession, "Unsold units per session");
     number(hoursPerSession, "Owner hours per session");
     number(rentedHoursPerSession, "Rented hours per session");
 
     const requiredUnits = Math.ceil(targetCents / priceCents);
     const monthlyUnits = sessions * unitsPerSession;
+    const monthlyUnsold = sessions * unsoldPerSession;
     const totalHours = sessions * hoursPerSession;
     const rentedHours = sessions * rentedHoursPerSession;
     const rentalCost = Math.round(rentalRateCents * rentedHours);
-    const fixedCost = overheadCents + rentalCost;
+    // Project the same number of unsold units per session when calculating break-even.
+    const wasteCost = monthlyUnsold * unitCostCents;
+    const fixedCost = overheadCents + rentalCost + wasteCost;
     const revenue = monthlyUnits * priceCents;
     const cashCosts = (monthlyUnits * unitCostCents) + fixedCost;
     const cashRemaining = revenue - cashCosts;
@@ -57,7 +62,7 @@
     const afterLabor = cashRemaining - laborValue;
     const contribution = priceCents - unitCostCents;
 
-    if (![monthlyUnits, revenue, cashCosts, fullFixedCost, afterLabor].every(Number.isSafeInteger)) {
+    if (![monthlyUnits, monthlyUnsold, revenue, cashCosts, fullFixedCost, afterLabor].every(Number.isSafeInteger)) {
       throw new RangeError("The monthly totals are too large.");
     }
 
@@ -65,6 +70,8 @@
       requiredUnits,
       requiredPerSession: Math.ceil(requiredUnits / sessions),
       monthlyUnits,
+      monthlyUnsold,
+      wasteCost: wasteCost / 100,
       revenue: revenue / 100,
       cashCosts: cashCosts / 100,
       cashRemaining: cashRemaining / 100,
