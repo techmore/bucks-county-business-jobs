@@ -28,7 +28,7 @@
     <section class="business-intro" aria-labelledby="business-title">
       <p class="eyebrow">Pipersville · Tinicum · Ottsville</p>
       <h1 id="business-title">Plan a home-based business</h1>
-      <p class="lead">See how many orders it takes to reach $3,000 in monthly sales, what it costs to fill them, and what you can test before spending on equipment.</p>
+      <p class="lead">See how many orders it takes to reach $3,000 in monthly sales and how much cash you keep after business expenses.</p>
       <div class="business-jumps"><a href="#calculator">Revenue calculator</a><a href="#local-market">Local market</a><a href="#start">How to start</a><a href="#sandwich-pilot">Breakfast sandwich pilot</a></div>
     </section>
 
@@ -68,7 +68,7 @@
               <label>Cash cost per unit ($)<input name="unitCost" type="number" min="0" step="0.01" value="6" required></label>
               <label>Other monthly cash costs ($)<input name="monthlyOverhead" type="number" min="0" step="0.01" value="150" required></label>
               <label>Your hours per session<input name="hoursPerSession" type="number" min="0" step="0.25" value="12" required></label>
-              <label>Your hourly pay target ($)<input name="ownerHourlyRate" type="number" min="0" step="0.01" value="25" required></label>
+              <label>Hourly earnings benchmark ($)<input name="ownerHourlyRate" type="number" min="0" step="0.01" value="25" required></label>
               <label>Kitchen rental rate ($/hour)<input name="rentalPerHour" type="number" min="0" step="0.01" value="0" required></label>
               <label>Kitchen hours per session<input name="rentedHoursPerSession" type="number" min="0" step="0.25" value="0" required></label>
             </div>
@@ -78,19 +78,19 @@
           </div>
           <section class="business-results" aria-labelledby="results-title">
             <h3 id="results-title">Monthly projection</h3>
-            <p class="business-revenue" data-result="revenue">$3,072</p>
+            <p class="business-result-label">Cash you keep before taxes</p>
+            <p class="business-revenue" data-result="cashRemaining">$2,154</p>
             <p class="business-target" id="business-target-summary" role="status">125 units a month to reach $3,000.</p>
             <dl>
               <div><dt>Planned units</dt><dd data-result="monthlyUnits">128</dd></div>
               <div><dt>Units per session to hit target</dt><dd data-result="requiredPerSession">32</dd></div>
+              <div><dt>Sales revenue</dt><dd data-result="revenue">$3,072</dd></div>
               <div><dt>Cash operating costs</dt><dd data-result="cashCosts">$918</dd></div>
-              <div><dt>Cash left before owner pay and taxes</dt><dd data-result="cashRemaining">$2,154</dd></div>
-              <div><dt>Value of your time</dt><dd data-result="laborValue">$1,200</dd></div>
-              <div class="business-result-total"><dt>Left after paying yourself</dt><dd data-result="afterLabor">$954</dd></div>
-              <div><dt>Cash left per owner hour</dt><dd data-result="effectiveHourly">$44.88</dd></div>
-              <div><dt>Break-even units at planned hours</dt><dd data-result="afterLaborBreakEvenUnits">75</dd></div>
+              <div class="business-result-total"><dt>Cash you keep per hour worked</dt><dd data-result="effectiveHourly">$44.88</dd></div>
+              <div><dt>Cash break-even units</dt><dd data-result="breakEvenUnits">9</dd></div>
+              <div><dt>Units needed for your hourly benchmark</dt><dd data-result="afterLaborBreakEvenUnits">75</dd></div>
             </dl>
-            <p class="business-result-note">Projections exclude taxes and one-time equipment or startup costs. Replace the estimates with your measured costs and hours.</p>
+            <p class="business-result-note">The hourly benchmark helps you judge whether the work is worth your time. Your cash stays the same when you change that benchmark. Figures exclude taxes and one-time startup costs.</p>
           </section>
         </div>
       </form>
@@ -134,7 +134,7 @@
       <ol class="business-steps">
         <li><strong>Time 12 pork roll, egg and cheese sandwiches on your current griddle.</strong> Use one bread choice. Include preheating, assembly, wrapping, and cleanup. Record the batch yield, total time, and ingredient cost from receipts.</li>
         <li><strong>Find a buyer for 25 sandwiches at $8.</strong> Ask one shop, contractor, or office about a specific day and time and a $200 group order. Gauge interest before booking. Take payment and fulfill the order after the kitchen and licensing are in place.</li>
-        <li><strong>Aim for 94 sandwiches a week.</strong> Four orders of about 24 each reach that volume. At $8, 94 a week brings in $3,008 over four weeks. With two weekly kitchen sessions and a $25/hr owner pay target, food, packaging and payment fees need to land at about $2.90 per sandwich to cover costs at that volume. If you can consolidate the same orders into one weekly four-hour rental, test that in the calculator before adding accounts.</li>
+        <li><strong>Aim for 94 sandwiches a week.</strong> Four orders of about 24 each reach that volume. At $8, 94 a week brings in $3,008 over four weeks. At the starting costs and two weekly kitchen sessions, you keep about $537 before taxes, or $13.43 per hour worked. Bringing food, packaging and payment fees down to about $2.90 per sandwich would bring that to about $25 per hour. If you can consolidate the same orders into one weekly four-hour rental, test that in the calculator before adding accounts.</li>
       </ol>
       <p>Use your own griddle for practice. For sales, show the equipment label to the approved kitchen and Bucks County before relying on it. A kitchen that provides an approved griddle may simplify the setup.</p>
       <p class="business-sources"><a href="https://plumsteaddiner.com/menu/">Plumstead Diner price</a> · <a href="https://www.buckscounty.gov/DocumentCenter/View/2067/Plan-Review-Application-and-Guide-for-Submitting-Application-SA-85SA-86#page=5">Bucks County equipment requirements</a></p>

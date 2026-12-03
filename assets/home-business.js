@@ -13,7 +13,7 @@
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
   const hourly = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   const resultFields = results.querySelectorAll("[data-result]");
-  const unitFields = new Set(["monthlyUnits", "requiredPerSession", "afterLaborBreakEvenUnits"]);
+  const unitFields = new Set(["monthlyUnits", "requiredPerSession", "breakEvenUnits", "afterLaborBreakEvenUnits"]);
 
   function render() {
     const fields = [...form.querySelectorAll("input[type=number]")];
@@ -28,7 +28,7 @@
       const difference = Math.round((model.revenue - inputs.target) * 100) / 100;
       const progress = difference < 0 ? `${dollars.format(-difference)} below target.` :
         difference > 0 ? `${dollars.format(difference)} above target.` : "At target.";
-      summary.textContent = `${whole.format(model.requiredUnits)} units a month to reach ${dollars.format(inputs.target)}. ${progress}`;
+      summary.textContent = `${whole.format(model.requiredUnits)} units a month to reach ${dollars.format(inputs.target)} in sales. ${progress}`;
       for (const field of resultFields) {
         const key = field.dataset.result;
         const value = model[key];
@@ -54,10 +54,10 @@
 
   for (const comparison of document.querySelectorAll("[data-comparison]")) {
     const model = BusinessModel.calculate({ target: 3000, ...presets[comparison.dataset.comparison] });
-    const afterPay = dollars.format(Math.abs(model.afterLabor));
-    comparison.textContent = model.afterLabor < 0
-      ? afterPay + " short of owner pay"
-      : afterPay + " after owner pay";
+    const cash = dollars.format(Math.abs(model.cashRemaining));
+    comparison.textContent = model.cashRemaining < 0
+      ? cash + " cash shortfall"
+      : cash + " cash you keep";
   }
 
   form.addEventListener("input", ({ target }) => {

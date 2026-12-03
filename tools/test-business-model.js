@@ -50,6 +50,16 @@ assert.equal(sandwiches.breakEvenUnits, 235);
 assert.equal(sandwiches.afterLaborBreakEvenUnits, 472);
 assert.equal(BusinessModel.calculate({ ...bread, rentalPerHour: 20 }).rentalCost, 960);
 
+const sandwichPilot = { ...bread, price: 8, unitCost: 4.13, sessions: 8, unitsPerSession: 47,
+  hoursPerSession: 5, rentedHoursPerSession: 4, rentalPerHour: 24 };
+const atTwentyFive = BusinessModel.calculate({ ...sandwichPilot, ownerHourlyRate: 25 });
+const atFifty = BusinessModel.calculate({ ...sandwichPilot, ownerHourlyRate: 50 });
+assert.equal(atTwentyFive.revenue, 3008);
+assert.equal(atTwentyFive.cashRemaining, 537.12);
+assert.equal(atFifty.cashRemaining, atTwentyFive.cashRemaining);
+assert.equal(atFifty.effectiveHourly, atTwentyFive.effectiveHourly);
+assert.ok(atFifty.afterLaborBreakEvenUnits > atTwentyFive.afterLaborBreakEvenUnits);
+
 const noSales = BusinessModel.calculate({ ...bread, hoursPerSession: 0, unitsPerSession: 0 });
 assert.equal(noSales.revenue, 0);
 assert.equal(noSales.cashRemaining, -150);

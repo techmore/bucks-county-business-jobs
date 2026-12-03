@@ -192,6 +192,11 @@
   font-size: 1rem;
 }
 
+.business-result-label {
+  margin: 0 0 4px;
+  color: #e0ecdc;
+}
+
 .business-revenue {
   margin: 0;
   font-size: clamp(2.4rem, 5vw, 4rem);
