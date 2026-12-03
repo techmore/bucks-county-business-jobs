@@ -122,6 +122,21 @@ assert.throws(() => BusinessModel.calculate({ ...bread, monthlyOverhead: NaN }),
 assert.throws(() => BusinessModel.calculate({ ...bread, rentedHoursPerSession: -1 }), /Rented hours/);
 assert.throws(() => BusinessModel.calculate({ ...bread, unitsPerSession: Number.MAX_SAFE_INTEGER }), /monthly totals/);
 
+const coffeeInputs = {
+  servingsBrewed: 24, servingsSold: 21, servingOunces: 10, gramsPerServing: 18,
+  bagPrice: 23.82, bagPounds: 3, servingSupplies: 0.20, standalonePrice: 2, equipmentCost: 79.99
+};
+const coffee = BusinessModel.calculateCoffee(coffeeInputs);
+assert.equal(coffee.brewOunces, 240);
+assert.equal(coffee.groundsGrams, 432);
+assert.equal(coffee.batchCost, 11.76);
+assert.equal(coffee.costPerCup, 0.56);
+assert.equal(coffee.standaloneContribution, 30.24);
+assert.equal(coffee.recoveryCups, 56);
+assert.equal(BusinessModel.calculateCoffee({ ...coffeeInputs, servingsSold: 0 }).costPerCup, null);
+assert.equal(BusinessModel.calculateCoffee({ ...coffeeInputs, standalonePrice: 0.50 }).recoveryCups, null);
+assert.throws(() => BusinessModel.calculateCoffee({ ...coffeeInputs, servingsSold: 25 }), /exceed cups brewed/);
+
 const browser = vm.createContext({});
 vm.runInContext(fs.readFileSync(require.resolve("../assets/business-model"), "utf8"), browser);
 assert.equal(browser.BusinessModel.calculate(bread).revenue, 3072);

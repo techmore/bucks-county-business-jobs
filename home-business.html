@@ -29,7 +29,7 @@
       <p class="eyebrow">Pipersville · Tinicum · Ottsville</p>
       <h1 id="business-title">Plan a home-based business</h1>
       <p class="lead">Model sales and the cash you keep after business expenses. Start with $500 a week for a breakfast route or $3,000 a month for the other offers.</p>
-      <div class="business-jumps"><a href="#value-breakfast">Value breakfast menu</a><a href="#ingredient-prices">Ingredient prices</a><a href="#calculator">Revenue calculator</a><a href="#local-market">Local market</a><a href="#start">How to start</a><a href="#sandwich-pilot">Breakfast sandwich pilot</a><a href="#breakfast-route">Business-park breakfast route</a><a href="#hashbrown-combo">Breakfast and hash brown combo</a><a href="#hosting-care">$99 hosting and care</a></div>
+      <div class="business-jumps"><a href="#value-breakfast">Value breakfast menu</a><a href="#ingredient-prices">Ingredient prices</a><a href="#coffee">Coffee for the route</a><a href="#calculator">Revenue calculator</a><a href="#local-market">Local market</a><a href="#start">How to start</a><a href="#sandwich-pilot">Breakfast sandwich pilot</a><a href="#breakfast-route">Business-park breakfast route</a><a href="#hashbrown-combo">Breakfast and hash brown combo</a><a href="#hosting-care">$99 hosting and care</a></div>
     </section>
 
     <section id="calculator" aria-labelledby="calculator-title">
@@ -256,6 +256,58 @@
           <p class="business-sources"><a href="https://ordering.wawacatering.com/index.cfm?action=menu-category&amp;category-id=1&amp;fuseaction=order">Wawa catering menu</a> · <a href="https://www.buckscounty.gov/473/Retail-Food-Facility-Program">Bucks County retail food program</a></p>
         </article>
       </div>
+    </section>
+
+    <section id="coffee" aria-labelledby="coffee-title">
+      <div class="business-section-title">
+        <h2 id="coffee-title">Batch-brew the coffee at the kitchen</h2>
+        <p>Start with one regular drip coffee that tastes good black and with cream. Use the approved kitchen’s batch brewer if it has one and carry the coffee in an insulated dispenser. The model brews 24 ten-ounce portions and sells 21, matching the number of combos at a value-menu stop.</p>
+      </div>
+      <div class="business-market">
+        <article class="panel">
+          <h3>Insulated dispenser for the route</h3>
+          <p>One 2.5-gallon dispenser holds 320 fl oz, enough for the 240 fl oz batch with room for pouring losses. A Choice insulated model was listed at <strong>$79.99</strong> before shipping and taxes. Confirm the kitchen’s brewer and try its dispenser before buying. An airpot is a smaller insulated pump dispenser. Three 3-liter Bunn airpots would cover the same batch, at about $208 before shipping and taxes.</p>
+          <p class="business-sources"><a href="https://www.webstaurantstore.com/choice-2-5-gallon-black-insulated-beverage-dispenser/176BEVDP2BK.html">2.5-gallon insulated dispenser</a> · <a href="https://www.webstaurantstore.com/bunn-32130-0100-3-liter-stainless-steel-lined-lever-action-airpot/234321300000.html">3-liter airpot</a></p>
+        </article>
+        <article class="panel">
+          <h3>An electric urn suits a fixed site</h3>
+          <p>A samovar-style hot-water urn is useful for tea or instant coffee. A commercial coffee urn brews coffee itself. Costco Business lists a Hamilton Beach 60-cup commercial model with NSF certification, with its price hidden. Check actual fluid ounces, since the advertised cup count uses a smaller serving than this model’s 10 oz cup. The electric option needs a site-approved outlet and enough time to brew before pickup.</p>
+          <p class="business-sources"><a href="https://www.costcobusinessdelivery.com/p/-/Hamilton-Beach-Commercial-Coffee-Urn%2C-Brushed-Aluminum%2C-60-cups/4201120278">Commercial electric coffee urn</a></p>
+        </article>
+      </div>
+      <form id="coffee-model-form" class="business-workspace">
+        <div class="panel business-inputs">
+          <h3>Coffee batch calculator</h3>
+          <div class="business-fields">
+            <label>Cups brewed<input name="servingsBrewed" type="number" min="1" step="1" value="24" required></label>
+            <label>Cups sold<input name="servingsSold" type="number" min="0" step="1" value="21" required></label>
+            <label>Serving size (fl oz)<input name="servingOunces" type="number" min="1" step="0.1" value="10" required></label>
+            <label>Grounds per brewed serving (g)<input name="gramsPerServing" type="number" min="1" step="0.1" value="18" required></label>
+            <label>Bag weight (lb)<input name="bagPounds" type="number" min="0.01" step="0.01" value="3" required></label>
+            <label>Bag price ($)<input name="bagPrice" type="number" min="0" step="0.01" value="23.82" required></label>
+            <label>Cup, lid and other supplies ($ per sale)<input name="servingSupplies" type="number" min="0" step="0.01" value="0.20" required></label>
+            <label>Standalone cup price ($)<input name="standalonePrice" type="number" min="0" step="0.01" value="2" required></label>
+            <label>Equipment cost ($)<input name="equipmentCost" type="number" min="0" step="0.01" value="79.99" required></label>
+          </div>
+          <p class="meta">The supply allowance includes 15¢ for the cup and lid and 5¢ for filters and condiments. Measure actual brew yield and adjust the grounds for your coffee and serving size.</p>
+          <p class="business-error" id="coffee-model-error" role="alert" hidden></p>
+        </div>
+        <section class="business-results" aria-labelledby="coffee-results-title">
+          <h3 id="coffee-results-title">Cost per cup sold</h3>
+          <p class="business-revenue" data-coffee-result="costPerCup" aria-live="polite">$0.56</p>
+          <dl>
+            <div><dt>Brewed coffee needed (fl oz)</dt><dd data-coffee-result="brewOunces">240</dd></div>
+            <div><dt>Brewed coffee needed (L)</dt><dd data-coffee-result="brewLiters">7.1</dd></div>
+            <div><dt>Coffee grounds (g)</dt><dd data-coffee-result="groundsGrams">432</dd></div>
+            <div><dt>Batch cost with cups and supplies</dt><dd data-coffee-result="batchCost">$11.76</dd></div>
+            <div><dt>Standalone sales less batch cost</dt><dd data-coffee-result="standaloneContribution">$30.24</dd></div>
+            <div><dt>Standalone cups to cover equipment</dt><dd data-coffee-result="recoveryCups">56</dd></div>
+          </dl>
+          <p class="business-result-note">Standalone sales exclude overhead, your time and taxes. Coffee in a breakfast combo is already part of combo revenue.</p>
+        </section>
+      </form>
+      <p>At the starting 56¢ per cup sold, coffee runs 6¢ over the value menu’s 50¢ allowance. At 21 cups per stop, that’s about $10 across eight stops. Keep the $6.99 combo price for the pilot and measure actual costs before changing it.</p>
+      <p class="business-sources"><a href="https://sameday.costco.com/store/costco/products/127325-kirkland-signature-100-colombian-coffee-48-oz-3-lb">Costco Same-Day coffee price</a> · <a href="https://www.webstaurantstore.com/choice-10-oz-cafe-print-poly-paper-hot-cup-and-lid-pack/50010CAFE100.html">Cup and lid price</a> · <a href="https://sca.coffee/s/2017-SCA-CHB-Program-Requirements-ba6g.pdf#page=3">Specialty Coffee Association brew ratio</a></p>
     </section>
 
     <section id="hosting-care" aria-labelledby="hosting-title">

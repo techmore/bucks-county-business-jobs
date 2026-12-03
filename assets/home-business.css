@@ -255,6 +255,10 @@
   font-size: 0.85rem;
 }
 
+#coffee-model-form {
+  margin-top: 16px;
+}
+
 .business-kitchen + .business-kitchen {
   margin-top: 14px;
 }

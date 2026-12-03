@@ -85,7 +85,43 @@
     };
   }
 
-  const BusinessModel = { calculate };
+  function calculateCoffee({
+    servingsBrewed, servingsSold, servingOunces, gramsPerServing,
+    bagPrice, bagPounds, servingSupplies, standalonePrice, equipmentCost
+  }) {
+    count(servingsBrewed, "Cups brewed", 1);
+    count(servingsSold, "Cups sold");
+    if (servingsSold > servingsBrewed) throw new RangeError("Cups sold cannot exceed cups brewed.");
+    number(servingOunces, "Serving size", 1);
+    number(gramsPerServing, "Grounds per serving", 1);
+    number(bagPounds, "Bag weight", 0.01);
+    const bagCents = cents(bagPrice, "Coffee bag price");
+    const supplyCents = cents(servingSupplies, "Supplies per serving");
+    const priceCents = cents(standalonePrice, "Standalone price");
+    const equipmentCents = cents(equipmentCost, "Equipment cost");
+
+    const brewOunces = servingsBrewed * servingOunces;
+    const groundsGrams = servingsBrewed * gramsPerServing;
+    const batchCost = Math.round(groundsGrams * bagCents / (bagPounds * 453.59237)) +
+      servingsSold * supplyCents;
+    const standaloneContribution = servingsSold * priceCents - batchCost;
+    if (![brewOunces, groundsGrams].every(Number.isFinite) ||
+        ![batchCost, standaloneContribution].every(Number.isSafeInteger)) {
+      throw new RangeError("The coffee batch totals are too large.");
+    }
+
+    return {
+      brewOunces,
+      brewLiters: brewOunces * 0.02957353,
+      groundsGrams,
+      batchCost: batchCost / 100,
+      costPerCup: servingsSold ? batchCost / servingsSold / 100 : null,
+      standaloneContribution: standaloneContribution / 100,
+      recoveryCups: breakEven(equipmentCents, servingsSold ? standaloneContribution / servingsSold : 0)
+    };
+  }
+
+  const BusinessModel = { calculate, calculateCoffee };
   if (typeof module === "object" && module.exports) module.exports = BusinessModel;
   else root.BusinessModel = BusinessModel;
 })(globalThis);

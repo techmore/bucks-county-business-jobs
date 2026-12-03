@@ -85,3 +85,39 @@
   });
   render();
 })();
+
+(() => {
+  const form = document.querySelector("#coffee-model-form");
+  const error = document.querySelector("#coffee-model-error");
+  const resultFields = form.querySelectorAll("[data-coffee-result]");
+  const amounts = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+  const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const moneyFields = new Set(["batchCost", "costPerCup", "standaloneContribution"]);
+
+  function render() {
+    const inputs = [...form.querySelectorAll("input")];
+    try {
+      const invalid = inputs.find((input) => !input.validity.valid);
+      if (invalid) {
+        throw new RangeError(`${invalid.closest("label").textContent.trim()}. ${invalid.validationMessage}`);
+      }
+      const model = BusinessModel.calculateCoffee(
+        Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber]))
+      );
+      for (const field of resultFields) {
+        const key = field.dataset.coffeeResult;
+        const value = model[key];
+        field.textContent = value === null ? "—" : (moneyFields.has(key) ? dollars : amounts).format(value);
+      }
+      error.hidden = true;
+    } catch (problem) {
+      error.textContent = problem.message;
+      error.hidden = false;
+      for (const field of resultFields) field.textContent = "—";
+    }
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  render();
+})();
