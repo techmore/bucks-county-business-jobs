@@ -1,3 +1,5 @@
+const breakfastSalesTaxRate = 0.06;
+
 (() => {
   const form = document.querySelector("#business-model-form");
   const results = form.querySelector(".business-results");
@@ -191,7 +193,7 @@ bindCostCalculator(
       return;
     }
     const model = BusinessModel.calculateBreakfastBatch({
-      ...Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber])), ownerHourlyRate: 0
+      ...Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber])), ownerHourlyRate: 0, salesTaxRate: breakfastSalesTaxRate
     });
     for (const output of outputs) {
       const [scenario, key] = output.dataset.batchResult.split(".");
@@ -267,7 +269,7 @@ bindCostCalculator(
         const key = group.dataset.preorderShift;
         values[key] = Object.fromEntries([...group.querySelectorAll("input")].map((input) => [input.name.slice(key.length + 1), input.valueAsNumber]));
       }
-      const model = BusinessModel.calculatePreorderWeek({ ...values, ownerHourlyRate: 0 });
+      const model = BusinessModel.calculatePreorderWeek({ ...values, ownerHourlyRate: 0, salesTaxRate: breakfastSalesTaxRate });
       summary.textContent = `${dollars.format(model.morningRemaining)} per week for you`;
       for (const output of outputs) {
         const key = output.dataset.preorderResult;

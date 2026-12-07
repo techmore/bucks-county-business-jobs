@@ -239,6 +239,12 @@ assert.equal(BusinessModel.calculatePreorderWeek({ ...ownedKitchenSix, weeklyOve
 assert.equal(BusinessModel.calculateBreakfastBatch({
   kitchenHours: 2, ownerHours: 3.5, coffeeShare: 40, kitchenHourlyRate: 0, ownerHourlyRate: 0
 }).twoDozen.remaining, 154.22);
+const approvedSitePlan = { ...ownedKitchenSix, weeklyOverhead: 40, salesTaxRate: 0.06 };
+const approvedSite = BusinessModel.calculatePreorderWeek(approvedSitePlan);
+assert.equal(approvedSite.morningRevenue, 1269.96);
+assert.equal(approvedSite.morningFees, 54.78);
+assert.equal(approvedSite.morningRemaining, 878.90);
+assert.equal(approvedSite.sandwichesNeededPerMorning, 20);
 const unpaidOwnerHours = { ...morningPreorders, ownerHours: 5 };
 const longerDay = BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekday: unpaidOwnerHours, saturday: unpaidOwnerHours });
 assert.equal(longerDay.morningRemaining, ownerCash.morningRemaining);

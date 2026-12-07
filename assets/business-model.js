@@ -227,33 +227,34 @@
     return Math.round(revenue * preorderRates.cardRate + tickets * preorderRates.cardFixedCents);
   }
 
-  function preorderOrder(sandwiches, coffees, revenue, tickets = 1) {
+  function preorderOrder(sandwiches, coffees, revenue, tickets = 1, salesTaxRate = 0) {
     const supplies = preorderSupplies(sandwiches, coffees);
-    const fees = preorderPaymentFee(revenue, tickets);
+    const fees = preorderPaymentFee(revenue * (1 + salesTaxRate), tickets);
     return { supplies, fees, contribution: revenue - supplies - fees };
   }
 
   function calculateBreakfastBatch({
     kitchenHours, ownerHours, coffeeShare, sandwichPrice = breakfastSandwichPrice, coffeePrice = 1.99,
-    kitchenHourlyRate = preorderRates.kitchenPerHour, ownerHourlyRate = preorderRates.ownerPerHour
+    kitchenHourlyRate = preorderRates.kitchenPerHour, ownerHourlyRate = preorderRates.ownerPerHour, salesTaxRate = 0
   }) {
     const kitchen = cents(number(kitchenHours, "Kitchen hours") * number(kitchenHourlyRate, "Kitchen hourly rate"), "Kitchen cost");
     const hours = number(ownerHours, "Owner hours");
     const labor = cents(hours * number(ownerHourlyRate, "Owner hourly rate"), "Owner pay");
+    const taxRate = number(salesTaxRate, "Sales tax rate");
     const sandwichCents = cents(sandwichPrice, "Sandwich price");
     const coffeeCents = cents(coffeePrice, "Coffee price");
     number(coffeeShare, "Coffee orders per 100 sandwiches");
     if (coffeeShare > 100) throw new RangeError("Choose up to 100 paid coffees per 100 sandwiches.");
 
     function ticket(sandwiches, coffees, revenue) {
-      const order = preorderOrder(sandwiches, coffees, revenue);
+      const order = preorderOrder(sandwiches, coffees, revenue, 1, taxRate);
       return { sale: revenue / 100, cost: (order.supplies + order.fees) / 100, contribution: order.contribution / 100 };
     }
 
     function morning(sandwiches) {
       const coffees = Math.round(sandwiches * coffeeShare / 100);
       const revenue = sandwiches * sandwichCents + coffees * coffeeCents;
-      const { contribution } = preorderOrder(sandwiches, coffees, revenue, sandwiches);
+      const { contribution } = preorderOrder(sandwiches, coffees, revenue, sandwiches, taxRate);
       const remaining = (contribution - kitchen - labor) / 100;
       return { coffees, sales: revenue / 100, remaining, hourly: hours > 0 ? remaining / hours : null };
     }
@@ -291,7 +292,7 @@
   function calculatePreorderWeek({
     weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice = breakfastSandwichPrice, coffeePrice, morningCapacity = 24,
     bundlePrice = 16, bundleCoffee = 1, cashTarget = 100, repeatHouseholds = 12, repeatVisits = 2, repeatPaidCoffees = 0,
-    kitchenHourlyRate = preorderRates.kitchenPerHour, ownerHourlyRate = preorderRates.ownerPerHour
+    kitchenHourlyRate = preorderRates.kitchenPerHour, ownerHourlyRate = preorderRates.ownerPerHour, salesTaxRate = 0
   }) {
     const kitchenRate = number(kitchenHourlyRate, "Kitchen hourly rate");
     const overhead = cents(weeklyOverhead, "Other weekly costs");
@@ -304,6 +305,7 @@
     count(repeatVisits, "Weekly visits per household");
     count(repeatPaidCoffees, "Paid coffees per repeat order");
     if (weekdays > 5) throw new RangeError("Use up to five weekdays plus Saturday.");
+    const taxRate = number(salesTaxRate, "Sales tax rate");
     const sandwichCents = cents(sandwichPrice, "Sandwich price");
     const coffeeCents = cents(coffeePrice, "Coffee price");
     const bundleCents = cents(bundlePrice, "Two-sandwich price");
@@ -319,7 +321,7 @@
       const brewed = servedCoffees + extraCoffees;
       const waste = Math.round(extraBuns * preorderRecipe.extraBunCents + extraCoffees * preorderRecipe.brewCentsPerCup);
       const tickets = Math.max(sandwiches, servedCoffees) - bundles - doubleBundleOrders;
-      const { supplies, fees, contribution } = preorderOrder(sandwiches, servedCoffees, revenue, tickets);
+      const { supplies, fees, contribution } = preorderOrder(sandwiches, servedCoffees, revenue, tickets, taxRate);
       return {
         revenue,
         supplies,
@@ -402,7 +404,7 @@
     const morningKitchen = weekdayResult.kitchenCents * weekdays + saturdayResult.kitchenCents;
     const morningOwner = weekdayResult.ownerCents * weekdays + saturdayResult.ownerCents;
     const familyOrderPrice = 3000 + repeatPaidCoffees * coffeeCents;
-    const familyOrderContribution = preorderOrder(4, repeatPaidCoffees, familyOrderPrice).contribution;
+    const familyOrderContribution = preorderOrder(4, repeatPaidCoffees, familyOrderPrice, 1, taxRate).contribution;
     const repeatRemaining = repeatOrders * familyOrderContribution - morningKitchen - morningOwner - overhead;
     const singleContribution = shift(1, 0, emptyShift).remaining;
 
