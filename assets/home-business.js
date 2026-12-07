@@ -165,8 +165,9 @@ bindCostCalculator(
       for (const output of outputs) {
         const key = output.dataset.preorderResult;
         const value = model[key];
-        if (value === null) output.textContent = "More than 12 slots";
-        else if (key.startsWith("afternoonMinimum") || key === "morningCoffees") output.textContent = String(value);
+        if (key.startsWith("coffeeWeeks")) output.textContent = value === null ? "No coffee brewed" : `${value.toFixed(1)} weeks`;
+        else if (value === null) output.textContent = "More than 12 slots";
+        else if (key.startsWith("afternoonMinimum") || key === "morningCoffees" || key === "morningBrewed") output.textContent = String(value);
         else output.textContent = dollars.format(value);
       }
       error.hidden = true;
