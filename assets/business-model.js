@@ -184,6 +184,29 @@
     };
   }
 
+  function calculateSandwichTiming({ sandwiches, setupMinutes, minutesPerRound, sandwichesPerRound }) {
+    count(sandwiches, "Sandwiches", 1);
+    count(setupMinutes, "Other kitchen minutes");
+    count(minutesPerRound, "Minutes per round", 1);
+    count(sandwichesPerRound, "Sandwiches per round", 1);
+    const rounds = Math.ceil(sandwiches / sandwichesPerRound);
+    const elapsedMinutes = setupMinutes + rounds * minutesPerRound;
+    const bookedMinutes = Math.ceil(elapsedMinutes / 15) * 15;
+    return { rounds, elapsedMinutes, bookedHours: bookedMinutes / 60 };
+  }
+
+  function calculateFoodStartup({ managers, coursePrice, countyCertificate, license, planReview, inspection, initialStock }) {
+    count(managers, "Certified managers");
+    const certification = managers * (cents(coursePrice, "Course and exam") + cents(countyCertificate, "County certificate"));
+    const permits = certification + cents(license, "Food facility license") + cents(planReview, "Plan review")
+      + cents(inspection, "Additional inspection fee");
+    return {
+      certification: certification / 100,
+      permits: permits / 100,
+      startup: (permits + cents(initialStock, "Initial stock")) / 100
+    };
+  }
+
   function calculatePreorderWeek({
     weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice, coffeePrice,
     bundlePrice = 16, bundleCoffee = 1, cashTarget = 100, repeatHouseholds = 12, repeatVisits = 2, repeatPaidCoffees = 0
@@ -423,7 +446,10 @@
     };
   }
 
-  const BusinessModel = { calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade, calculatePreorderWeek, calculateSolarDay };
+  const BusinessModel = {
+    calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade,
+    calculateSandwichTiming, calculateFoodStartup, calculatePreorderWeek, calculateSolarDay
+  };
   if (typeof module === "object" && module.exports) module.exports = BusinessModel;
   else root.BusinessModel = BusinessModel;
 })(globalThis);

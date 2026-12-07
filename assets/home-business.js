@@ -139,6 +139,12 @@ bindCostCalculator(
   BusinessModel.calculateOvenUpgrade,
   ["requiredOrders", "requiredOrdersPerStop", "weeksAtFullSurplus"]
 );
+bindCostCalculator(
+  document.querySelector("#food-startup-form"),
+  document.querySelector("#food-startup-error"),
+  "data-startup-result",
+  BusinessModel.calculateFoodStartup
+);
 
 (() => {
   const form = document.querySelector("#preorder-week-form");
@@ -184,6 +190,67 @@ bindCostCalculator(
     }
   }
 
+  form.addEventListener("input", render);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  render();
+})();
+
+(() => {
+  const form = document.querySelector("#sandwich-timing-form");
+  const financials = document.querySelector("#preorder-financials");
+  const preorderForm = document.querySelector("#preorder-week-form");
+  const error = document.querySelector("#sandwich-timing-error");
+  const status = document.querySelector("#sandwich-timing-status");
+  const cases = [...form.querySelectorAll("[data-timing-size]")].map((row) => ({
+    size: Number(row.dataset.timingSize),
+    roundTime: row.querySelector("input"),
+    rounds: row.querySelector("[data-timing-rounds]"),
+    elapsed: row.querySelector("[data-timing-elapsed]"),
+    button: row.querySelector("button"),
+    result: null
+  }));
+
+  function render() {
+    const { sandwiches, setupMinutes } = form.elements;
+    let invalid = !sandwiches.validity.valid || !setupMinutes.validity.valid;
+    for (const row of cases) {
+      row.result = sandwiches.validity.valid && setupMinutes.validity.valid && row.roundTime.validity.valid
+        ? BusinessModel.calculateSandwichTiming({
+          sandwiches: sandwiches.valueAsNumber,
+          setupMinutes: setupMinutes.valueAsNumber,
+          minutesPerRound: row.roundTime.valueAsNumber,
+          sandwichesPerRound: row.size
+        }) : null;
+      row.button.disabled = row.result === null;
+      if (row.result) {
+        row.rounds.textContent = `${row.result.rounds} ${row.result.rounds === 1 ? "round" : "rounds"}`;
+        row.elapsed.textContent = `${row.result.elapsedMinutes} min`;
+        row.button.textContent = `Use ${row.result.bookedHours} hr`;
+        row.button.setAttribute("aria-label", `${row.button.textContent} from the ${row.size}-sandwich round`);
+      } else {
+        invalid = true;
+        row.rounds.textContent = "—";
+        row.elapsed.textContent = "—";
+        row.button.textContent = "Use time";
+      }
+    }
+    status.hidden = true;
+    error.hidden = !invalid;
+    error.textContent = invalid ? "Use 1–24 sandwiches, 0–120 other minutes and 1–60 minutes for each round." : "";
+  }
+
+  for (const row of cases) {
+    row.button.addEventListener("click", () => {
+      if (!row.result) return;
+      const hours = row.result.bookedHours;
+      preorderForm.elements.namedItem("weekday-kitchenHours").value = hours;
+      preorderForm.elements.namedItem("saturday-kitchenHours").value = hours;
+      preorderForm.dispatchEvent(new Event("input", { bubbles: true }));
+      financials.open = true;
+      status.textContent = `Applied ${hours} hr of kitchen time to each morning using ${row.size} sandwiches per round.`;
+      status.hidden = false;
+    });
+  }
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
   render();

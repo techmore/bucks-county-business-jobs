@@ -250,6 +250,44 @@
   grid-column: 1 / -1;
 }
 
+.preorder-financials {
+  margin-top: 16px;
+}
+
+.preorder-financials summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 10px;
+}
+
+.sandwich-timing-table {
+  margin-top: 16px;
+}
+
+.sandwich-timing-table small {
+  display: block;
+  font-weight: 500;
+}
+
+.sandwich-timing-table input {
+  width: 5ch;
+  font: inherit;
+}
+
+.sandwich-timing-table :is(input, button) {
+  min-height: 40px;
+  padding: 4px;
+  border: 1px solid #a5b29f;
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.sandwich-timing-table button {
+  cursor: pointer;
+  font: inherit;
+}
+
 .preorder-inputs fieldset,
 .preorder-repeat fieldset {
   min-width: 0;

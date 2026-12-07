@@ -186,8 +186,29 @@
     <section id="preorder-week" aria-labelledby="preorder-week-title">
       <div class="business-section-title">
         <h2 id="preorder-week-title">Sandwich preorder planner</h2>
-        <p>Open four weekday mornings plus Saturday. Offer 24 preorder slots each morning, with an $8 sourdough sausage-and-egg sandwich and a separate $1.99 Finger Lakes coffee. Set weekdays to one to model the original two-day pilot.</p>
+        <p>Time a 24-sandwich run first. Then check whether $8 sandwiches and $1.99 coffee cover kitchen time and owner pay.</p>
       </div>
+      <form id="sandwich-timing-form" class="panel business-kitchen" aria-labelledby="sandwich-timing-title">
+        <h3 id="sandwich-timing-title">How long will the griddle take?</h3>
+        <div class="business-fields">
+          <label>Sandwiches to make <input name="sandwiches" type="number" min="1" max="24" step="1" value="24" required></label>
+          <label>Other kitchen minutes <input name="setupMinutes" type="number" min="0" max="120" step="1" value="30" required></label>
+        </div>
+        <table class="business-scenario-table sandwich-timing-table">
+          <thead><tr><th scope="col">Per round</th><th scope="col">Min/round</th><th scope="col">Elapsed</th><th scope="col">Booked</th></tr></thead>
+          <tbody>
+            <tr data-timing-size="4"><th scope="row">4 <small data-timing-rounds>6 rounds</small></th><td><input type="number" min="1" max="60" step="1" value="8" required aria-label="Minutes per round for four sandwiches"></td><td data-timing-elapsed>78 min</td><td><button type="button" aria-label="Use booked time for four sandwiches per round">Use 1.5 hr</button></td></tr>
+            <tr data-timing-size="8"><th scope="row">8 <small data-timing-rounds>3 rounds</small></th><td><input type="number" min="1" max="60" step="1" value="8" required aria-label="Minutes per round for eight sandwiches"></td><td data-timing-elapsed>54 min</td><td><button type="button" aria-label="Use booked time for eight sandwiches per round">Use 1 hr</button></td></tr>
+            <tr data-timing-size="12"><th scope="row">12 <small data-timing-rounds>2 rounds</small></th><td><input type="number" min="1" max="60" step="1" value="8" required aria-label="Minutes per round for twelve sandwiches"></td><td data-timing-elapsed>46 min</td><td><button type="button" aria-label="Use booked time for twelve sandwiches per round">Use 1 hr</button></td></tr>
+          </tbody>
+        </table>
+        <p>Eight minutes is an example. Time from starting the round until the sandwiches are packed and the griddle is ready for the next round. Count any prep, warm-up, or cleanup that happens outside those rounds under other kitchen minutes. Eight sandwiches take 16 eggs and eight patties, so confirm they fit the way you cook before planning around that round size.</p>
+        <p>Booked time rounds up to 15-minute blocks. The button applies that kitchen time to both morning shifts. Enter combined owner-hours separately, including prep outside the rental.</p>
+        <p id="sandwich-timing-error" class="business-error" role="alert" hidden></p>
+        <p id="sandwich-timing-status" role="status" hidden></p>
+      </form>
+      <details class="preorder-financials" id="preorder-financials">
+      <summary>Open sales and profit calculator</summary>
       <form id="preorder-week-form" class="business-workspace" aria-labelledby="preorder-week-title">
         <div class="panel business-inputs preorder-inputs">
           <fieldset class="business-fields">
@@ -294,6 +315,31 @@
           <p>Spread repeat orders across the open mornings and cap each morning at six four-sandwich orders. Keep a paid order count by pickup day to catch a Saturday rush before it exceeds the oven’s capacity.</p>
         </section>
       </form>
+      <section class="panel business-kitchen preorder-notes" id="food-startup" aria-labelledby="food-startup-title">
+        <h3 id="food-startup-title">Bucks County startup costs</h3>
+        <p>ServSafe Manager is valid for five years. Apply separately for Bucks County’s manager certificate, which follows your exam certificate’s expiration. The county requires a certified manager on site during operations that prepare foods such as eggs and sausage. A new food business needs a passing inspection and its own license, including when it uses a rented shared kitchen. <a href="https://www.servsafe.com/access/SS/Catalog/ProductDetail/SSMCT7XONLPROC">ServSafe course and exam</a> · <a href="https://www.buckscounty.gov/1150/Certified-Food-Safety-Manager-Program-CF">Bucks County manager requirements</a> · <a href="https://www.buckscounty.gov/1149/Permanent-Yearly-Food-Facilities">Licensing and inspection</a> · <a href="https://www.buckscounty.gov/DocumentCenter/View/3531/Shared-facility-agreement-SA-154">Shared facility agreement</a></p>
+        <form id="food-startup-form" class="business-workspace" aria-labelledby="food-startup-title">
+          <div class="business-fields">
+            <label>Managers to certify <input name="managers" type="number" min="0" max="20" step="1" value="1" required></label>
+            <label>Course and proctored exam per person ($) <input name="coursePrice" type="number" min="0" step="0.01" value="179" required></label>
+            <label>County certificate per person ($) <input name="countyCertificate" type="number" min="0" step="0.01" value="80" required></label>
+            <label>Annual take-out license ($) <input name="license" type="number" min="0" step="0.01" value="345" required></label>
+            <label>Plan review if required ($) <input name="planReview" type="number" min="0" step="0.01" value="335" required></label>
+            <label>Additional inspection fee if quoted ($) <input name="inspection" type="number" min="0" step="0.01" value="0" required></label>
+            <label>First grocery and supplies shop ($) <input name="initialStock" type="number" min="0" step="0.01" value="204.47" required></label>
+            <p id="food-startup-error" class="business-error business-field-wide" role="alert" hidden></p>
+          </div>
+          <section class="business-results" aria-labelledby="food-startup-result-title">
+            <h3 id="food-startup-result-title">Cash to set aside</h3>
+            <p class="business-revenue" data-startup-result="startup" aria-live="polite">$1,143.47</p>
+            <dl>
+              <div><dt>Manager certification</dt><dd data-startup-result="certification">$259.00</dd></div>
+              <div><dt>Certification and facility fees</dt><dd data-startup-result="permits">$939.00</dd></div>
+            </dl>
+          </section>
+        </form>
+        <p>The 2026 schedule lists $345 for annual take-out without seating and $335 for standard for-profit plan review. The published license application gives the license fee, and the county lists separate charges for additional compliance inspections. Confirm the opening inspection fee and any plan review with Bucks County at <a href="tel:+12153453318">215-345-3318</a> before booking. The budget starts with the <a href="#saturday-preorders">Saturday full-pack shop</a>. <a href="https://www.buckscounty.gov/DocumentCenter/View/20334/2026-Fee-Schedule-ADM-71-PDF">2026 county fees</a> · <a href="https://www.buckscounty.gov/DocumentCenter/View/2063/Rules-and-Regulations-for-Conducting-and-Operating-Food-Facilities-PDF#page=5">County inspection rules</a></p>
+      </section>
       <div class="panel business-kitchen preorder-notes">
         <h3>Plan the coffee around paid orders</h3>
         <p>Bundle sandwiches count toward total sandwiches sold. When two bundles share a payment, count two bundles sold and one order combining two bundles. Coffees included in bundles are added to brew volume automatically. Compare $16 with one coffee against $15 with zero included. The weekly target uses morning sandwich and coffee sales and holds bundle prices fixed. Consider <a href="#power-purchases">backup power and solar</a> and any sales from leftover coffee or buns after the main menu reliably covers its costs and owner pay.</p>
@@ -302,6 +348,7 @@
         <p>If customers want iced coffee, test it with brewed coffee reserved before service and chilled promptly using the kitchen’s approved process. Keep frozen desserts out of the pilot margin until you have a repeatable recipe, paid demand, and confirmation of which requirements apply to your equipment and production site. <a href="https://www.buckscounty.gov/473/Retail-Food-Facility-Program">Bucks County food facility program</a> · <a href="https://www.pa.gov/agencies/pda/food/food-safety/dairy-and-dairy-product-manufacturing">Pennsylvania frozen dessert program</a></p>
         <p>The model uses about $1.67 of supplies per sandwich, 46¢ per unsold bun, 69¢ per coffee brewed and 17¢ per coffee served, based on the <a href="#saturday-preorders">Saturday cost breakdown</a>. Coffee inventory assumes 18 g of grounds per 10 fl oz pour. Fees are 3% plus 10¢ per ticket, pairing coffees with sandwiches where possible. Kitchen time is $24/hour and combined owner time is $25/hour. Include shopping, prep, pickup and cleanup in owner-hours. Enter spoilage beyond the extra buns and coffee under other weekly costs. Prices are before sales tax.</p>
       </div>
+      </details>
     </section>
 
     <section id="saturday-preorders" aria-labelledby="saturday-preorders-title">

@@ -174,6 +174,16 @@ assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, ordersPerStop:
 assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, setupCost: 100 }).weeklyReserve, 77.38);
 assert.throws(() => BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, savingWeeks: 0 }), /Weeks to save/);
 
+const timing = { sandwiches: 24, setupMinutes: 30, minutesPerRound: 8 };
+assert.deepEqual(BusinessModel.calculateSandwichTiming({ ...timing, sandwichesPerRound: 4 }), { rounds: 6, elapsedMinutes: 78, bookedHours: 1.5 });
+assert.deepEqual(BusinessModel.calculateSandwichTiming({ ...timing, sandwichesPerRound: 8 }), { rounds: 3, elapsedMinutes: 54, bookedHours: 1 });
+assert.deepEqual(BusinessModel.calculateSandwichTiming({ ...timing, sandwichesPerRound: 12 }), { rounds: 2, elapsedMinutes: 46, bookedHours: 1 });
+assert.deepEqual(BusinessModel.calculateSandwichTiming({ ...timing, sandwiches: 9, sandwichesPerRound: 8, minutesPerRound: 12 }), { rounds: 2, elapsedMinutes: 54, bookedHours: 1 });
+
+const foodStartup = { managers: 1, coursePrice: 179, countyCertificate: 80, license: 345, planReview: 335, inspection: 0, initialStock: 204.47 };
+assert.deepEqual(BusinessModel.calculateFoodStartup(foodStartup), { certification: 259, permits: 939, startup: 1143.47 });
+assert.equal(BusinessModel.calculateFoodStartup({ ...foodStartup, managers: 2, planReview: 0, inspection: 50 }).startup, 1117.47);
+
 const morningPreorders = { sandwiches: 22, coffees: 9, extraBuns: 2, extraCoffees: 1, kitchenHours: 2, ownerHours: 3.5 };
 const preorderWeek = {
   weekday: morningPreorders, saturday: morningPreorders,
