@@ -1,6 +1,6 @@
 (() => {
   const form = document.querySelector("#business-model-form");
-  const results = document.querySelector(".business-results");
+  const results = form.querySelector(".business-results");
   const summary = document.querySelector("#business-target-summary");
   const error = document.querySelector("#business-error");
   const presets = {
@@ -161,34 +161,82 @@ bindCostCalculator(
 (() => {
   const section = document.querySelector("#breakfast-small-batch");
   const form = section.querySelector("#breakfast-batch-form");
+  const weekly = document.querySelector("#preorder-week-form");
+  const priceFields = [weekly.elements.sandwichPrice, weekly.elements.coffeePrice];
+  const saturdayHours = new Map([
+    [form.elements.kitchenHours, weekly.elements.namedItem("saturday-kitchenHours")],
+    [form.elements.ownerHours, weekly.elements.namedItem("saturday-ownerHours")]
+  ]);
   const outputs = section.querySelectorAll("[data-batch-result]");
   const cases = section.querySelectorAll("[data-batch-case]");
   const error = section.querySelector("#breakfast-batch-error");
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
   function render() {
-    const inputs = [...form.querySelectorAll("input")];
+    const inputs = [...form.querySelectorAll("input"), ...priceFields];
     const invalid = inputs.find((input) => !input.validity.valid);
     if (invalid) {
-      error.textContent = invalid.validationMessage;
+      const priceInvalid = priceFields.some((input) => !input.validity.valid);
+      error.textContent = priceInvalid
+        ? "Enter valid sandwich and coffee prices in the weekly plan."
+        : invalid.validationMessage;
       error.hidden = false;
       for (const output of form.querySelectorAll("[data-batch-result]")) output.textContent = "—";
+      if (priceInvalid) {
+        for (const output of section.querySelectorAll(".batch-order-table [data-batch-result^='single']")) {
+          output.textContent = "—";
+        }
+      }
       for (const scenario of cases) delete scenario.dataset.cash;
       return;
     }
     const model = BusinessModel.calculateBreakfastBatch(Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber])));
     for (const output of outputs) {
       const [scenario, key] = output.dataset.batchResult.split(".");
-      const value = model[scenario][key];
+      const value = key ? model[scenario][key] : model[scenario];
       output.textContent = key === "coffees" ? String(value) : dollars.format(value);
     }
     for (const scenario of cases) scenario.dataset.cash = model[scenario.dataset.batchCase].remaining < 0 ? "loss" : "gain";
     error.hidden = true;
   }
 
-  form.addEventListener("input", render);
+  form.addEventListener("input", (event) => {
+    const saturdayField = saturdayHours.get(event.target);
+    if (saturdayField && event.target.validity.valid) {
+      saturdayField.value = event.target.value;
+      weekly.dispatchEvent(new Event("input", { bubbles: true }));
+    } else {
+      render();
+    }
+  });
+  weekly.addEventListener("input", () => {
+    for (const [quickField, saturdayField] of saturdayHours) quickField.value = saturdayField.value;
+    render();
+  });
   form.addEventListener("submit", (event) => event.preventDefault());
   render();
+})();
+
+(() => {
+  function revealLinkedSection() {
+    let fragment;
+    try {
+      fragment = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = document.getElementById(fragment);
+    let opened = false;
+    for (let disclosure = target?.closest("details"); disclosure; disclosure = disclosure.parentElement.closest("details")) {
+      if (disclosure.open) continue;
+      disclosure.open = true;
+      opened = true;
+    }
+    if (opened) requestAnimationFrame(() => target.scrollIntoView());
+  }
+
+  window.addEventListener("hashchange", revealLinkedSection);
+  revealLinkedSection();
 })();
 
 (() => {
@@ -197,6 +245,7 @@ bindCostCalculator(
   const shifts = form.querySelectorAll("[data-preorder-shift]");
   const outputs = form.querySelectorAll("[data-preorder-result]");
   const error = document.querySelector("#preorder-week-error");
+  const summary = document.querySelector("#preorder-week-summary");
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   const counts = new Set([
     "morningCoffees", "morningIncludedCoffees", "morningBrewed", "morningSandwiches", "morningTickets",
@@ -217,6 +266,7 @@ bindCostCalculator(
         values[key] = Object.fromEntries([...group.querySelectorAll("input")].map((input) => [input.name.slice(key.length + 1), input.valueAsNumber]));
       }
       const model = BusinessModel.calculatePreorderWeek(values);
+      summary.textContent = `${dollars.format(model.morningRemaining)} per week after owner pay`;
       for (const output of outputs) {
         const key = output.dataset.preorderResult;
         const value = model[key];
@@ -231,6 +281,7 @@ bindCostCalculator(
     } catch (problem) {
       error.textContent = problem.message;
       error.hidden = false;
+      summary.textContent = "Check the weekly inputs";
       for (const output of outputs) output.textContent = "—";
     }
   }
@@ -343,4 +394,62 @@ bindCostCalculator(
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
   render();
+})();
+
+(() => {
+  const storageKey = "bucks-breakfast-planner-v1";
+  const status = document.querySelector("#planner-storage-status");
+  const forms = [...document.querySelectorAll([
+    "#preorder-week-form", "#breakfast-batch-form", "#sandwich-timing-form",
+    "#food-startup-form", "#muffin-pilot-form", "#bagel-test-form"
+  ].join(","))];
+  const savedFields = new Map(forms.map((form) => [form, [...form.elements].filter((field) =>
+    field.name && (form.id !== "breakfast-batch-form" || field.name === "coffeeShare"))]));
+  let saved = {};
+
+  function recalculate() {
+    for (const form of forms) form.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    if (stored && typeof stored === "object" && !Array.isArray(stored)) saved = stored;
+  } catch {
+    // The planner is usable even if the browser blocks storage.
+  }
+  for (const [form, fields] of savedFields) {
+    for (const field of fields) {
+      const value = saved[form.id]?.[field.name];
+      if (typeof value !== "string") continue;
+      const previous = field.value;
+      field.value = value;
+      if (!field.value || !field.validity.valid) field.value = previous;
+    }
+  }
+  recalculate();
+
+  for (const [form, fields] of savedFields) {
+    form.addEventListener("input", () => {
+      if (fields.some((field) => !field.validity.valid) || form.querySelector(".business-error:not([hidden])")) return;
+      saved[form.id] = Object.fromEntries(fields.map((field) => [field.name, field.value]));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+        status.textContent = "Plan saved in this browser.";
+      } catch {
+        status.textContent = "This browser couldn’t save the plan.";
+      }
+    });
+  }
+
+  document.querySelector("#planner-reset").addEventListener("click", () => {
+    for (const form of forms) form.reset();
+    recalculate();
+    saved = {};
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {
+      // The input fields have already been reset.
+    }
+    status.textContent = "Starting assumptions restored.";
+  });
 })();

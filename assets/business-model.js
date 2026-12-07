@@ -207,37 +207,55 @@
     };
   }
 
-  const preorderBrewCents = 1717 / 25;
+  // Costed Saturday batch. Keep full cents through each shift calculation.
+  const preorderRecipe = {
+    sandwichesPerBatch: 24,
+    sandwichSuppliesCents: 4010,
+    coffeeServiceCents: 414,
+    brewCentsPerCup: 1717 / 25,
+    extraBunCents: 46
+  };
+  const preorderRates = { kitchenPerHour: 24, ownerPerHour: 25, cardRate: 0.03, cardFixedCents: 10 };
 
   function preorderSupplies(sandwiches, coffees) {
-    return Math.round((sandwiches * 4010 + coffees * 414) / 24 + coffees * preorderBrewCents);
+    const { sandwichesPerBatch, sandwichSuppliesCents, coffeeServiceCents, brewCentsPerCup } = preorderRecipe;
+    return Math.round((sandwiches * sandwichSuppliesCents + coffees * coffeeServiceCents) / sandwichesPerBatch + coffees * brewCentsPerCup);
   }
 
   function preorderPaymentFee(revenue, tickets) {
-    return Math.round(revenue * 0.03 + tickets * 10);
+    return Math.round(revenue * preorderRates.cardRate + tickets * preorderRates.cardFixedCents);
   }
 
-  function calculateBreakfastBatch({ kitchenHours, ownerHours, coffeeShare }) {
-    const kitchen = cents(kitchenHours * 24, "Kitchen cost");
-    const labor = cents(ownerHours * 25, "Owner pay");
+  function preorderOrder(sandwiches, coffees, revenue, tickets = 1) {
+    const supplies = preorderSupplies(sandwiches, coffees);
+    const fees = preorderPaymentFee(revenue, tickets);
+    return { supplies, fees, contribution: revenue - supplies - fees };
+  }
+
+  function calculateBreakfastBatch({ kitchenHours, ownerHours, coffeeShare, sandwichPrice = 8, coffeePrice = 1.99 }) {
+    const kitchen = cents(kitchenHours * preorderRates.kitchenPerHour, "Kitchen cost");
+    const labor = cents(ownerHours * preorderRates.ownerPerHour, "Owner pay");
+    const sandwichCents = cents(sandwichPrice, "Sandwich price");
+    const coffeeCents = cents(coffeePrice, "Coffee price");
     number(coffeeShare, "Coffee orders per 100 sandwiches");
     if (coffeeShare > 100) throw new RangeError("Choose up to 100 paid coffees per 100 sandwiches.");
 
-    function ticket(sandwiches, coffees, revenue, tickets = 1) {
-      const cost = preorderSupplies(sandwiches, coffees) + preorderPaymentFee(revenue, tickets);
-      return { cost: cost / 100, contribution: (revenue - cost) / 100 };
+    function ticket(sandwiches, coffees, revenue) {
+      const order = preorderOrder(sandwiches, coffees, revenue);
+      return { sale: revenue / 100, cost: (order.supplies + order.fees) / 100, contribution: order.contribution / 100 };
     }
 
     function morning(sandwiches) {
       const coffees = Math.round(sandwiches * coffeeShare / 100);
-      const revenue = sandwiches * 800 + coffees * 199;
-      const { cost } = ticket(sandwiches, coffees, revenue, sandwiches);
-      return { coffees, sales: revenue / 100, remaining: (revenue - Math.round(cost * 100) - kitchen - labor) / 100 };
+      const revenue = sandwiches * sandwichCents + coffees * coffeeCents;
+      const { contribution } = preorderOrder(sandwiches, coffees, revenue, sandwiches);
+      return { coffees, sales: revenue / 100, remaining: (contribution - kitchen - labor) / 100 };
     }
 
     return {
       dozen: morning(12), twoDozen: morning(24),
-      single: ticket(1, 0, 800), singleCoffee: ticket(1, 1, 999),
+      coffeePrice: coffeeCents / 100,
+      single: ticket(1, 0, sandwichCents), singleCoffee: ticket(1, 1, sandwichCents + coffeeCents),
       pair: ticket(2, 0, 1500), pairCoffee: ticket(2, 1, 1600), twoPairs: ticket(4, 0, 3000)
     };
   }
@@ -245,13 +263,13 @@
   function calculateMuffinPilot({ price }) {
     const unitPrice = cents(price, "Muffin price");
     const batchCost = 720;
-    const ownerPay = 625;
-    const extraKitchen = 1200;
+    const ownerPay = cents(preorderRates.ownerPerHour * 0.25, "Owner pay");
+    const extraKitchen = cents(preorderRates.kitchenPerHour * 0.5, "Extra kitchen cost");
     const results = {};
     for (const sold of [6, 10, 12]) {
       const revenue = sold * unitPrice;
       // An add-on shares an existing order's fixed payment fee.
-      const remaining = revenue - Math.round(revenue * 0.03) - batchCost - ownerPay;
+      const remaining = revenue - preorderPaymentFee(revenue, 0) - batchCost - ownerPay;
       results[`sold${sold}`] = remaining / 100;
       results[`extra${sold}`] = (remaining - extraKitchen) / 100;
     }
@@ -259,9 +277,9 @@
   }
 
   function calculateBagelSubstitution({ bagelPrice }) {
-    const change = cents(bagelPrice, "Cost per bagel") - 46;
-    const singleCost = preorderSupplies(1, 0) + preorderPaymentFee(800, 1);
-    return { singleCost: (singleCost + change) / 100, batchChange: (24 * change) / 100 };
+    const change = cents(bagelPrice, "Cost per bagel") - preorderRecipe.extraBunCents;
+    const { supplies, fees } = preorderOrder(1, 0, 800);
+    return { singleCost: (supplies + fees + change) / 100, batchChange: (24 * change) / 100 };
   }
 
   function calculatePreorderWeek({
@@ -288,10 +306,9 @@
       const revenue = singles * price + bundles * bundleCents + coffees * coffeeCents;
       const servedCoffees = coffees + includedCoffees;
       const brewed = servedCoffees + extraCoffees;
-      const supplies = preorderSupplies(sandwiches, servedCoffees);
-      const waste = Math.round(extraBuns * 46 + extraCoffees * preorderBrewCents);
+      const waste = Math.round(extraBuns * preorderRecipe.extraBunCents + extraCoffees * preorderRecipe.brewCentsPerCup);
       const tickets = Math.max(sandwiches, servedCoffees) - bundles - doubleBundleOrders;
-      const fees = preorderPaymentFee(revenue, tickets);
+      const { supplies, fees, contribution } = preorderOrder(sandwiches, servedCoffees, revenue, tickets);
       return {
         revenue,
         supplies,
@@ -307,7 +324,7 @@
         ownerCents,
         extraBuns,
         extraCoffees,
-        remaining: revenue - supplies - waste - fees - kitchenCents - ownerCents
+        remaining: contribution - waste - kitchenCents - ownerCents
       };
     }
 
@@ -323,8 +340,8 @@
       return shift(sandwiches, coffees, {
         bundles,
         doubleBundleOrders,
-        kitchenCents: cents(input.kitchenHours * 24, `${label} kitchen cost`),
-        ownerCents: cents(input.ownerHours * 25, `${label} owner pay`),
+        kitchenCents: cents(input.kitchenHours * preorderRates.kitchenPerHour, `${label} kitchen cost`),
+        ownerCents: cents(input.ownerHours * preorderRates.ownerPerHour, `${label} owner pay`),
         extraBuns: count(input.extraBuns ?? 0, `${label} extra buns`),
         extraCoffees: count(input.extraCoffees ?? 0, `${label} extra coffees`)
       });
@@ -343,7 +360,7 @@
         + shift(saturday.sandwiches, saturday.coffees, saturdayResult, price).remaining - overhead;
       let lower = 0;
       // Two cents of headroom cover the per-shift payment-fee rounding.
-      let upper = Math.ceil(Math.max(0, target - remainingAtPrice(0)) / (morningSingles * 0.97)) + 2;
+      let upper = Math.ceil(Math.max(0, target - remainingAtPrice(0)) / (morningSingles * (1 - preorderRates.cardRate))) + 2;
       while (lower < upper) {
         const price = Math.floor((lower + upper) / 2);
         if (remainingAtPrice(price) < target) lower = price + 1;
@@ -369,8 +386,7 @@
     const morningKitchen = weekdayResult.kitchenCents * weekdays + saturdayResult.kitchenCents;
     const morningOwner = weekdayResult.ownerCents * weekdays + saturdayResult.ownerCents;
     const familyOrderPrice = 3000 + repeatPaidCoffees * coffeeCents;
-    const familyOrderSupplies = preorderSupplies(4, repeatPaidCoffees);
-    const familyOrderContribution = familyOrderPrice - familyOrderSupplies - preorderPaymentFee(familyOrderPrice, 1);
+    const familyOrderContribution = preorderOrder(4, repeatPaidCoffees, familyOrderPrice).contribution;
     const repeatRemaining = repeatOrders * familyOrderContribution - morningKitchen - morningOwner - overhead;
     const singleContribution = shift(1, 0, emptyShift).remaining;
 

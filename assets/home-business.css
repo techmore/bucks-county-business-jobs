@@ -7,38 +7,76 @@
 .business-planner section[id],
 #sandwich-cost-form,
 #sandwich-timing-form,
-#preorder-week-form {
+#preorder-week-form,
+#breakfast-batch-form,
+.breakfast-planner details[id] {
   scroll-margin-top: 150px;
 }
 
-.business-intro {
-  margin-bottom: 40px;
-  padding: clamp(24px, 5vw, 58px);
-  border: 1px solid #d5e0ce;
-  border-radius: 20px;
-  background: linear-gradient(125deg, #e3eddc, #f0f4e9 72%);
-}
-
-.business-intro h1 {
-  max-width: 15ch;
-  margin: 0;
-  font-size: clamp(2.35rem, 6vw, 4.7rem);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-}
-
-.business-intro .lead {
-  max-width: 59ch;
-  margin: 16px 0 20px;
-}
-
-.business-jumps {
+.planner-shortcuts,
+.planner-library-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 6px 18px;
 }
 
-.business-jumps a,
+.planner-shortcuts {
+  padding: 0 4px;
+}
+
+.planner-shortcuts a,
+.planner-library-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green-dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.planner-library {
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.planner-library > summary,
+.preorder-financials > summary {
+  min-height: 44px;
+  padding-block: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.planner-library[open] {
+  padding-bottom: 18px;
+}
+
+.planner-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.planner-save button {
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .business-sources a {
   color: var(--green-dark);
   font-weight: 700;
@@ -254,12 +292,47 @@
 
 .preorder-financials {
   margin-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
-.preorder-financials summary {
-  cursor: pointer;
+.planner-summary-value {
+  margin-inline-start: 7px;
+  color: var(--green-dark);
+  font-size: 0.88rem;
   font-weight: 700;
+}
+
+#preorder-week-form > .business-results {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#preorder-week-form > .preorder-inputs {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.preorder-options,
+.preorder-breakdown {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.preorder-breakdown {
+  border-color: #56755f;
+}
+
+.preorder-options summary,
+.preorder-breakdown summary,
+.preorder-repeat summary {
+  min-height: 44px;
   padding-block: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.preorder-inputs .preorder-options fieldset {
+  margin: 4px 0 14px;
 }
 
 .sandwich-timing-table {
@@ -427,7 +500,11 @@
   padding: clamp(22px, 4.25vw, 46px);
 }
 
-.batch-hero h2 {
+.breakfast-planner > .breakfast-batch {
+  margin-top: 0;
+}
+
+.batch-hero h1 {
   max-width: 12ch;
   margin: 0;
   font-family: Georgia, serif;
@@ -658,7 +735,7 @@
     grid-template-columns: 1fr;
   }
 
-  .batch-hero h2 br {
+  .batch-hero h1 br {
     display: none;
   }
 
@@ -668,6 +745,10 @@
 
   .batch-hero img {
     height: clamp(132px, 37vw, 205px);
+  }
+
+  .planner-shortcuts {
+    gap: 4px 14px;
   }
 
   .batch-controls {
@@ -685,6 +766,12 @@
   .batch-order-table {
     font-size: 0.86rem;
   }
+
+  #preorder-week-form > .business-results,
+  #preorder-week-form > .preorder-inputs {
+    grid-column: auto;
+    grid-row: auto;
+  }
 }
 
 @media (max-width: 390px) {
@@ -694,5 +781,18 @@
 
   .business-option {
     padding-inline: 8px;
+  }
+
+  .sandwich-timing-table {
+    table-layout: fixed;
+    font-size: 0.82rem;
+  }
+
+  .sandwich-timing-table :is(th, td) {
+    padding-inline: 3px;
+  }
+
+  .sandwich-timing-table :is(input, button) {
+    max-width: 100%;
   }
 }
