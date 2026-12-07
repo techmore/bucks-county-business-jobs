@@ -246,7 +246,12 @@
   grid-column: 1 / -1;
 }
 
-.preorder-inputs fieldset {
+.preorder-repeat {
+  grid-column: 1 / -1;
+}
+
+.preorder-inputs fieldset,
+.preorder-repeat fieldset {
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -258,7 +263,12 @@
   margin-top: 16px;
 }
 
-.preorder-inputs legend {
+.preorder-repeat .business-scenario-table {
+  margin-top: 16px;
+}
+
+.preorder-inputs legend,
+.preorder-repeat legend {
   padding: 0;
   margin-bottom: 8px;
   font-weight: 700;

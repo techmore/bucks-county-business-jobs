@@ -147,6 +147,10 @@ bindCostCalculator(
   const outputs = form.querySelectorAll("[data-preorder-result]");
   const error = document.querySelector("#preorder-week-error");
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const counts = new Set([
+    "morningCoffees", "morningIncludedCoffees", "morningBrewed", "morningSandwiches", "morningTickets",
+    "repeatOrders", "repeatUnfilled", "repeatSandwiches", "repeatOpenSlots", "repeatSinglesForTarget"
+  ]);
 
   function render() {
     try {
@@ -167,8 +171,9 @@ bindCostCalculator(
         const value = model[key];
         if (key.startsWith("coffeeWeeks")) output.textContent = value === null ? "No coffee brewed" : `${value.toFixed(1)} weeks`;
         else if (key === "sandwichPriceForTarget" && value === null) output.textContent = "No single-sandwich sales";
+        else if (key === "repeatSinglesForTarget" && value === null) output.textContent = "No margin on singles";
         else if (value === null) output.textContent = "More than 12 slots";
-        else if (key.startsWith("afternoonMinimum") || ["morningCoffees", "morningIncludedCoffees", "morningBrewed", "morningSandwiches", "morningTickets"].includes(key)) output.textContent = String(value);
+        else if (key.startsWith("afternoonMinimum") || counts.has(key)) output.textContent = String(value);
         else output.textContent = dollars.format(value);
       }
       error.hidden = true;

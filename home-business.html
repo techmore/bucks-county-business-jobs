@@ -205,6 +205,7 @@
             <label>Sandwiches sold <input name="weekday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
             <label>Paid coffees sold <input name="weekday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
             <label>Two-sandwich bundles sold <input name="weekday-bundles" type="number" min="0" max="12" step="1" value="0" required></label>
+            <label>Orders combining two bundles <input name="weekday-doubleBundleOrders" type="number" min="0" max="6" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="weekday-extraBuns" type="number" min="0" max="24" step="1" value="2" required></label>
             <label>Extra coffee pours brewed <input name="weekday-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Kitchen hours <input name="weekday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
@@ -215,6 +216,7 @@
             <label>Sandwiches sold <input name="saturday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
             <label>Paid coffees sold <input name="saturday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
             <label>Two-sandwich bundles sold <input name="saturday-bundles" type="number" min="0" max="12" step="1" value="0" required></label>
+            <label>Orders combining two bundles <input name="saturday-doubleBundleOrders" type="number" min="0" max="6" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="saturday-extraBuns" type="number" min="0" max="24" step="1" value="2" required></label>
             <label>Extra coffee pours brewed <input name="saturday-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Kitchen hours <input name="saturday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
@@ -225,6 +227,7 @@
             <label>Sandwiches sold <input name="afternoon-sandwiches" type="number" min="0" max="12" step="1" value="12" required></label>
             <label>Paid coffees sold <input name="afternoon-coffees" type="number" min="0" max="12" step="1" value="5" required></label>
             <label>Two-sandwich bundles sold <input name="afternoon-bundles" type="number" min="0" max="6" step="1" value="0" required></label>
+            <label>Orders combining two bundles <input name="afternoon-doubleBundleOrders" type="number" min="0" max="3" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="afternoon-extraBuns" type="number" min="0" max="12" step="1" value="0" required></label>
             <label>Extra coffee pours brewed <input name="afternoon-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Extra kitchen hours <input name="afternoon-kitchenHours" type="number" min="0" max="24" step="any" value="1" required></label>
@@ -266,10 +269,34 @@
           </dl>
           <p class="business-result-note">Both afternoon thresholds use the entered bundles up to the number the sandwich count allows, plus any unsold buns and extra pours. Included bundle coffee still has a cost when no coffee is sold separately.</p>
         </section>
+        <section class="panel business-kitchen preorder-repeat" aria-labelledby="preorder-repeat-title">
+          <h3 id="preorder-repeat-title">Repeat household orders</h3>
+          <p>Test two $15 pairs in one payment. Each order uses four sandwich slots. This scenario uses your morning schedule, hours and weekly costs. It assumes you bake and brew to paid orders and leaves the main forecast separate.</p>
+          <fieldset class="business-fields">
+            <legend>Weekly repeat demand</legend>
+            <label>Households in the forecast <input name="repeatHouseholds" type="number" min="0" max="1000" step="1" value="12" required></label>
+            <label>Pickup mornings per household <input name="repeatVisits" type="number" min="0" max="7" step="1" value="2" required></label>
+            <label>Paid coffees per repeat order <input name="repeatPaidCoffees" type="number" min="0" max="4" step="1" value="0" required></label>
+          </fieldset>
+          <table class="business-scenario-table">
+            <caption>Morning capacity and after-pay cash</caption>
+            <tbody>
+              <tr><th scope="row">Repeat orders that fit the weekly schedule</th><td data-preorder-result="repeatOrders">24</td></tr>
+              <tr><th scope="row">Repeat orders beyond capacity or pickup days</th><td data-preorder-result="repeatUnfilled">0</td></tr>
+              <tr><th scope="row">Repeat-order sales</th><td data-preorder-result="repeatRevenue">$720.00</td></tr>
+              <tr><th scope="row">Sandwich slots used by repeat orders</th><td data-preorder-result="repeatSandwiches">96</td></tr>
+              <tr><th scope="row">Sandwich slots still open</th><td data-preorder-result="repeatOpenSlots">24</td></tr>
+              <tr><th scope="row">Cash after owner pay from repeat orders alone</th><td data-preorder-result="repeatRemaining">-$141.82</td></tr>
+              <tr><th scope="row">Cash after owner pay if the open slots sell as singles</th><td data-preorder-result="repeatWithSingles">$1.94</td></tr>
+              <tr><th scope="row">Singles needed to reach the weekly cash target</th><td data-preorder-result="repeatSinglesForTarget">41</td></tr>
+            </tbody>
+          </table>
+          <p>Spread repeat orders across the open mornings and cap each morning at six four-sandwich orders. Keep a paid order count by pickup day to catch a Saturday rush before it exceeds the oven’s capacity.</p>
+        </section>
       </form>
       <div class="panel business-kitchen preorder-notes">
         <h3>Plan the coffee around paid orders</h3>
-        <p>Bundle sandwiches count toward total sandwiches sold. Coffees included in bundles are added to brew volume automatically. Compare $16 with one coffee against $15 with zero included. The weekly target uses morning sandwich and coffee sales and holds bundle prices fixed. Consider <a href="#power-purchases">backup power and solar</a> and any sales from leftover coffee or buns after the main menu reliably covers its costs and owner pay.</p>
+        <p>Bundle sandwiches count toward total sandwiches sold. When two bundles share a payment, count two bundles sold and one order combining two bundles. Coffees included in bundles are added to brew volume automatically. Compare $16 with one coffee against $15 with zero included. The weekly target uses morning sandwich and coffee sales and holds bundle prices fixed. Consider <a href="#power-purchases">backup power and solar</a> and any sales from leftover coffee or buns after the main menu reliably covers its costs and owner pay.</p>
         <p>One gallon holds up to twelve full 10 fl oz pours before brewing and serving losses. Start there and size each brew to the coffee orders. A five-gallon system holds up to 64 pours at that size. Add that capacity once measured regular-coffee demand calls for it, then use the one-gallon system for decaf.</p>
         <p>Use the kitchen’s approved drip brewer and a thermal dispenser for the pilot. The Hamilton Beach 40521 “45-cup” urn measures in 5 fl oz cups. It takes 75 to 225 fl oz of water per batch, enough for about 7 to 22 full 10 fl oz pours before losses. It percolates coffee and Hamilton Beach specifies household use, so leave it out of the business equipment budget. <a href="https://useandcares.hamiltonbeach.com/files/840314000.pdf#page=5">Hamilton Beach brew chart and manual</a></p>
         <p>If customers want iced coffee, test it with brewed coffee reserved before service and chilled promptly using the kitchen’s approved process. Keep frozen desserts out of the pilot margin until you have a repeatable recipe, paid demand, and confirmation of which requirements apply to your equipment and production site. <a href="https://www.buckscounty.gov/473/Retail-Food-Facility-Program">Bucks County food facility program</a> · <a href="https://www.pa.gov/agencies/pda/food/food-safety/dairy-and-dairy-product-manufacturing">Pennsylvania frozen dessert program</a></p>

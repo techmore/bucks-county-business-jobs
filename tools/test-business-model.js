@@ -187,6 +187,22 @@ assert.equal(preorderResults.morningCoffees, 45);
 assert.equal(preorderResults.morningBrewed, 50);
 assert.equal(preorderResults.cashTargetGap, 78.55);
 assert.equal(preorderResults.sandwichPriceForTarget, 8.74);
+assert.equal(preorderResults.repeatOrders, 24);
+assert.equal(preorderResults.repeatRevenue, 720);
+assert.equal(preorderResults.repeatOpenSlots, 24);
+assert.equal(preorderResults.repeatRemaining, -141.82);
+assert.equal(preorderResults.repeatWithSingles, 1.94);
+assert.equal(preorderResults.repeatSinglesForTarget, 41);
+const repeatWithCoffee = BusinessModel.calculatePreorderWeek({ ...preorderWeek, repeatPaidCoffees: 1 });
+assert.equal(repeatWithCoffee.repeatRevenue, 767.76);
+assert.equal(repeatWithCoffee.repeatWithSingles, 27.62);
+const repeatTwoDays = BusinessModel.calculatePreorderWeek({ ...preorderWeek, weekdays: 1 });
+assert.equal(repeatTwoDays.repeatOrders, 12);
+assert.equal(repeatTwoDays.repeatUnfilled, 12);
+assert.equal(repeatTwoDays.repeatOpenSlots, 0);
+const repeatSaturdayOnly = BusinessModel.calculatePreorderWeek({ ...preorderWeek, weekdays: 0, repeatHouseholds: 3 });
+assert.equal(repeatSaturdayOnly.repeatOrders, 3);
+assert.equal(repeatSaturdayOnly.repeatUnfilled, 3);
 assert.ok(BusinessModel.calculatePreorderWeek({ ...preorderWeek, sandwichPrice: 8.73 }).morningRemaining < 100);
 assert.ok(BusinessModel.calculatePreorderWeek({ ...preorderWeek, sandwichPrice: 8.74 }).morningRemaining >= 100);
 assert.equal(preorderResults.coffeeWeeks.toFixed(1), "2.5");
@@ -227,6 +243,13 @@ assert.equal(bundleWithCoffee.morningRemaining, 2.45);
 const bundleWithoutCoffee = BusinessModel.calculatePreorderWeek({ ...pairWeek, bundlePrice: 15, bundleCoffee: 0 });
 assert.equal(bundleWithoutCoffee.bundleContribution, 11.11);
 assert.equal(bundleWithoutCoffee.morningRemaining, -0.30);
+const doubleBundleMorning = { ...pairMorning, doubleBundleOrders: 2 };
+const groupedBundles = BusinessModel.calculatePreorderWeek({
+  ...pairWeek, weekday: doubleBundleMorning, saturday: doubleBundleMorning, bundlePrice: 15, bundleCoffee: 0
+});
+assert.equal(groupedBundles.morningTickets, 75);
+assert.equal(groupedBundles.morningRemaining, 0.70);
+assert.throws(() => BusinessModel.calculatePreorderWeek({ ...pairWeek, weekday: { ...pairMorning, doubleBundleOrders: 3 } }), /two bundles sold/);
 assert.throws(() => BusinessModel.calculatePreorderWeek({ ...pairWeek, saturday: { ...pairMorning, sandwiches: 9 } }), /two sandwiches sold/);
 assert.throws(() => BusinessModel.calculatePreorderWeek({ ...preorderWeek, weekday: { ...morningPreorders, sandwiches: 25 } }), /24 sandwich slots/);
 
