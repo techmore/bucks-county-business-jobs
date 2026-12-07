@@ -196,11 +196,15 @@
             <label>Other weekly costs ($) <input name="weeklyOverhead" type="number" min="0" max="10000" step="0.01" value="0" required></label>
             <label>Sandwich ($) <input name="sandwichPrice" type="number" min="0" max="100" step="0.01" value="8.00" required></label>
             <label>Coffee ($) <input name="coffeePrice" type="number" min="0" max="100" step="0.01" value="1.99" required></label>
+            <label>Two-sandwich bundle ($) <input name="bundlePrice" type="number" min="0" max="200" step="0.01" value="16.00" required></label>
+            <label>Coffees included per bundle <input name="bundleCoffee" type="number" min="0" max="2" step="1" value="1" required></label>
+            <label>Weekly cash target after owner pay ($) <input name="cashTarget" type="number" min="0" max="10000" step="0.01" value="100" required></label>
           </fieldset>
           <fieldset class="business-fields" data-preorder-shift="weekday">
             <legend>Each weekday morning · 24 slots</legend>
             <label>Sandwiches sold <input name="weekday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
-            <label>Coffees sold <input name="weekday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
+            <label>Paid coffees sold <input name="weekday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
+            <label>Two-sandwich bundles sold <input name="weekday-bundles" type="number" min="0" max="12" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="weekday-extraBuns" type="number" min="0" max="24" step="1" value="2" required></label>
             <label>Extra coffee pours brewed <input name="weekday-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Kitchen hours <input name="weekday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
@@ -209,7 +213,8 @@
           <fieldset class="business-fields" data-preorder-shift="saturday">
             <legend>Saturday morning · 24 slots</legend>
             <label>Sandwiches sold <input name="saturday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
-            <label>Coffees sold <input name="saturday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
+            <label>Paid coffees sold <input name="saturday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
+            <label>Two-sandwich bundles sold <input name="saturday-bundles" type="number" min="0" max="12" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="saturday-extraBuns" type="number" min="0" max="24" step="1" value="2" required></label>
             <label>Extra coffee pours brewed <input name="saturday-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Kitchen hours <input name="saturday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
@@ -218,7 +223,8 @@
           <fieldset class="business-fields" data-preorder-shift="afternoon">
             <legend>One optional afternoon · 12 slots</legend>
             <label>Sandwiches sold <input name="afternoon-sandwiches" type="number" min="0" max="12" step="1" value="12" required></label>
-            <label>Coffees sold <input name="afternoon-coffees" type="number" min="0" max="12" step="1" value="5" required></label>
+            <label>Paid coffees sold <input name="afternoon-coffees" type="number" min="0" max="12" step="1" value="5" required></label>
+            <label>Two-sandwich bundles sold <input name="afternoon-bundles" type="number" min="0" max="6" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="afternoon-extraBuns" type="number" min="0" max="12" step="1" value="0" required></label>
             <label>Extra coffee pours brewed <input name="afternoon-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Extra kitchen hours <input name="afternoon-kitchenHours" type="number" min="0" max="24" step="any" value="1" required></label>
@@ -237,26 +243,33 @@
             <div><dt>Kitchen rental</dt><dd data-preorder-result="morningKitchen">$240.00</dd></div>
             <div><dt>Owner pay</dt><dd data-preorder-result="morningOwner">$437.50</dd></div>
             <div><dt>Other weekly costs</dt><dd data-preorder-result="morningOverhead">$0.00</dd></div>
+            <div><dt>Still needed to hit the weekly cash target</dt><dd data-preorder-result="cashTargetGap">$78.55</dd></div>
+            <div><dt>Single sandwich price needed at these sales</dt><dd data-preorder-result="sandwichPriceForTarget">$8.74</dd></div>
             <div><dt>Each weekday morning before shared costs</dt><dd data-preorder-result="weekdayRemaining">$4.29</dd></div>
             <div><dt>Saturday morning before shared costs</dt><dd data-preorder-result="saturdayRemaining">$4.29</dd></div>
-            <div><dt>Coffee sold across all mornings</dt><dd data-preorder-result="morningCoffees">45</dd></div>
+            <div><dt>Sandwiches sold across all mornings</dt><dd data-preorder-result="morningSandwiches">110</dd></div>
+            <div><dt>Estimated payment tickets across all mornings</dt><dd data-preorder-result="morningTickets">110</dd></div>
+            <div><dt>Paid coffee sold across all mornings</dt><dd data-preorder-result="morningCoffees">45</dd></div>
+            <div><dt>Coffee included with bundles</dt><dd data-preorder-result="morningIncludedCoffees">0</dd></div>
             <div><dt>Coffee brewed across all mornings</dt><dd data-preorder-result="morningBrewed">50</dd></div>
             <div><dt>Time to use a 5 lb coffee bag</dt><dd data-preorder-result="coffeeWeeks">2.5 weeks</dd></div>
           </dl>
+          <p class="business-result-note">One bundle leaves <strong data-preorder-result="bundleContribution">$11.22</strong> after ingredients, packaging and its payment fee, before kitchen time and owner pay.</p>
           <h3 class="business-solar-cutover">What one afternoon adds</h3>
           <dl>
             <div><dt>Extra cash after kitchen and owner pay</dt><dd data-preorder-result="afternoonRemaining">$27.53</dd></div>
             <div><dt>Unsold buns and extra coffee included above</dt><dd data-preorder-result="afternoonWaste">$0.69</dd></div>
             <div><dt>Sandwiches needed with the entered coffee sales</dt><dd data-preorder-result="afternoonMinimum">8</dd></div>
-            <div><dt>Sandwiches needed with zero coffee sales</dt><dd data-preorder-result="afternoonMinimumWithoutCoffee">9</dd></div>
+            <div><dt>Sandwiches needed with zero paid coffee sales</dt><dd data-preorder-result="afternoonMinimumWithoutCoffee">9</dd></div>
             <div><dt>Time to use a 5 lb bag with the afternoon</dt><dd data-preorder-result="coffeeWeeksWithAfternoon">2.2 weeks</dd></div>
             <div class="business-result-total"><dt>Weekly cash with the afternoon</dt><dd data-preorder-result="withAfternoon">$48.98</dd></div>
           </dl>
-          <p class="business-result-note">Both afternoon thresholds include the unsold buns and extra pours you enter. The zero-coffee threshold credits zero coffee sales and still charges for any extra pours.</p>
+          <p class="business-result-note">Both afternoon thresholds use the entered bundles up to the number the sandwich count allows, plus any unsold buns and extra pours. Included bundle coffee still has a cost when no coffee is sold separately.</p>
         </section>
       </form>
       <div class="panel business-kitchen preorder-notes">
         <h3>Plan the coffee around paid orders</h3>
+        <p>Bundle sandwiches count toward total sandwiches sold. Coffees included in bundles are added to brew volume automatically. Compare $16 with one coffee against $15 with zero included. The weekly target uses morning sandwich and coffee sales and holds bundle prices fixed. Consider <a href="#power-purchases">backup power and solar</a> and any sales from leftover coffee or buns after the main menu reliably covers its costs and owner pay.</p>
         <p>One gallon holds up to twelve full 10 fl oz pours before brewing and serving losses. Start there and size each brew to the coffee orders. A five-gallon system holds up to 64 pours at that size. Add that capacity once measured regular-coffee demand calls for it, then use the one-gallon system for decaf.</p>
         <p>Use the kitchen’s approved drip brewer and a thermal dispenser for the pilot. The Hamilton Beach 40521 “45-cup” urn measures in 5 fl oz cups. It takes 75 to 225 fl oz of water per batch, enough for about 7 to 22 full 10 fl oz pours before losses. It percolates coffee and Hamilton Beach specifies household use, so leave it out of the business equipment budget. <a href="https://useandcares.hamiltonbeach.com/files/840314000.pdf#page=5">Hamilton Beach brew chart and manual</a></p>
         <p>If customers want iced coffee, test it with brewed coffee reserved before service and chilled promptly using the kitchen’s approved process. Keep frozen desserts out of the pilot margin until you have a repeatable recipe, paid demand, and confirmation of which requirements apply to your equipment and production site. <a href="https://www.buckscounty.gov/473/Retail-Food-Facility-Program">Bucks County food facility program</a> · <a href="https://www.pa.gov/agencies/pda/food/food-safety/dairy-and-dairy-product-manufacturing">Pennsylvania frozen dessert program</a></p>

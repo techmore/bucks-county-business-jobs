@@ -184,25 +184,37 @@
     };
   }
 
-  function calculatePreorderWeek({ weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice, coffeePrice }) {
+  function calculatePreorderWeek({ weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice, coffeePrice, bundlePrice = 16, bundleCoffee = 1, cashTarget = 100 }) {
     const overhead = cents(weeklyOverhead, "Other weekly costs");
+    const target = cents(cashTarget, "Weekly cash target");
     count(weekdays, "Weekdays");
     if (weekdays > 5) throw new RangeError("Use up to five weekdays plus Saturday.");
     const sandwichCents = cents(sandwichPrice, "Sandwich price");
     const coffeeCents = cents(coffeePrice, "Coffee price");
+    const bundleCents = cents(bundlePrice, "Two-sandwich price");
+    count(bundleCoffee, "Coffees included per bundle");
+    if (bundleCoffee > 2) throw new RangeError("Include up to two coffees per bundle.");
     const brewCentsPerCup = 1717 / 25;
 
-    function shift(sandwiches, coffees, { kitchenCents, ownerCents, extraBuns, extraCoffees }) {
-      const revenue = sandwiches * sandwichCents + coffees * coffeeCents;
-      const brewed = coffees + extraCoffees;
-      const supplies = Math.round((sandwiches * 4010 + coffees * 414) / 24 + coffees * brewCentsPerCup);
+    function shift(sandwiches, coffees, { kitchenCents, ownerCents, extraBuns, extraCoffees, bundles }, price = sandwichCents) {
+      const singles = sandwiches - 2 * bundles;
+      const includedCoffees = bundles * bundleCoffee;
+      const revenue = singles * price + bundles * bundleCents + coffees * coffeeCents;
+      const servedCoffees = coffees + includedCoffees;
+      const brewed = servedCoffees + extraCoffees;
+      const supplies = Math.round((sandwiches * 4010 + servedCoffees * 414) / 24 + servedCoffees * brewCentsPerCup);
       const waste = Math.round(extraBuns * 46 + extraCoffees * brewCentsPerCup);
-      const fees = Math.round(revenue * 0.03 + Math.max(sandwiches, coffees) * 10);
+      const tickets = Math.max(sandwiches, servedCoffees) - bundles;
+      const fees = Math.round(revenue * 0.03 + tickets * 10);
       return {
         revenue,
         supplies,
         waste,
         brewed,
+        includedCoffees,
+        tickets,
+        singles,
+        bundles,
         fees,
         kitchenCents,
         ownerCents,
@@ -215,9 +227,12 @@
     function readShift(input, label, capacity) {
       const sandwiches = count(input.sandwiches, `${label} sandwiches`);
       const coffees = count(input.coffees, `${label} coffees`);
+      const bundles = count(input.bundles ?? 0, `${label} two-sandwich orders`);
       if (sandwiches > capacity) throw new RangeError(`${label} has ${capacity} sandwich slots.`);
       if (coffees > capacity) throw new RangeError(`${label} can model up to ${capacity} coffees.`);
+      if (2 * bundles > sandwiches) throw new RangeError(`${label} needs two sandwiches sold for every bundle.`);
       return shift(sandwiches, coffees, {
+        bundles,
         kitchenCents: cents(input.kitchenHours * 24, `${label} kitchen cost`),
         ownerCents: cents(input.ownerHours * 25, `${label} owner pay`),
         extraBuns: count(input.extraBuns ?? 0, `${label} extra buns`),
@@ -231,9 +246,26 @@
     const morningRemaining = weekdayResult.remaining * weekdays + saturdayResult.remaining - overhead;
     const morningBrewed = weekdayResult.brewed * weekdays + saturdayResult.brewed;
     const totalBrewed = morningBrewed + afternoonResult.brewed;
+    const morningSingles = weekdayResult.singles * weekdays + saturdayResult.singles;
+    let sandwichPriceForTarget = null;
+    if (morningSingles > 0) {
+      const remainingAtPrice = (price) => shift(weekday.sandwiches, weekday.coffees, weekdayResult, price).remaining * weekdays
+        + shift(saturday.sandwiches, saturday.coffees, saturdayResult, price).remaining - overhead;
+      let lower = 0;
+      // Two cents of headroom cover the per-shift payment-fee rounding.
+      let upper = Math.ceil(Math.max(0, target - remainingAtPrice(0)) / (morningSingles * 0.97)) + 2;
+      while (lower < upper) {
+        const price = Math.floor((lower + upper) / 2);
+        if (remainingAtPrice(price) < target) lower = price + 1;
+        else upper = price;
+      }
+      sandwichPriceForTarget = lower / 100;
+    }
+
     function afternoonMinimum(coffees) {
       for (let sandwiches = 0; sandwiches <= 12; sandwiches += 1) {
-        if (shift(sandwiches, coffees, afternoonResult).remaining > 0) {
+        const bundles = Math.min(afternoonResult.bundles, Math.floor(sandwiches / 2));
+        if (shift(sandwiches, coffees, { ...afternoonResult, bundles }).remaining > 0) {
           return sandwiches;
         }
       }
@@ -249,10 +281,16 @@
       morningOwner: (weekdayResult.ownerCents * weekdays + saturdayResult.ownerCents) / 100,
       morningOverhead: overhead / 100,
       morningCoffees: weekday.coffees * weekdays + saturday.coffees,
+      morningIncludedCoffees: weekdayResult.includedCoffees * weekdays + saturdayResult.includedCoffees,
+      morningSandwiches: weekday.sandwiches * weekdays + saturday.sandwiches,
+      morningTickets: weekdayResult.tickets * weekdays + saturdayResult.tickets,
       morningBrewed,
       weekdayRemaining: weekdayResult.remaining / 100,
       saturdayRemaining: saturdayResult.remaining / 100,
       morningRemaining: morningRemaining / 100,
+      cashTargetGap: Math.max(0, target - morningRemaining) / 100,
+      sandwichPriceForTarget,
+      bundleContribution: shift(2, 0, { kitchenCents: 0, ownerCents: 0, extraBuns: 0, extraCoffees: 0, bundles: 1 }).remaining / 100,
       afternoonRemaining: afternoonResult.remaining / 100,
       afternoonWaste: afternoonResult.waste / 100,
       withAfternoon: (morningRemaining + afternoonResult.remaining) / 100,
