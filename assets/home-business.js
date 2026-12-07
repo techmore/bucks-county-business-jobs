@@ -190,11 +190,13 @@ bindCostCalculator(
       for (const scenario of cases) delete scenario.dataset.cash;
       return;
     }
-    const model = BusinessModel.calculateBreakfastBatch(Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber])));
+    const model = BusinessModel.calculateBreakfastBatch({
+      ...Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber])), ownerHourlyRate: 0
+    });
     for (const output of outputs) {
       const [scenario, key] = output.dataset.batchResult.split(".");
       const value = key ? model[scenario][key] : model[scenario];
-      output.textContent = key === "coffees" ? String(value) : dollars.format(value);
+      output.textContent = value === null ? "—" : key === "coffees" ? String(value) : dollars.format(value);
     }
     for (const scenario of cases) scenario.dataset.cash = model[scenario.dataset.batchCase].remaining < 0 ? "loss" : "gain";
     error.hidden = true;
@@ -265,14 +267,15 @@ bindCostCalculator(
         const key = group.dataset.preorderShift;
         values[key] = Object.fromEntries([...group.querySelectorAll("input")].map((input) => [input.name.slice(key.length + 1), input.valueAsNumber]));
       }
-      const model = BusinessModel.calculatePreorderWeek(values);
-      summary.textContent = `${dollars.format(model.morningRemaining)} per week after owner pay`;
+      const model = BusinessModel.calculatePreorderWeek({ ...values, ownerHourlyRate: 0 });
+      summary.textContent = `${dollars.format(model.morningRemaining)} per week for you`;
       for (const output of outputs) {
         const key = output.dataset.preorderResult;
         const value = model[key];
         if (key.startsWith("coffeeWeeks")) output.textContent = value === null ? "No coffee brewed" : `${value.toFixed(1)} weeks`;
         else if (key === "sandwichPriceForTarget" && value === null) output.textContent = "No single-sandwich sales";
         else if (key === "repeatSinglesForTarget" && value === null) output.textContent = "No margin on singles";
+        else if (key === "weeklyHourly" && value === null) output.textContent = "No hours entered";
         else if (value === null) output.textContent = "More than 12 slots";
         else if (key.startsWith("afternoonMinimum") || counts.has(key)) output.textContent = String(value);
         else output.textContent = dollars.format(value);
@@ -397,7 +400,8 @@ bindCostCalculator(
 })();
 
 (() => {
-  const storageKey = "bucks-breakfast-planner-v1";
+  const storageKey = "bucks-breakfast-planner-v2";
+  const previousStorageKey = "bucks-breakfast-planner-v1";
   const status = document.querySelector("#planner-storage-status");
   const forms = [...document.querySelectorAll([
     "#preorder-week-form", "#breakfast-batch-form", "#sandwich-timing-form",
@@ -412,8 +416,13 @@ bindCostCalculator(
   }
 
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey));
+    const current = localStorage.getItem(storageKey);
+    const stored = JSON.parse(current ?? localStorage.getItem(previousStorageKey));
     if (stored && typeof stored === "object" && !Array.isArray(stored)) saved = stored;
+    if (current === null && saved["preorder-week-form"]) {
+      // The old goal was a target after deducting owner wages.
+      delete saved["preorder-week-form"].cashTarget;
+    }
   } catch {
     // The planner is usable even if the browser blocks storage.
   }
@@ -447,6 +456,7 @@ bindCostCalculator(
     saved = {};
     try {
       localStorage.removeItem(storageKey);
+      localStorage.removeItem(previousStorageKey);
     } catch {
       // The input fields have already been reset.
     }

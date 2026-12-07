@@ -232,9 +232,12 @@
     return { supplies, fees, contribution: revenue - supplies - fees };
   }
 
-  function calculateBreakfastBatch({ kitchenHours, ownerHours, coffeeShare, sandwichPrice = 8, coffeePrice = 1.99 }) {
+  function calculateBreakfastBatch({
+    kitchenHours, ownerHours, coffeeShare, sandwichPrice = 8, coffeePrice = 1.99, ownerHourlyRate = preorderRates.ownerPerHour
+  }) {
     const kitchen = cents(kitchenHours * preorderRates.kitchenPerHour, "Kitchen cost");
-    const labor = cents(ownerHours * preorderRates.ownerPerHour, "Owner pay");
+    const hours = number(ownerHours, "Owner hours");
+    const labor = cents(hours * number(ownerHourlyRate, "Owner hourly rate"), "Owner pay");
     const sandwichCents = cents(sandwichPrice, "Sandwich price");
     const coffeeCents = cents(coffeePrice, "Coffee price");
     number(coffeeShare, "Coffee orders per 100 sandwiches");
@@ -249,7 +252,8 @@
       const coffees = Math.round(sandwiches * coffeeShare / 100);
       const revenue = sandwiches * sandwichCents + coffees * coffeeCents;
       const { contribution } = preorderOrder(sandwiches, coffees, revenue, sandwiches);
-      return { coffees, sales: revenue / 100, remaining: (contribution - kitchen - labor) / 100 };
+      const remaining = (contribution - kitchen - labor) / 100;
+      return { coffees, sales: revenue / 100, remaining, hourly: hours > 0 ? remaining / hours : null };
     }
 
     return {
@@ -284,10 +288,12 @@
 
   function calculatePreorderWeek({
     weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice, coffeePrice,
-    bundlePrice = 16, bundleCoffee = 1, cashTarget = 100, repeatHouseholds = 12, repeatVisits = 2, repeatPaidCoffees = 0
+    bundlePrice = 16, bundleCoffee = 1, cashTarget = 100, repeatHouseholds = 12, repeatVisits = 2, repeatPaidCoffees = 0,
+    ownerHourlyRate = preorderRates.ownerPerHour
   }) {
     const overhead = cents(weeklyOverhead, "Other weekly costs");
     const target = cents(cashTarget, "Weekly cash target");
+    const hourlyRate = number(ownerHourlyRate, "Owner hourly rate");
     count(weekdays, "Weekdays");
     count(repeatHouseholds, "Repeat households");
     count(repeatVisits, "Weekly visits per household");
@@ -341,7 +347,7 @@
         bundles,
         doubleBundleOrders,
         kitchenCents: cents(input.kitchenHours * preorderRates.kitchenPerHour, `${label} kitchen cost`),
-        ownerCents: cents(input.ownerHours * preorderRates.ownerPerHour, `${label} owner pay`),
+        ownerCents: cents(number(input.ownerHours, `${label} owner hours`) * hourlyRate, `${label} owner pay`),
         extraBuns: count(input.extraBuns ?? 0, `${label} extra buns`),
         extraCoffees: count(input.extraCoffees ?? 0, `${label} extra coffees`)
       });
@@ -351,6 +357,13 @@
     const saturdayResult = readShift(saturday, "Saturday morning", 24);
     const afternoonResult = readShift(afternoon, "Afternoon", 12);
     const morningRemaining = weekdayResult.remaining * weekdays + saturdayResult.remaining - overhead;
+    const morningOwnerHours = weekday.ownerHours * weekdays + saturday.ownerHours;
+    const weeklyHourly = morningOwnerHours > 0 ? morningRemaining / 100 / morningOwnerHours : null;
+    function soldOut(input, current) {
+      const coffees = input.sandwiches > 0 ? Math.min(24, Math.round(input.coffees * 24 / input.sandwiches)) : input.coffees;
+      return shift(24, coffees, { ...current, extraBuns: 0 }).remaining;
+    }
+    const soldOutCash = soldOut(weekday, weekdayResult) * weekdays + soldOut(saturday, saturdayResult) - overhead;
     const morningBrewed = weekdayResult.brewed * weekdays + saturdayResult.brewed;
     const totalBrewed = morningBrewed + afternoonResult.brewed;
     const morningSingles = weekdayResult.singles * weekdays + saturdayResult.singles;
@@ -406,6 +419,8 @@
       weekdayRemaining: weekdayResult.remaining / 100,
       saturdayRemaining: saturdayResult.remaining / 100,
       morningRemaining: morningRemaining / 100,
+      weeklyHourly,
+      soldOutCash: soldOutCash / 100,
       cashTargetGap: Math.max(0, target - morningRemaining) / 100,
       sandwichPriceForTarget,
       bundleContribution: shift(2, 0, { ...emptyShift, bundles: 1 }).remaining / 100,

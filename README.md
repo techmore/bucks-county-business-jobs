@@ -39,7 +39,7 @@ Then open `http://localhost:8080`.
 
 Open `home-business.html` to compare one morning, estimate griddle time, and plan the week. The quick comparison uses the weekly plan's sandwich and coffee prices and Saturday's kitchen and owner hours. Applying a griddle booking updates the kitchen hours for both mornings. The browser saves planning inputs locally.
 
-`assets/business-model.js` holds the calculations. The quick comparison, weekly plan, and repeat-order test use the same breakfast recipe costs and fee calculation. The weekly result deducts ingredients, extra prep, card fees, kitchen time, owner pay, and weekly costs from sales. Afternoon service, repeat households, startup cash, and menu tests have their own results so they do not inflate the morning forecast.
+`assets/business-model.js` holds the calculations. The quick comparison, weekly plan, and repeat-order test use the same breakfast recipe costs and fee calculation. The weekly result deducts ingredients, extra prep, card fees, kitchen rent, and weekly costs from sales. The remainder is the owner's cash before personal taxes. Owner hours are used to report hourly earnings. Afternoon service, repeat households, startup cash, and menu tests have their own results so they do not inflate the morning forecast.
 
 Run `node tools/test-business-model.js` for the calculation checks.
 

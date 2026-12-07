@@ -175,8 +175,8 @@ assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, setupCost: 100
 assert.throws(() => BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, savingWeeks: 0 }), /Weeks to save/);
 
 const smallBatch = BusinessModel.calculateBreakfastBatch({ kitchenHours: 2, ownerHours: 3.5, coffeeShare: 40 });
-assert.deepEqual(smallBatch.dozen, { coffees: 5, sales: 105.95, remaining: -58.28 });
-assert.deepEqual(smallBatch.twoDozen, { coffees: 10, sales: 211.90, remaining: 18.95 });
+assert.deepEqual(smallBatch.dozen, { coffees: 5, sales: 105.95, remaining: -58.28, hourly: -58.28 / 3.5 });
+assert.deepEqual(smallBatch.twoDozen, { coffees: 10, sales: 211.90, remaining: 18.95, hourly: 18.95 / 3.5 });
 assert.deepEqual(smallBatch.pairCoffee, { sale: 16, cost: 4.78, contribution: 11.22 });
 assert.deepEqual(smallBatch.twoPairs, { sale: 30, cost: 7.68, contribution: 22.32 });
 assert.equal(BusinessModel.calculateBreakfastBatch({ kitchenHours: 1, ownerHours: 3.5, coffeeShare: 40 }).twoDozen.remaining, 42.95);
@@ -206,6 +206,19 @@ const preorderWeek = {
   weekdays: 4, sandwichPrice: 8, coffeePrice: 1.99, weeklyOverhead: 0
 };
 const preorderResults = BusinessModel.calculatePreorderWeek(preorderWeek);
+const ownerCashPlan = { ...preorderWeek, weekdays: 1, ownerHourlyRate: 0, cashTarget: 700 };
+const ownerCash = BusinessModel.calculatePreorderWeek(ownerCashPlan);
+assert.equal(ownerCash.morningRemaining, 183.58);
+assert.equal(ownerCash.cashTargetGap, 516.42);
+assert.equal(ownerCash.soldOutCash, 211.52);
+assert.equal(ownerCash.weeklyHourly.toFixed(2), "26.23");
+assert.equal(ownerCash.afternoonMinimum, 4);
+assert.equal(BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekdays: 4 }).soldOutCash, 528.80);
+assert.equal(BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekdays: 4, sandwichPrice: 9.50 }).soldOutCash, 703.40);
+const unpaidOwnerHours = { ...morningPreorders, ownerHours: 5 };
+const longerDay = BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekday: unpaidOwnerHours, saturday: unpaidOwnerHours });
+assert.equal(longerDay.morningRemaining, ownerCash.morningRemaining);
+assert.ok(longerDay.weeklyHourly < ownerCash.weeklyHourly);
 const newPrices = { sandwichPrice: 8.75, coffeePrice: 2.25 };
 const adjustedBatch = BusinessModel.calculateBreakfastBatch({
   ...newPrices, kitchenHours: 1.5, ownerHours: 3.5, coffeeShare: 40
