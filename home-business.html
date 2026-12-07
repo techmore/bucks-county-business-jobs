@@ -35,8 +35,9 @@
         <img src="assets/breakfast-sourdough.webp" width="900" height="600" loading="lazy" alt="Sausage and egg on a sourdough bun beside black coffee">
       </div>
       <nav class="planner-shortcuts" aria-label="Breakfast planning">
+        <a href="breakfast-menu.html">Customer menu</a>
         <a href="#sandwich-timing-form">Time a run</a>
-        <a href="#preorder-week-form">Weekly plan</a>
+        <a href="#breakfast-schedules">Compare schedules</a>
         <a href="#food-startup">Startup budget</a>
       </nav>
       <form id="breakfast-batch-form" class="batch-workbench" aria-labelledby="batch-compare-title">
@@ -196,14 +197,28 @@
         <p id="sandwich-timing-error" class="business-error" role="alert" hidden></p>
         <p id="sandwich-timing-status" role="status" hidden></p>
       </form>
-      <section class="panel" aria-labelledby="breakfast-volume-title">
-        <h3 id="breakfast-volume-title">Three mornings a week · goals at $7.99</h3>
-        <p><strong>48 sandwiches and 19 paid coffees per morning</strong> bring in $1,263.99 a week and leave $740.01 for you before personal taxes. That budgets 2½ kitchen hours each morning at $24/hour, one spare coffee pour per morning, and $0 in other weekly overhead.</p>
+      <section class="panel" id="breakfast-schedules" aria-labelledby="breakfast-volume-title">
+        <h3 id="breakfast-volume-title">Two ways to sell 144 sandwiches a week</h3>
+        <table class="business-scenario-table">
+          <thead><tr><th scope="col">Weekly plan</th><th scope="col">24 × 6<br>Mon–Sat</th><th scope="col">48 × 3<br>Two weekdays + Sat</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Paid coffees per morning</th><td>10</td><td>19</td></tr>
+            <tr><th scope="row">Rented minutes per morning</th><td>75</td><td>150</td></tr>
+            <tr><th scope="row">Weekly sales</th><td>$1,269.96</td><td>$1,263.99</td></tr>
+            <tr><th scope="row">Ingredients and packaging, including spare pours</th><td>$296.28</td><td>$291.66</td></tr>
+            <tr><th scope="row">Payment fees</th><td>$52.50</td><td>$52.32</td></tr>
+            <tr><th scope="row">Kitchen rental</th><td>$180.00</td><td>$180.00</td></tr>
+            <tr><th scope="row">Weekly cash for you</th><td><strong>$741.18</strong></td><td><strong>$740.01</strong></td></tr>
+            <tr><th scope="row">Weekly overhead you can absorb and keep $700</th><td>$41.18</td><td>$40.01</td></tr>
+          </tbody>
+        </table>
+        <p>Both plans use $7.99 singles, $1.99 coffee, one spare pour per morning, and $24/hour kitchen rent. Cash is before personal taxes. Track all owner-hours so you can compare the work of six openings to three. <a href="#preorder-week-form">Load either schedule and edit the assumptions.</a></p>
         <ul>
-          <li><strong>Sales floor.</strong> With the same kitchen booking, 46 singles and 18 paid coffees each morning leave $700.92. At 40 singles and 16 coffees, you keep $586.89. Selling all 48 singles with zero paid coffees leaves $678.96.</li>
-          <li><strong>Cost ceiling.</strong> At sellout, there’s $40.01 a week for expenses beyond the modeled costs. Three kitchen hours per morning use $36 of that. Count utilities, insurance, and other overhead before committing to the schedule.</li>
+          <li><strong>Six mornings.</strong> At 90 rented minutes per morning, weekly cash falls to $705.18. At two hours it falls to $633.18. With six $16 bundles and seven paid coffees each morning, selling all 24 sandwiches at the 75-minute booking leaves $695.28.</li>
+          <li><strong>Three-morning sales floor.</strong> With the same kitchen booking, 46 singles and 18 paid coffees each morning leave $700.92. At 40 singles and 16 coffees, you keep $586.89. Selling all 48 singles with zero paid coffees leaves $678.96.</li>
+          <li><strong>Extra kitchen time.</strong> Each extra 15 minutes per morning costs $36/week on the six-day plan and $18/week on the three-day plan. Enter utilities, insurance, and other actual weekly overhead before choosing a schedule.</li>
           <li><strong>Order mix.</strong> If every sandwich sells in a $16 pair with an included coffee and no extra paid coffees, a full 48 leaves $625.71 for the week. Track paid coffees and bundles separately at checkout.</li>
-          <li><strong>Capacity test.</strong> Start at 24 paid preorders. Move to 36 and then 48 when the previous batch sells out and you can bake, cook, pack, and clean up within the booked time. A 48-sandwich morning needs 48 baked buns and 96 eggs for the filling. Time the oven loads and griddle rounds, then offer timed pickup windows based on measured output.</li>
+          <li><strong>Capacity test.</strong> Time two 24-preorder runs including oven loads, griddle rounds, packing, pickup, and cleanup. Use 75 rented minutes as the six-day benchmark. For the three-day plan, prove demand and production at 36 before opening 48 slots. A 48-sandwich morning needs 48 baked buns and 96 eggs for the filling. Time the oven loads and griddle rounds, then offer timed pickup windows based on measured output.</li>
         </ul>
         <details>
           <summary>Portioning 48 buns</summary>
@@ -216,7 +231,7 @@
       <form id="preorder-week-form" class="business-workspace" aria-labelledby="preorder-week-title">
         <section class="business-results" aria-labelledby="preorder-results-title">
           <h3 id="preorder-results-title">Mornings only · cash for you after expenses</h3>
-          <p class="business-revenue" data-preorder-result="morningRemaining" aria-live="polite">$183.58</p>
+          <p class="business-revenue" data-preorder-result="morningRemaining" aria-live="polite">$183.16</p>
           <dl>
             <div><dt>Still needed to hit the weekly cash target</dt><dd data-preorder-result="cashTargetGap">$516.84</dd></div>
             <div><dt>Cash if all morning slots sell</dt><dd data-preorder-result="soldOutCash">$211.06</dd></div>
@@ -268,7 +283,10 @@
             <label>Coffees included per bundle <input name="bundleCoffee" type="number" min="0" max="2" step="1" value="1" required></label>
             <label>Weekly cash target for you ($) <input name="cashTarget" type="number" min="0" max="10000" step="0.01" value="700" required></label>
           </fieldset>
-          <button id="preorder-stretch" type="button">Load 48 × 3 morning plan</button>
+          <div class="preorder-presets" role="group" aria-label="Load a weekly schedule">
+            <button data-preorder-preset="six" type="button">Load 24 × 6</button>
+            <button data-preorder-preset="three" type="button">Load 48 × 3</button>
+          </div>
           <details class="preorder-options">
             <summary>Weekday orders and hours</summary>
           <fieldset class="business-fields" data-preorder-shift="weekday">

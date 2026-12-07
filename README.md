@@ -37,7 +37,7 @@ Then open `http://localhost:8080`.
 
 ### Breakfast planner
 
-Open `home-business.html` to compare one morning, estimate griddle time, and plan the week. The quick comparison uses the fixed $7.99 sandwich price, the weekly plan's coffee price and Saturday's kitchen and owner hours. Applying a griddle booking updates the kitchen hours for both mornings. The browser saves planning inputs locally.
+Open `home-business.html` to compare one morning, estimate griddle time, and load the 24 × 6 or 48 × 3 weekly schedule. `breakfast-menu.html` is the standalone customer menu preview. The quick comparison uses the fixed $7.99 sandwich price, the weekly plan's coffee price and Saturday's kitchen and owner hours. Applying a griddle booking updates the kitchen hours for both mornings. The browser saves planning inputs locally.
 
 `assets/business-model.js` holds the calculations. The quick comparison, weekly plan, and repeat-order test use the same breakfast recipe costs and fee calculation. The weekly result deducts ingredients, extra prep, card fees, kitchen rent, and weekly costs from sales. The remainder is the owner's cash before personal taxes. Owner hours are used to report hourly earnings. Afternoon service, repeat households, startup cash, and menu tests have their own results so they do not inflate the morning forecast.
 

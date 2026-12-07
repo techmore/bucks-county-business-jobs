@@ -289,15 +289,26 @@ bindCostCalculator(
     }
   }
 
-  form.querySelector("#preorder-stretch").addEventListener("click", () => {
-    const morning = { sandwiches: 48, coffees: 19, bundles: 0, doubleBundleOrders: 0, extraBuns: 0, extraCoffees: 1, kitchenHours: 2.5, ownerHours: 4 };
-    const fields = { weekdays: 2, morningCapacity: 48, coffeePrice: 1.99, cashTarget: 700 };
-    for (const key of ["weekday", "saturday"]) {
-      for (const [name, value] of Object.entries(morning)) fields[`${key}-${name}`] = value;
-    }
-    for (const [name, value] of Object.entries(fields)) form.elements.namedItem(name).value = value;
-    form.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+  const presets = {
+    six: { weekdays: 5, sandwiches: 24, coffees: 10, kitchenHours: 1.25, ownerHours: 2.5 },
+    three: { weekdays: 2, sandwiches: 48, coffees: 19, kitchenHours: 2.5, ownerHours: 4 }
+  };
+  for (const button of form.querySelectorAll("[data-preorder-preset]")) {
+    button.addEventListener("click", () => {
+      const { weekdays, ...salesAndHours } = presets[button.dataset.preorderPreset];
+      const morning = { ...salesAndHours, bundles: 0, doubleBundleOrders: 0, extraBuns: 0, extraCoffees: 1 };
+      const fields = { weekdays, morningCapacity: morning.sandwiches, coffeePrice: 1.99, cashTarget: 700 };
+      for (const key of ["weekday", "saturday"]) {
+        for (const [name, value] of Object.entries(morning)) fields[`${key}-${name}`] = value;
+      }
+      for (const [name, value] of Object.entries(fields)) form.elements.namedItem(name).value = value;
+      form.dispatchEvent(new Event("input", { bubbles: true }));
+
+      const timing = document.querySelector("#sandwich-timing-form");
+      timing.elements.sandwiches.value = morning.sandwiches;
+      timing.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
 
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
