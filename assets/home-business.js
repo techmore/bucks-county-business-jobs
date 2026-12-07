@@ -92,14 +92,14 @@ function bindCostCalculator(form, error, resultAttribute, calculate, amountKeys 
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
   function render() {
-    const inputs = [...form.querySelectorAll("input")];
+    const inputs = [...form.querySelectorAll("input, select")];
     try {
       const invalid = inputs.find((input) => !input.validity.valid);
       if (invalid) {
         throw new RangeError(`${invalid.closest("label").textContent.trim()}. ${invalid.validationMessage}`);
       }
       const model = calculate(
-        Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber]))
+        Object.fromEntries(inputs.map((input) => [input.name, input.tagName === "SELECT" ? Number(input.value) : input.valueAsNumber]))
       );
       for (const field of resultFields) {
         const key = field.getAttribute(resultAttribute);
@@ -144,6 +144,18 @@ bindCostCalculator(
   document.querySelector("#food-startup-error"),
   "data-startup-result",
   BusinessModel.calculateFoodStartup
+);
+bindCostCalculator(
+  document.querySelector("#muffin-pilot-form"),
+  document.querySelector("#muffin-pilot-error"),
+  "data-muffin-result",
+  BusinessModel.calculateMuffinPilot
+);
+bindCostCalculator(
+  document.querySelector("#bagel-test-form"),
+  document.querySelector("#bagel-test-error"),
+  "data-bagel-result",
+  BusinessModel.calculateBagelSubstitution
 );
 
 (() => {

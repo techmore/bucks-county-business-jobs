@@ -180,6 +180,14 @@ assert.deepEqual(smallBatch.twoDozen, { coffees: 10, sales: 211.90, remaining: 1
 assert.deepEqual(smallBatch.pairCoffee, { cost: 4.78, contribution: 11.22 });
 assert.deepEqual(smallBatch.twoPairs, { cost: 7.68, contribution: 22.32 });
 assert.equal(BusinessModel.calculateBreakfastBatch({ kitchenHours: 1, ownerHours: 3.5, coffeeShare: 40 }).twoDozen.remaining, 42.95);
+assert.deepEqual(BusinessModel.calculateMuffinPilot({ price: 2.75 }), {
+  sold6: 2.55, extra6: -9.45, sold10: 13.22, extra10: 1.22, sold12: 18.56, extra12: 6.56
+});
+assert.deepEqual(BusinessModel.calculateMuffinPilot({ price: 1.99 }), {
+  sold6: -1.87, extra6: -13.87, sold10: 5.85, extra10: -6.15, sold12: 9.71, extra12: -2.29
+});
+assert.deepEqual(BusinessModel.calculateBagelSubstitution({ bagelPrice: 0.75 }), { singleCost: 2.30, batchChange: 6.96 });
+assert.equal(BusinessModel.calculateBagelSubstitution({ bagelPrice: 0.46 }).batchChange, 0);
 
 const timing = { sandwiches: 24, setupMinutes: 30, minutesPerRound: 8 };
 assert.deepEqual(BusinessModel.calculateSandwichTiming({ ...timing, sandwichesPerRound: 4 }), { rounds: 6, elapsedMinutes: 78, bookedHours: 1.5 });

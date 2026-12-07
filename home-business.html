@@ -668,6 +668,42 @@
           <p class="batch-caption">Use prepaid pickup windows. Offer walk-up and bike pickup where access is safe, and cap car arrivals to the space available.</p>
         </aside>
       </div>
+      <section class="batch-ledger batch-add-on" id="discard-muffin" aria-labelledby="discard-muffin-title">
+        <h3 id="discard-muffin-title">Optional sourdough discard cinnamon muffin</h3>
+        <p>Test one 12-muffin batch as an add-on to existing preorders. Collect starter discard before mixing bun dough and track any unsold baked buns separately. These results stay outside the sandwich forecast.</p>
+        <form id="muffin-pilot-form" aria-labelledby="discard-muffin-title">
+          <div class="business-fields">
+            <label>Price per muffin <select name="price"><option value="2.75">$2.75</option><option value="1.99">$1.99</option></select></label>
+          </div>
+          <p id="muffin-pilot-error" class="business-error" role="alert" hidden></p>
+          <table class="business-scenario-table" aria-describedby="muffin-pilot-assumptions">
+            <caption>Cash left after owner pay</caption>
+            <thead><tr><th scope="col">Muffins sold</th><th scope="col">Within existing booking</th><th scope="col">With 30 extra kitchen minutes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">6</th><td data-muffin-result="sold6">$2.55</td><td data-muffin-result="extra6">−$9.45</td></tr>
+              <tr><th scope="row">10</th><td data-muffin-result="sold10">$13.22</td><td data-muffin-result="extra10">$1.22</td></tr>
+              <tr><th scope="row">12</th><td data-muffin-result="sold12">$18.56</td><td data-muffin-result="extra12">$6.56</td></tr>
+            </tbody>
+          </table>
+        </form>
+        <p class="batch-caption" id="muffin-pilot-assumptions">Planning allowance of $7.20 for all 12 muffins and packaging, $6.25 for 15 minutes of owner time, and a 3% card fee when added to an existing order. Another half-hour of kitchen rent adds $12. <a href="https://pastriesandsourdough.com/sourdough-cinnamon-muffins/">Discard muffin recipe</a></p>
+      </section>
+      <details class="batch-archive" id="bagel-test">
+        <summary>Compare a bagel with the sourdough bun</summary>
+        <p>Try one bagel in place of the 46¢ bun with the same filling, wrapping, and $8 sandwich price. The 75¢ bagel is a planning assumption. Enter your cost per bagel to check the swap.</p>
+        <form class="batch-add-on" id="bagel-test-form">
+          <div class="business-fields">
+            <label>Cost per bagel ($) <input type="number" name="bagelPrice" min="0" max="100" step="0.01" value="0.75" required></label>
+          </div>
+          <p id="bagel-test-error" class="business-error" role="alert" hidden></p>
+          <table class="business-scenario-table" aria-label="Bagel substitution costs">
+            <tbody>
+              <tr><th scope="row">Direct cost per $8 bagel sandwich, including card fee</th><td data-bagel-result="singleCost">$2.30</td></tr>
+              <tr><th scope="row">Change in direct cost for 24 sandwiches</th><td data-bagel-result="batchChange">$6.96</td></tr>
+            </tbody>
+          </table>
+        </form>
+      </details>
       <details class="batch-archive">
       <summary>Earlier oven and bread subscription scenarios</summary>
       <p>The earlier sandwich comparison uses three mornings a week, $4.99 per sandwich and $1.62 in estimated direct costs.</p>

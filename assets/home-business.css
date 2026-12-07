@@ -635,6 +635,15 @@
   font-weight: 750;
 }
 
+.batch-add-on .business-fields {
+  grid-template-columns: minmax(0, 12rem);
+  margin: 12px 0;
+}
+
+.batch-add-on .business-scenario-table {
+  margin-bottom: 12px;
+}
+
 @media (max-width: 840px) {
   .business-presets {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -242,6 +242,28 @@
     };
   }
 
+  function calculateMuffinPilot({ price }) {
+    const unitPrice = cents(price, "Muffin price");
+    const batchCost = 720;
+    const ownerPay = 625;
+    const extraKitchen = 1200;
+    const results = {};
+    for (const sold of [6, 10, 12]) {
+      const revenue = sold * unitPrice;
+      // An add-on shares an existing order's fixed payment fee.
+      const remaining = revenue - Math.round(revenue * 0.03) - batchCost - ownerPay;
+      results[`sold${sold}`] = remaining / 100;
+      results[`extra${sold}`] = (remaining - extraKitchen) / 100;
+    }
+    return results;
+  }
+
+  function calculateBagelSubstitution({ bagelPrice }) {
+    const change = cents(bagelPrice, "Cost per bagel") - 46;
+    const singleCost = preorderSupplies(1, 0) + preorderPaymentFee(800, 1);
+    return { singleCost: (singleCost + change) / 100, batchChange: (24 * change) / 100 };
+  }
+
   function calculatePreorderWeek({
     weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice, coffeePrice,
     bundlePrice = 16, bundleCoffee = 1, cashTarget = 100, repeatHouseholds = 12, repeatVisits = 2, repeatPaidCoffees = 0
@@ -481,7 +503,8 @@
 
   const BusinessModel = {
     calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade,
-    calculateSandwichTiming, calculateFoodStartup, calculateBreakfastBatch, calculatePreorderWeek, calculateSolarDay
+    calculateSandwichTiming, calculateFoodStartup, calculateBreakfastBatch, calculateMuffinPilot,
+    calculateBagelSubstitution, calculatePreorderWeek, calculateSolarDay
   };
   if (typeof module === "object" && module.exports) module.exports = BusinessModel;
   else root.BusinessModel = BusinessModel;
