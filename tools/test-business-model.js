@@ -174,6 +174,32 @@ assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, ordersPerStop:
 assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, setupCost: 100 }).weeklyReserve, 77.38);
 assert.throws(() => BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, savingWeeks: 0 }), /Weeks to save/);
 
+const morningPreorders = { sandwiches: 22, coffees: 9, kitchenHours: 2, ownerHours: 3.5 };
+const preorderWeek = {
+  weekday: morningPreorders, saturday: morningPreorders,
+  afternoon: { sandwiches: 12, coffees: 5, kitchenHours: 1, ownerHours: 1 },
+  weekdays: 4, sandwichPrice: 8, coffeePrice: 1.99, weeklyOverhead: 0
+};
+const preorderResults = BusinessModel.calculatePreorderWeek(preorderWeek);
+assert.equal(preorderResults.morningRemaining, 28.20);
+assert.equal(preorderResults.morningCoffees, 45);
+assert.equal(preorderResults.afternoonRemaining, 28.08);
+assert.equal(preorderResults.afternoonMinimum, 8);
+assert.equal(preorderResults.afternoonMinimumWithoutCoffee, 9);
+assert.equal(preorderResults.withAfternoon, 56.28);
+assert.equal(BusinessModel.calculatePreorderWeek({ ...preorderWeek, weekdays: 1, weeklyOverhead: 15 }).morningRemaining, -3.72);
+const longAfternoon = BusinessModel.calculatePreorderWeek({
+  ...preorderWeek, afternoon: { ...preorderWeek.afternoon, kitchenHours: 2, ownerHours: 2 }
+});
+assert.equal(longAfternoon.afternoonRemaining, -20.92);
+assert.equal(longAfternoon.afternoonMinimum, null);
+const coffeeOnly = BusinessModel.calculatePreorderWeek({
+  ...preorderWeek, afternoon: { sandwiches: 0, coffees: 5, kitchenHours: 0, ownerHours: 0 }
+});
+assert.equal(coffeeOnly.afternoonRemaining, 4.71);
+assert.equal(coffeeOnly.afternoonMinimum, 0);
+assert.throws(() => BusinessModel.calculatePreorderWeek({ ...preorderWeek, weekday: { ...morningPreorders, sandwiches: 25 } }), /24 sandwich slots/);
+
 const splitShift = {
   morningStart: 420, morningEnd: 660, eveningStart: 960, eveningEnd: 1200,
   fridgeAnnualKwh: 360, wallOnlyKwh: 1.98, sunHours: 2.5, reservePercent: 20

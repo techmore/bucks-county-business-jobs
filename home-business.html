@@ -29,7 +29,7 @@
       <p class="eyebrow">Pipersville · Tinicum · Ottsville</p>
       <h1 id="business-title">Plan a home-based business</h1>
       <p class="lead">Model sales and the cash you keep after business expenses. Start with $500 a week for a breakfast route or $3,000 a month for the other offers.</p>
-      <div class="business-jumps"><a href="#saturday-preorders">24 Saturday preorders</a><a href="#pecron-power">Solar and battery planner</a><a href="#value-breakfast">Value breakfast menu</a><a href="#sandwich-cost-form">Sandwich cost calculator</a><a href="#breakfast-small-batch">12- and 24-sandwich mornings</a><a href="#oven-upgrade">Steam oven upgrade</a><a href="#ingredient-prices">Ingredient prices</a><a href="#coffee">Coffee for the route</a><a href="#calculator">Revenue calculator</a><a href="#local-market">Local market</a><a href="#start">How to start</a><a href="#sandwich-pilot">Breakfast sandwich pilot</a><a href="#breakfast-route">Business-park breakfast route</a><a href="#hashbrown-combo">Breakfast and hash brown combo</a><a href="#hosting-care">$99 hosting and care</a></div>
+      <div class="business-jumps"><a href="#preorder-week">Sandwich preorder planner</a><a href="#saturday-preorders">24 Saturday preorders</a><a href="#pecron-power">Solar and battery planner</a><a href="#value-breakfast">Value breakfast menu</a><a href="#sandwich-cost-form">Sandwich cost calculator</a><a href="#breakfast-small-batch">12- and 24-sandwich mornings</a><a href="#oven-upgrade">Steam oven upgrade</a><a href="#ingredient-prices">Ingredient prices</a><a href="#coffee">Coffee for the route</a><a href="#calculator">Revenue calculator</a><a href="#local-market">Local market</a><a href="#start">How to start</a><a href="#sandwich-pilot">Breakfast sandwich pilot</a><a href="#breakfast-route">Business-park breakfast route</a><a href="#hashbrown-combo">Breakfast and hash brown combo</a><a href="#hosting-care">$99 hosting and care</a></div>
     </section>
 
     <section id="calculator" aria-labelledby="calculator-title">
@@ -180,6 +180,76 @@
         <h3>Confirm the setup before taking payment</h3>
         <p>Ask Bucks County whether it will treat your proposed cart, vehicle or hosted setup as mobile vending or off-site catering. Bucks County requires licensed mobile units to use a licensed commissary. Explain where the sandwiches will be made, how they’ll be kept hot in transit and during service, and how coffee will be dispensed. Pennsylvania’s usual hot-holding standard is 135°F or above. Include equipment, insurance and any site fee in the actual budget.</p>
         <p class="business-sources"><a href="https://www.colemaninvestmentproperties.com/profolio">Pipersville site lead</a> · <a href="https://wawa.a.bigcontent.io/v1/static/2026_Wawa_Saquon_Sizzli_Meal_Commercial_Release_FINAL">Wawa promotion</a> · <a href="https://www.buckscounty.gov/1153/Mobile-Food-Units-including-food-trucks">Bucks County mobile food units</a> · <a href="https://www.buckscounty.gov/473/Retail-Food-Facility-Program">Off-site catering and license forms</a> · <a href="https://www.pa.gov/content/dam/copapwp-pagov/en/pda/documents/consumer_protection/foodsafety/retail-food/documents/mobile%20food%20facilities%20application%20packet%20_%207.25.pdf#page=18">PA mobile food guidance</a></p>
+      </div>
+    </section>
+
+    <section id="preorder-week" aria-labelledby="preorder-week-title">
+      <div class="business-section-title">
+        <h2 id="preorder-week-title">Sandwich preorder planner</h2>
+        <p>Open four weekday mornings plus Saturday. Offer 24 preorder slots each morning, with an $8 sourdough sausage-and-egg sandwich and a separate $1.99 Finger Lakes coffee. Set weekdays to one to model the original two-day pilot.</p>
+      </div>
+      <form id="preorder-week-form" class="business-workspace" aria-labelledby="preorder-week-title">
+        <div class="panel business-inputs preorder-inputs">
+          <fieldset class="business-fields">
+            <legend>Schedule and prices</legend>
+            <label>Weekdays open <input name="weekdays" type="number" min="0" max="5" step="1" value="4" required></label>
+            <label>Other weekly costs ($) <input name="weeklyOverhead" type="number" min="0" max="10000" step="0.01" value="0" required></label>
+            <label>Sandwich ($) <input name="sandwichPrice" type="number" min="0" max="100" step="0.01" value="8.00" required></label>
+            <label>Coffee ($) <input name="coffeePrice" type="number" min="0" max="100" step="0.01" value="1.99" required></label>
+          </fieldset>
+          <fieldset class="business-fields" data-preorder-shift="weekday">
+            <legend>Each weekday morning · 24 slots</legend>
+            <label>Sandwiches sold <input name="weekday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
+            <label>Coffees sold <input name="weekday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
+            <label>Kitchen hours <input name="weekday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
+            <label>Combined owner-hours <input name="weekday-ownerHours" type="number" min="0" max="48" step="any" value="3.5" required></label>
+          </fieldset>
+          <fieldset class="business-fields" data-preorder-shift="saturday">
+            <legend>Saturday morning · 24 slots</legend>
+            <label>Sandwiches sold <input name="saturday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
+            <label>Coffees sold <input name="saturday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
+            <label>Kitchen hours <input name="saturday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
+            <label>Combined owner-hours <input name="saturday-ownerHours" type="number" min="0" max="48" step="any" value="3.5" required></label>
+          </fieldset>
+          <fieldset class="business-fields" data-preorder-shift="afternoon">
+            <legend>One optional afternoon · 12 slots</legend>
+            <label>Sandwiches sold <input name="afternoon-sandwiches" type="number" min="0" max="12" step="1" value="12" required></label>
+            <label>Coffees sold <input name="afternoon-coffees" type="number" min="0" max="12" step="1" value="5" required></label>
+            <label>Extra kitchen hours <input name="afternoon-kitchenHours" type="number" min="0" max="24" step="any" value="1" required></label>
+            <label>Extra combined owner-hours <input name="afternoon-ownerHours" type="number" min="0" max="48" step="any" value="1" required></label>
+          </fieldset>
+          <p id="preorder-week-error" class="business-error" role="alert" hidden></p>
+        </div>
+        <section class="business-results" aria-labelledby="preorder-results-title">
+          <h3 id="preorder-results-title">Mornings only · weekly cash after owner pay</h3>
+          <p class="business-revenue" data-preorder-result="morningRemaining" aria-live="polite">$28.20</p>
+          <dl>
+            <div><dt>Sales</dt><dd data-preorder-result="morningRevenue">$969.55</dd></div>
+            <div><dt>Ingredients, packaging and coffee</dt><dd data-preorder-result="morningSupplies">$223.75</dd></div>
+            <div><dt>Payment fees</dt><dd data-preorder-result="morningFees">$40.10</dd></div>
+            <div><dt>Kitchen rental</dt><dd data-preorder-result="morningKitchen">$240.00</dd></div>
+            <div><dt>Owner pay</dt><dd data-preorder-result="morningOwner">$437.50</dd></div>
+            <div><dt>Other weekly costs</dt><dd data-preorder-result="morningOverhead">$0.00</dd></div>
+            <div><dt>Each weekday morning before shared costs</dt><dd data-preorder-result="weekdayRemaining">$5.64</dd></div>
+            <div><dt>Saturday morning before shared costs</dt><dd data-preorder-result="saturdayRemaining">$5.64</dd></div>
+            <div><dt>Coffee sold across all mornings</dt><dd data-preorder-result="morningCoffees">45</dd></div>
+          </dl>
+          <h3 class="business-solar-cutover">What one afternoon adds</h3>
+          <dl>
+            <div><dt>Extra cash after kitchen and owner pay</dt><dd data-preorder-result="afternoonRemaining">$28.08</dd></div>
+            <div><dt>Sandwiches needed with the entered coffee sales</dt><dd data-preorder-result="afternoonMinimum">8</dd></div>
+            <div><dt>Sandwiches needed with zero coffee sales</dt><dd data-preorder-result="afternoonMinimumWithoutCoffee">9</dd></div>
+            <div class="business-result-total"><dt>Weekly cash with the afternoon</dt><dd data-preorder-result="withAfternoon">$56.28</dd></div>
+          </dl>
+          <p class="business-result-note">Open the afternoon when paid preorders cover the added hours and leave cash after owner pay. Use the zero-coffee threshold when coffee orders are uncertain.</p>
+        </section>
+      </form>
+      <div class="panel business-kitchen preorder-notes">
+        <h3>Plan the coffee around paid orders</h3>
+        <p>One gallon holds up to twelve full 10 fl oz pours before brewing and serving losses. Start there and size each brew to the coffee orders. A five-gallon system holds up to 64 pours at that size. Add that capacity once measured regular-coffee demand calls for it, then use the one-gallon system for decaf.</p>
+        <p>Use the kitchen’s approved drip brewer and a thermal dispenser for the pilot. The Hamilton Beach 40521 “45-cup” urn measures in 5 fl oz cups. It takes 75 to 225 fl oz of water per batch, enough for about 7 to 22 full 10 fl oz pours before losses. It percolates coffee and Hamilton Beach specifies household use, so leave it out of the business equipment budget. <a href="https://useandcares.hamiltonbeach.com/files/840314000.pdf#page=5">Hamilton Beach brew chart and manual</a></p>
+        <p>If customers want iced coffee, test it with brewed coffee reserved before service and chilled promptly using the kitchen’s approved process. Keep frozen desserts out of the pilot margin until you have a repeatable recipe, paid demand, and confirmation of which requirements apply to your equipment and production site. <a href="https://www.buckscounty.gov/473/Retail-Food-Facility-Program">Bucks County food facility program</a> · <a href="https://www.pa.gov/agencies/pda/food/food-safety/dairy-and-dairy-product-manufacturing">Pennsylvania frozen dessert program</a></p>
+        <p>The estimate uses about $1.67 of supplies per sandwich and 89¢ per coffee from the <a href="#saturday-preorders">Saturday cost breakdown</a>. It assumes fees of 3% plus 10¢ per ticket and pairs coffees with sandwiches where possible. Kitchen time is $24/hour and combined owner time is $25/hour. Count shopping, prep, pickup and cleanup in owner-hours. Include extra waste and other expenses in weekly costs. Prices are before sales tax and totals charge for supplies used.</p>
       </div>
     </section>
 

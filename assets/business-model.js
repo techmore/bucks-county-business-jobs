@@ -184,6 +184,67 @@
     };
   }
 
+  function calculatePreorderWeek({ weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice, coffeePrice }) {
+    const overhead = cents(weeklyOverhead, "Other weekly costs");
+    count(weekdays, "Weekdays");
+    if (weekdays > 5) throw new RangeError("Use up to five weekdays plus Saturday.");
+    const sandwichCents = cents(sandwichPrice, "Sandwich price");
+    const coffeeCents = cents(coffeePrice, "Coffee price");
+
+    function shift(sandwiches, coffees, kitchenCents, ownerCents) {
+      const revenue = sandwiches * sandwichCents + coffees * coffeeCents;
+      const supplies = Math.round((sandwiches * 4010 + coffees * 2131) / 24);
+      const fees = Math.round(revenue * 0.03 + Math.max(sandwiches, coffees) * 10);
+      return {
+        revenue,
+        supplies,
+        fees,
+        kitchenCents,
+        ownerCents,
+        remaining: revenue - supplies - fees - kitchenCents - ownerCents
+      };
+    }
+
+    function readShift(input, label, capacity) {
+      const sandwiches = count(input.sandwiches, `${label} sandwiches`);
+      const coffees = count(input.coffees, `${label} coffees`);
+      if (sandwiches > capacity) throw new RangeError(`${label} has ${capacity} sandwich slots.`);
+      if (coffees > capacity) throw new RangeError(`${label} can model up to ${capacity} coffees.`);
+      return shift(sandwiches, coffees, cents(input.kitchenHours * 24, `${label} kitchen cost`),
+        cents(input.ownerHours * 25, `${label} owner pay`));
+    }
+
+    const weekdayResult = readShift(weekday, "Weekday morning", 24);
+    const saturdayResult = readShift(saturday, "Saturday morning", 24);
+    const afternoonResult = readShift(afternoon, "Afternoon", 12);
+    const morningRemaining = weekdayResult.remaining * weekdays + saturdayResult.remaining - overhead;
+    function afternoonMinimum(coffees) {
+      for (let sandwiches = 0; sandwiches <= 12; sandwiches += 1) {
+        if (shift(sandwiches, coffees, afternoonResult.kitchenCents, afternoonResult.ownerCents).remaining > 0) {
+          return sandwiches;
+        }
+      }
+      return null;
+    }
+
+    return {
+      morningRevenue: (weekdayResult.revenue * weekdays + saturdayResult.revenue) / 100,
+      morningSupplies: (weekdayResult.supplies * weekdays + saturdayResult.supplies) / 100,
+      morningFees: (weekdayResult.fees * weekdays + saturdayResult.fees) / 100,
+      morningKitchen: (weekdayResult.kitchenCents * weekdays + saturdayResult.kitchenCents) / 100,
+      morningOwner: (weekdayResult.ownerCents * weekdays + saturdayResult.ownerCents) / 100,
+      morningOverhead: overhead / 100,
+      morningCoffees: weekday.coffees * weekdays + saturday.coffees,
+      weekdayRemaining: weekdayResult.remaining / 100,
+      saturdayRemaining: saturdayResult.remaining / 100,
+      morningRemaining: morningRemaining / 100,
+      afternoonRemaining: afternoonResult.remaining / 100,
+      withAfternoon: (morningRemaining + afternoonResult.remaining) / 100,
+      afternoonMinimum: afternoonMinimum(afternoon.coffees),
+      afternoonMinimumWithoutCoffee: afternoonMinimum(0)
+    };
+  }
+
   function calculateSolarDay({
     morningStart, morningEnd, eveningStart, eveningEnd, lightsRun16Hours,
     fridgeAnnualKwh, wallOnlyKwh, sunHours, reservePercent, batteryHealth = 100
@@ -274,7 +335,7 @@
     };
   }
 
-  const BusinessModel = { calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade, calculateSolarDay };
+  const BusinessModel = { calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade, calculatePreorderWeek, calculateSolarDay };
   if (typeof module === "object" && module.exports) module.exports = BusinessModel;
   else root.BusinessModel = BusinessModel;
 })(globalThis);

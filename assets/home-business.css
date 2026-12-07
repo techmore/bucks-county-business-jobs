@@ -246,6 +246,24 @@
   grid-column: 1 / -1;
 }
 
+.preorder-inputs fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.preorder-inputs fieldset + fieldset,
+.preorder-notes {
+  margin-top: 16px;
+}
+
+.preorder-inputs legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
 .business-solar-details {
   margin-top: 18px;
 }

@@ -141,6 +141,48 @@ bindCostCalculator(
 );
 
 (() => {
+  const form = document.querySelector("#preorder-week-form");
+  const inputs = [...form.querySelectorAll("input")];
+  const shifts = form.querySelectorAll("[data-preorder-shift]");
+  const outputs = form.querySelectorAll("[data-preorder-result]");
+  const error = document.querySelector("#preorder-week-error");
+  const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+  function render() {
+    try {
+      const invalid = inputs.find((input) => !input.validity.valid);
+      if (invalid) {
+        const group = invalid.closest("fieldset").querySelector("legend").textContent;
+        const label = invalid.closest("label").textContent.trim();
+        throw new RangeError(`${group}, ${label}. ${invalid.validationMessage}`);
+      }
+      const values = Object.fromEntries(inputs.filter((input) => !input.name.includes("-")).map((input) => [input.name, input.valueAsNumber]));
+      for (const group of shifts) {
+        const key = group.dataset.preorderShift;
+        values[key] = Object.fromEntries([...group.querySelectorAll("input")].map((input) => [input.name.slice(key.length + 1), input.valueAsNumber]));
+      }
+      const model = BusinessModel.calculatePreorderWeek(values);
+      for (const output of outputs) {
+        const key = output.dataset.preorderResult;
+        const value = model[key];
+        if (value === null) output.textContent = "More than 12 slots";
+        else if (key.startsWith("afternoonMinimum") || key === "morningCoffees") output.textContent = String(value);
+        else output.textContent = dollars.format(value);
+      }
+      error.hidden = true;
+    } catch (problem) {
+      error.textContent = problem.message;
+      error.hidden = false;
+      for (const output of outputs) output.textContent = "—";
+    }
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  render();
+})();
+
+(() => {
   const form = document.querySelector("#solar-day-form");
   const error = document.querySelector("#solar-day-error");
   const progress = document.querySelector("#solar-share");
