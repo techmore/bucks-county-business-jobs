@@ -147,6 +147,39 @@ bindCostCalculator(
 );
 
 (() => {
+  const section = document.querySelector("#breakfast-small-batch");
+  const form = section.querySelector("#breakfast-batch-form");
+  const outputs = section.querySelectorAll("[data-batch-result]");
+  const cases = section.querySelectorAll("[data-batch-case]");
+  const error = section.querySelector("#breakfast-batch-error");
+  const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+  function render() {
+    const inputs = [...form.querySelectorAll("input")];
+    const invalid = inputs.find((input) => !input.validity.valid);
+    if (invalid) {
+      error.textContent = invalid.validationMessage;
+      error.hidden = false;
+      for (const output of form.querySelectorAll("[data-batch-result]")) output.textContent = "—";
+      for (const scenario of cases) delete scenario.dataset.cash;
+      return;
+    }
+    const model = BusinessModel.calculateBreakfastBatch(Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber])));
+    for (const output of outputs) {
+      const [scenario, key] = output.dataset.batchResult.split(".");
+      const value = model[scenario][key];
+      output.textContent = key === "coffees" ? String(value) : dollars.format(value);
+    }
+    for (const scenario of cases) scenario.dataset.cash = model[scenario.dataset.batchCase].remaining < 0 ? "loss" : "gain";
+    error.hidden = true;
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  render();
+})();
+
+(() => {
   const form = document.querySelector("#preorder-week-form");
   const inputs = [...form.querySelectorAll("input")];
   const shifts = form.querySelectorAll("[data-preorder-shift]");

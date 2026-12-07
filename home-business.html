@@ -610,11 +610,67 @@
       <p class="business-sources"><a href="https://www.mcdonaldpaper.com/ovens-steamers/convection-ovens/">McDonald Paper advertised price</a> · <a href="https://www.mcdonaldpaper.com/p/cookline-hcve-32-240-23-inch-half-size-electric-countertop-convection-oven-with-steam-injection-220v.html">Cookline product page</a> · <a href="https://usr-content.s3.us-east-2.amazonaws.com/cookline/hcve-32-240-specsheet.pdf">Cookline specification sheet</a></p>
     </section>
 
-    <section id="breakfast-small-batch" aria-labelledby="breakfast-small-batch-title">
-      <div class="business-section-title">
-        <h2 id="breakfast-small-batch-title">Can 12 or 24 sandwiches a morning fund the oven?</h2>
-        <p>This earlier comparison uses three mornings a week, $4.99 for a sandwich and $1.62 in estimated direct costs. The <a href="#saturday-preorders">current $8 Saturday pilot</a> includes coffee and uses the quoted pack costs.</p>
+    <section id="breakfast-small-batch" class="breakfast-batch" aria-labelledby="breakfast-small-batch-title">
+      <div class="batch-hero">
+        <div class="batch-hero-copy">
+          <h2 id="breakfast-small-batch-title">Breakfast by<br> the batch</h2>
+          <p>Compare 12 and 24 paid sandwiches. See what each pickup order contributes and what’s left after paying yourselves.</p>
+          <a class="batch-link" href="#sandwich-timing-form">Time a griddle run <span aria-hidden="true">↗</span></a>
+        </div>
+        <img src="assets/breakfast-sourdough.webp" width="900" height="600" loading="lazy" alt="Sausage and egg on a sourdough bun beside black coffee">
       </div>
+      <form id="breakfast-batch-form" class="batch-workbench" aria-labelledby="batch-compare-title">
+        <div class="batch-heading">
+          <h3 id="batch-compare-title">Can one morning make money?</h3>
+          <p>$8 per sandwich · $1.99 per coffee</p>
+        </div>
+        <div class="batch-comparison" aria-live="polite">
+          <article class="batch-case" data-batch-case="dozen" data-cash="loss">
+            <h4>12 sandwiches sold</h4>
+            <strong class="batch-cash" data-batch-result="dozen.remaining">−$58.28</strong>
+            <p>After kitchen time and owner pay</p>
+            <dl><div><dt>Sales</dt><dd data-batch-result="dozen.sales">$105.95</dd></div><div><dt>Paid coffees</dt><dd data-batch-result="dozen.coffees">5</dd></div></dl>
+          </article>
+          <article class="batch-case" data-batch-case="twoDozen" data-cash="gain">
+            <h4>24 sandwiches sold</h4>
+            <strong class="batch-cash" data-batch-result="twoDozen.remaining">$18.95</strong>
+            <p>After kitchen time and owner pay</p>
+            <dl><div><dt>Sales</dt><dd data-batch-result="twoDozen.sales">$211.90</dd></div><div><dt>Paid coffees</dt><dd data-batch-result="twoDozen.coffees">10</dd></div></dl>
+          </article>
+        </div>
+        <div class="batch-controls business-fields">
+          <label>Kitchen hours · $24/hr <input name="kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
+          <label>Combined owner-hours · $25/hr <input name="ownerHours" type="number" min="0" max="48" step="any" value="3.5" required></label>
+          <label>Paid coffee uptake (%) <input name="coffeeShare" type="number" min="0" max="100" step="1" value="40" required></label>
+        </div>
+        <p id="breakfast-batch-error" class="business-error" role="alert" hidden></p>
+        <p class="batch-caption">Assumes sandwiches sell individually and you prep to paid orders. For bundles, waste, and weekly overhead, use the <a href="#preorder-week-form">full profit calculator</a>.</p>
+      </form>
+      <div class="batch-operations">
+        <div class="batch-ledger" aria-labelledby="batch-ledger-title">
+          <h3 id="batch-ledger-title">What each order leaves</h3>
+          <table class="batch-order-table" aria-describedby="batch-cost-note">
+            <thead><tr><th scope="col">One checkout</th><th scope="col">Sale</th><th scope="col">Direct cost</th><th scope="col">Left</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">One sandwich</th><td>$8.00</td><td data-batch-result="single.cost">$2.01</td><td data-batch-result="single.contribution">$5.99</td></tr>
+              <tr><th scope="row">Sandwich + coffee</th><td>$9.99</td><td data-batch-result="singleCoffee.cost">$2.93</td><td data-batch-result="singleCoffee.contribution">$7.06</td></tr>
+              <tr><th scope="row">Two sandwiches</th><td>$15.00</td><td data-batch-result="pair.cost">$3.89</td><td data-batch-result="pair.contribution">$11.11</td></tr>
+              <tr><th scope="row">Two + one coffee</th><td>$16.00</td><td data-batch-result="pairCoffee.cost">$4.78</td><td data-batch-result="pairCoffee.contribution">$11.22</td></tr>
+              <tr><th scope="row">Two $15 pairs</th><td>$30.00</td><td data-batch-result="twoPairs.cost">$7.68</td><td data-batch-result="twoPairs.contribution">$22.32</td></tr>
+            </tbody>
+          </table>
+          <p class="batch-caption" id="batch-cost-note">Direct cost includes food, packaging, and one payment fee. What’s left goes toward kitchen time, owner pay, and overhead. <a href="#saturday-preorders">See the ingredient costs</a>.</p>
+        </div>
+        <aside class="batch-pickups" aria-labelledby="batch-pickups-title">
+          <h3 id="batch-pickups-title">Pickup space is limited</h3>
+          <p><strong>24 sandwiches</strong> can mean very different numbers of arrivals.</p>
+          <dl><div><dt>One per order</dt><dd>24</dd></div><div><dt>Two per order</dt><dd>12</dd></div><div><dt>Four per order</dt><dd>6</dd></div></dl>
+          <p class="batch-caption">Use prepaid pickup windows. Offer walk-up and bike pickup where access is safe, and cap car arrivals to the space available.</p>
+        </aside>
+      </div>
+      <details class="batch-archive">
+      <summary>Earlier oven and bread subscription scenarios</summary>
+      <p>The earlier sandwich comparison uses three mornings a week, $4.99 per sandwich and $1.62 in estimated direct costs.</p>
       <div class="panel business-kitchen">
         <table class="business-scenario-table">
           <caption>Weekly sandwich results</caption>
@@ -654,6 +710,7 @@
         </table>
         <p>Those timelines put all after-pay bread surplus toward the oven, before taxes, shipping and installation. If you run both offers, an eight-week oven fund takes <strong>50 weekly bread boxes</strong> alongside three 24-sandwich mornings, or <strong>56</strong> alongside three 12-sandwich mornings, assuming the same bread production hours. Confirm how many of those orders fit one bake before committing to that schedule.</p>
       </div>
+      </details>
     </section>
 
     <section id="quiche-pilot" aria-labelledby="quiche-pilot-title">

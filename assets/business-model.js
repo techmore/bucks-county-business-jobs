@@ -207,6 +207,41 @@
     };
   }
 
+  const preorderBrewCents = 1717 / 25;
+
+  function preorderSupplies(sandwiches, coffees) {
+    return Math.round((sandwiches * 4010 + coffees * 414) / 24 + coffees * preorderBrewCents);
+  }
+
+  function preorderPaymentFee(revenue, tickets) {
+    return Math.round(revenue * 0.03 + tickets * 10);
+  }
+
+  function calculateBreakfastBatch({ kitchenHours, ownerHours, coffeeShare }) {
+    const kitchen = cents(kitchenHours * 24, "Kitchen cost");
+    const labor = cents(ownerHours * 25, "Owner pay");
+    number(coffeeShare, "Coffee orders per 100 sandwiches");
+    if (coffeeShare > 100) throw new RangeError("Choose up to 100 paid coffees per 100 sandwiches.");
+
+    function ticket(sandwiches, coffees, revenue, tickets = 1) {
+      const cost = preorderSupplies(sandwiches, coffees) + preorderPaymentFee(revenue, tickets);
+      return { cost: cost / 100, contribution: (revenue - cost) / 100 };
+    }
+
+    function morning(sandwiches) {
+      const coffees = Math.round(sandwiches * coffeeShare / 100);
+      const revenue = sandwiches * 800 + coffees * 199;
+      const { cost } = ticket(sandwiches, coffees, revenue, sandwiches);
+      return { coffees, sales: revenue / 100, remaining: (revenue - Math.round(cost * 100) - kitchen - labor) / 100 };
+    }
+
+    return {
+      dozen: morning(12), twoDozen: morning(24),
+      single: ticket(1, 0, 800), singleCoffee: ticket(1, 1, 999),
+      pair: ticket(2, 0, 1500), pairCoffee: ticket(2, 1, 1600), twoPairs: ticket(4, 0, 3000)
+    };
+  }
+
   function calculatePreorderWeek({
     weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice, coffeePrice,
     bundlePrice = 16, bundleCoffee = 1, cashTarget = 100, repeatHouseholds = 12, repeatVisits = 2, repeatPaidCoffees = 0
@@ -223,9 +258,7 @@
     const bundleCents = cents(bundlePrice, "Two-sandwich price");
     count(bundleCoffee, "Coffees included per bundle");
     if (bundleCoffee > 2) throw new RangeError("Include up to two coffees per bundle.");
-    const brewCentsPerCup = 1717 / 25;
     const emptyShift = { kitchenCents: 0, ownerCents: 0, extraBuns: 0, extraCoffees: 0, bundles: 0, doubleBundleOrders: 0 };
-    const paymentFee = (revenue, tickets) => Math.round(revenue * 0.03 + tickets * 10);
 
     function shift(sandwiches, coffees, { kitchenCents, ownerCents, extraBuns, extraCoffees, bundles, doubleBundleOrders }, price = sandwichCents) {
       const singles = sandwiches - 2 * bundles;
@@ -233,10 +266,10 @@
       const revenue = singles * price + bundles * bundleCents + coffees * coffeeCents;
       const servedCoffees = coffees + includedCoffees;
       const brewed = servedCoffees + extraCoffees;
-      const supplies = Math.round((sandwiches * 4010 + servedCoffees * 414) / 24 + servedCoffees * brewCentsPerCup);
-      const waste = Math.round(extraBuns * 46 + extraCoffees * brewCentsPerCup);
+      const supplies = preorderSupplies(sandwiches, servedCoffees);
+      const waste = Math.round(extraBuns * 46 + extraCoffees * preorderBrewCents);
       const tickets = Math.max(sandwiches, servedCoffees) - bundles - doubleBundleOrders;
-      const fees = paymentFee(revenue, tickets);
+      const fees = preorderPaymentFee(revenue, tickets);
       return {
         revenue,
         supplies,
@@ -314,8 +347,8 @@
     const morningKitchen = weekdayResult.kitchenCents * weekdays + saturdayResult.kitchenCents;
     const morningOwner = weekdayResult.ownerCents * weekdays + saturdayResult.ownerCents;
     const familyOrderPrice = 3000 + repeatPaidCoffees * coffeeCents;
-    const familyOrderSupplies = Math.round((4 * 4010 + repeatPaidCoffees * 414) / 24 + repeatPaidCoffees * brewCentsPerCup);
-    const familyOrderContribution = familyOrderPrice - familyOrderSupplies - paymentFee(familyOrderPrice, 1);
+    const familyOrderSupplies = preorderSupplies(4, repeatPaidCoffees);
+    const familyOrderContribution = familyOrderPrice - familyOrderSupplies - preorderPaymentFee(familyOrderPrice, 1);
     const repeatRemaining = repeatOrders * familyOrderContribution - morningKitchen - morningOwner - overhead;
     const singleContribution = shift(1, 0, emptyShift).remaining;
 
@@ -448,7 +481,7 @@
 
   const BusinessModel = {
     calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade,
-    calculateSandwichTiming, calculateFoodStartup, calculatePreorderWeek, calculateSolarDay
+    calculateSandwichTiming, calculateFoodStartup, calculateBreakfastBatch, calculatePreorderWeek, calculateSolarDay
   };
   if (typeof module === "object" && module.exports) module.exports = BusinessModel;
   else root.BusinessModel = BusinessModel;

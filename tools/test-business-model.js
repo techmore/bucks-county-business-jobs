@@ -174,6 +174,13 @@ assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, ordersPerStop:
 assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, setupCost: 100 }).weeklyReserve, 77.38);
 assert.throws(() => BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, savingWeeks: 0 }), /Weeks to save/);
 
+const smallBatch = BusinessModel.calculateBreakfastBatch({ kitchenHours: 2, ownerHours: 3.5, coffeeShare: 40 });
+assert.deepEqual(smallBatch.dozen, { coffees: 5, sales: 105.95, remaining: -58.28 });
+assert.deepEqual(smallBatch.twoDozen, { coffees: 10, sales: 211.90, remaining: 18.95 });
+assert.deepEqual(smallBatch.pairCoffee, { cost: 4.78, contribution: 11.22 });
+assert.deepEqual(smallBatch.twoPairs, { cost: 7.68, contribution: 22.32 });
+assert.equal(BusinessModel.calculateBreakfastBatch({ kitchenHours: 1, ownerHours: 3.5, coffeeShare: 40 }).twoDozen.remaining, 42.95);
+
 const timing = { sandwiches: 24, setupMinutes: 30, minutesPerRound: 8 };
 assert.deepEqual(BusinessModel.calculateSandwichTiming({ ...timing, sandwichesPerRound: 4 }), { rounds: 6, elapsedMinutes: 78, bookedHours: 1.5 });
 assert.deepEqual(BusinessModel.calculateSandwichTiming({ ...timing, sandwichesPerRound: 8 }), { rounds: 3, elapsedMinutes: 54, bookedHours: 1 });
