@@ -227,6 +227,18 @@ assert.equal(stretch.morningRemaining, 740.01);
 assert.equal(stretch.sandwichesNeededPerMorning, 46);
 assert.equal(stretch.repeatOpenSlots, 48);
 assert.throws(() => BusinessModel.calculatePreorderWeek({ ...stretchPlan, morningCapacity: 47 }), /47 sandwich slots/);
+const ownedKitchenPlan = { ...stretchPlan, kitchenHourlyRate: 0 };
+const ownedKitchen = BusinessModel.calculatePreorderWeek(ownedKitchenPlan);
+assert.equal(ownedKitchen.morningKitchen, 0);
+assert.equal(ownedKitchen.morningRemaining, 920.01);
+assert.equal(ownedKitchen.sandwichesNeededPerMorning, 37);
+const weekday24 = { ...stretchMorning, sandwiches: 24, coffees: 10, kitchenHours: 1.25 };
+const ownedKitchenSix = { ...ownedKitchenPlan, weekday: weekday24, saturday: weekday24, weekdays: 5, morningCapacity: 24 };
+assert.equal(BusinessModel.calculatePreorderWeek(ownedKitchenSix).morningRemaining, 921.18);
+assert.equal(BusinessModel.calculatePreorderWeek({ ...ownedKitchenSix, weeklyOverhead: 100 }).sandwichesNeededPerMorning, 21);
+assert.equal(BusinessModel.calculateBreakfastBatch({
+  kitchenHours: 2, ownerHours: 3.5, coffeeShare: 40, kitchenHourlyRate: 0, ownerHourlyRate: 0
+}).twoDozen.remaining, 154.22);
 const unpaidOwnerHours = { ...morningPreorders, ownerHours: 5 };
 const longerDay = BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekday: unpaidOwnerHours, saturday: unpaidOwnerHours });
 assert.equal(longerDay.morningRemaining, ownerCash.morningRemaining);

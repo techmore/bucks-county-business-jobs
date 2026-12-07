@@ -234,9 +234,10 @@
   }
 
   function calculateBreakfastBatch({
-    kitchenHours, ownerHours, coffeeShare, sandwichPrice = breakfastSandwichPrice, coffeePrice = 1.99, ownerHourlyRate = preorderRates.ownerPerHour
+    kitchenHours, ownerHours, coffeeShare, sandwichPrice = breakfastSandwichPrice, coffeePrice = 1.99,
+    kitchenHourlyRate = preorderRates.kitchenPerHour, ownerHourlyRate = preorderRates.ownerPerHour
   }) {
-    const kitchen = cents(kitchenHours * preorderRates.kitchenPerHour, "Kitchen cost");
+    const kitchen = cents(number(kitchenHours, "Kitchen hours") * number(kitchenHourlyRate, "Kitchen hourly rate"), "Kitchen cost");
     const hours = number(ownerHours, "Owner hours");
     const labor = cents(hours * number(ownerHourlyRate, "Owner hourly rate"), "Owner pay");
     const sandwichCents = cents(sandwichPrice, "Sandwich price");
@@ -290,8 +291,9 @@
   function calculatePreorderWeek({
     weekday, saturday, afternoon, weeklyOverhead, weekdays, sandwichPrice = breakfastSandwichPrice, coffeePrice, morningCapacity = 24,
     bundlePrice = 16, bundleCoffee = 1, cashTarget = 100, repeatHouseholds = 12, repeatVisits = 2, repeatPaidCoffees = 0,
-    ownerHourlyRate = preorderRates.ownerPerHour
+    kitchenHourlyRate = preorderRates.kitchenPerHour, ownerHourlyRate = preorderRates.ownerPerHour
   }) {
+    const kitchenRate = number(kitchenHourlyRate, "Kitchen hourly rate");
     const overhead = cents(weeklyOverhead, "Other weekly costs");
     const target = cents(cashTarget, "Weekly cash target");
     const hourlyRate = number(ownerHourlyRate, "Owner hourly rate");
@@ -349,7 +351,7 @@
       return shift(sandwiches, coffees, {
         bundles,
         doubleBundleOrders,
-        kitchenCents: cents(input.kitchenHours * preorderRates.kitchenPerHour, `${label} kitchen cost`),
+        kitchenCents: cents(number(input.kitchenHours, `${label} kitchen hours`) * kitchenRate, `${label} kitchen cost`),
         ownerCents: cents(number(input.ownerHours, `${label} owner hours`) * hourlyRate, `${label} owner pay`),
         extraBuns: count(input.extraBuns ?? 0, `${label} extra buns`),
         extraCoffees: count(input.extraCoffees ?? 0, `${label} extra coffees`)

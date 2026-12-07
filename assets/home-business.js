@@ -162,7 +162,7 @@ bindCostCalculator(
   const section = document.querySelector("#breakfast-small-batch");
   const form = section.querySelector("#breakfast-batch-form");
   const weekly = document.querySelector("#preorder-week-form");
-  const priceFields = [weekly.elements.coffeePrice];
+  const weeklyFields = [weekly.elements.coffeePrice, weekly.elements.kitchenHourlyRate];
   const saturdayHours = new Map([
     [form.elements.kitchenHours, weekly.elements.namedItem("saturday-kitchenHours")],
     [form.elements.ownerHours, weekly.elements.namedItem("saturday-ownerHours")]
@@ -173,16 +173,16 @@ bindCostCalculator(
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
   function render() {
-    const inputs = [...form.querySelectorAll("input"), ...priceFields];
+    const inputs = [...form.querySelectorAll("input"), ...weeklyFields];
     const invalid = inputs.find((input) => !input.validity.valid);
     if (invalid) {
-      const priceInvalid = priceFields.some((input) => !input.validity.valid);
-      error.textContent = priceInvalid
-        ? "Enter a valid coffee price in the weekly plan."
+      const coffeePriceInvalid = !weekly.elements.coffeePrice.validity.valid;
+      error.textContent = weeklyFields.includes(invalid)
+        ? "Check the coffee price and kitchen rate in the weekly plan."
         : invalid.validationMessage;
       error.hidden = false;
       for (const output of form.querySelectorAll("[data-batch-result]")) output.textContent = "—";
-      if (priceInvalid) {
+      if (coffeePriceInvalid) {
         for (const output of section.querySelectorAll(".batch-order-table [data-batch-result^='single']")) {
           output.textContent = "—";
         }
