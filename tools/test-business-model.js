@@ -150,10 +150,13 @@ assert.equal(BusinessModel.calculateSandwich({ ...sandwichCosts, eggPackPrice: 8
 assert.equal(BusinessModel.calculateSandwich({ ...sandwichCosts, sausagePackPrice: 17.01, linksPerPack: 20 }).sausage, 0.43);
 assert.throws(() => BusinessModel.calculateSandwich({ ...sandwichCosts, linksPerPack: 0 }), /Links per package/);
 
-const pilotCoffee = BusinessModel.calculateCoffee({ ...coffeeInputs, bagPrice: 70, bagPounds: 5 });
-assert.equal(pilotCoffee.batchCost, 17.53);
-assert.equal(pilotCoffee.costPerCup.toFixed(2), "0.83");
-assert.equal(pilotCoffee.recoveryCups, 69);
+const pilotCoffee = BusinessModel.calculateCoffee({
+  ...coffeeInputs, servingsBrewed: 25, servingsSold: 24,
+  bagPrice: 84.75, bagPounds: 5, servingSupplies: 0.19
+});
+assert.equal(pilotCoffee.batchCost, 21.38);
+assert.equal(pilotCoffee.costPerCup.toFixed(2), "0.89");
+assert.equal(pilotCoffee.recoveryCups, 73);
 
 const ovenUpgrade = {
   ovenPrice: 518.99, setupCost: 0, savingWeeks: 8, stopsPerWeek: 2, ordersPerStop: 42,
