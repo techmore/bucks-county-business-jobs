@@ -162,7 +162,8 @@
   font-weight: 650;
 }
 
-.business-fields input {
+.business-fields input,
+.business-fields select {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -174,7 +175,7 @@
   background: var(--surface);
 }
 
-.business-fields input:focus-visible {
+.business-fields :is(input, select):focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 1px;
 }
@@ -239,6 +240,35 @@
   margin: 14px 0 0;
   color: #e0ecdc;
   font-size: 0.85rem;
+}
+
+.business-field-wide {
+  grid-column: 1 / -1;
+}
+
+.business-solar-details {
+  margin-top: 18px;
+}
+
+.business-solar-details summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding-block: 8px;
+}
+
+.business-solar-details .business-fields {
+  margin-top: 8px;
+}
+
+.business-solar-progress {
+  width: 100%;
+  height: 12px;
+  margin-bottom: 14px;
+  accent-color: #fae6ac;
+}
+
+.business-results .business-solar-cutover {
+  margin-top: 18px;
 }
 
 .business-market {

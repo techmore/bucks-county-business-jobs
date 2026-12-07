@@ -139,3 +139,47 @@ bindCostCalculator(
   BusinessModel.calculateOvenUpgrade,
   ["requiredOrders", "requiredOrdersPerStop", "weeksAtFullSurplus"]
 );
+
+(() => {
+  const form = document.querySelector("#solar-day-form");
+  const error = document.querySelector("#solar-day-error");
+  const progress = document.querySelector("#solar-share");
+  const outputs = form.querySelectorAll("[data-solar-result]");
+  const inputs = [...form.querySelectorAll("input")];
+
+  function render() {
+    try {
+      const invalid = inputs.find((input) => !input.validity.valid);
+      if (invalid) {
+        throw new RangeError(`${invalid.closest("label").textContent.trim()}. ${invalid.validationMessage}`);
+      }
+      const values = Object.fromEntries(inputs.map((input) => [
+        input.name, input.type === "time" ? input.valueAsNumber / 60000 : input.valueAsNumber
+      ]));
+      const model = BusinessModel.calculateSolarDay({
+        ...values,
+        lightsRun16Hours: form.elements.lightSchedule.value === "16-hours",
+        batteryHealth: Number(form.elements.batteryHealth.value)
+      });
+      for (const output of outputs) {
+        const key = output.dataset.solarResult;
+        const value = model[key];
+        if (key.endsWith("Needed") && value > 100) output.textContent = "Beyond full charge";
+        else if (key.endsWith("Kwh") || key === "solarUsed") output.textContent = value.toFixed(2);
+        else output.textContent = `${Math.round(value)}%`;
+      }
+      progress.value = Math.round(model.totalShare);
+      progress.hidden = false;
+      error.hidden = true;
+    } catch (problem) {
+      error.textContent = problem.message;
+      error.hidden = false;
+      progress.hidden = true;
+      for (const output of outputs) output.textContent = "—";
+    }
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  render();
+})();

@@ -184,7 +184,97 @@
     };
   }
 
-  const BusinessModel = { calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade };
+  function calculateSolarDay({
+    morningStart, morningEnd, eveningStart, eveningEnd, lightsRun16Hours,
+    fridgeAnnualKwh, wallOnlyKwh, sunHours, reservePercent, batteryHealth = 100
+  }) {
+    const minutesPerDay = 1440;
+    const intervalMinutes = 15;
+    const batteryKwh = 3.072;
+    const inverterEfficiency = 0.85;
+    const lightKw = 0.210;
+    const solarKw = 0.600;
+    const solarStart = 9 * 60;
+    const solarEnd = 15 * 60;
+    const solarHours = (solarEnd - solarStart) / 60;
+
+    for (const minute of [morningStart, morningEnd, eveningStart, eveningEnd]) {
+      if (!Number.isInteger(minute) || minute < 0 || minute >= minutesPerDay || minute % intervalMinutes !== 0) {
+        throw new RangeError("Use times in 15-minute steps within the same day.");
+      }
+    }
+    if (!(morningStart < morningEnd && morningEnd <= eveningStart && eveningStart < eveningEnd)) {
+      throw new RangeError("Enter two nonoverlapping opening blocks in order.");
+    }
+    number(fridgeAnnualKwh, "Annual fridge energy");
+    number(wallOnlyKwh, "Wall-only energy");
+    number(sunHours, "Equivalent sun hours");
+    number(reservePercent, "Battery reserve");
+    if (batteryHealth !== 80 && batteryHealth !== 100) {
+      throw new RangeError("Choose 100% or 80% battery capacity.");
+    }
+    if (sunHours > solarHours || reservePercent > 100) {
+      throw new RangeError("Use at most 6 sun hours and a reserve up to 100%.");
+    }
+
+    const fridgeKwh = fridgeAnnualKwh / 365;
+    const fridgeKw = fridgeKwh / 24;
+    const hoursOpen = (morningEnd - morningStart + eveningEnd - eveningStart) / 60;
+    const lightKwh = lightKw * (lightsRun16Hours ? 16 : hoursOpen);
+    const solarKwh = solarKw * sunHours * 0.8;
+    const usableBatteryKwh = batteryKwh * batteryHealth / 100 * inverterEfficiency;
+    const capacityAboveReserve = usableBatteryKwh * (1 - reservePercent / 100);
+    const kwhPerSolarInterval = solarKwh / (solarHours * 60 / intervalMinutes);
+    let storedKwh = 0;
+    let solarUsed = 0;
+    let morningCharge;
+    let eveningCharge;
+    let morningKwh = 0;
+    let eveningKwh = 0;
+
+    for (let minute = 0; minute < minutesPerDay; minute += intervalMinutes) {
+      const charge = reservePercent + storedKwh / usableBatteryKwh * 100;
+      if (minute === morningStart) morningCharge = charge;
+      if (minute === eveningStart) eveningCharge = charge;
+
+      const morning = minute >= morningStart && minute < morningEnd;
+      const evening = minute >= eveningStart && minute < eveningEnd;
+      const lightsOn = lightsRun16Hours
+        ? (minute - morningStart + minutesPerDay) % minutesPerDay < 16 * 60
+        : morning || evening;
+      const demand = (fridgeKw + (lightsOn ? lightKw : 0)) * intervalMinutes / 60;
+      if (morning) morningKwh += demand;
+      if (evening) eveningKwh += demand;
+
+      const solar = minute >= solarStart && minute < solarEnd ? kwhPerSolarInterval : 0;
+      const direct = Math.min(demand, solar);
+      const fromBattery = Math.min(storedKwh, demand - direct);
+      solarUsed += direct + fromBattery;
+      storedKwh = Math.min(capacityAboveReserve, storedKwh - fromBattery + solar - direct);
+    }
+
+    const monitoredKwh = fridgeKwh + lightKwh;
+    const totalKwh = monitoredKwh + wallOnlyKwh;
+    const startChargeNeeded = (blockKwh) => Math.ceil(reservePercent + blockKwh / usableBatteryKwh * 100);
+
+    return {
+      fridgeKwh,
+      lightKwh,
+      monitoredKwh,
+      solarKwh,
+      solarUsed,
+      wallOnlyKwh,
+      gridKwh: Math.max(0, totalKwh - solarUsed),
+      monitoredShare: monitoredKwh > 0 ? solarUsed / monitoredKwh * 100 : 0,
+      totalShare: totalKwh > 0 ? solarUsed / totalKwh * 100 : 0,
+      morningCharge,
+      eveningCharge,
+      morningStartNeeded: startChargeNeeded(morningKwh),
+      eveningStartNeeded: startChargeNeeded(eveningKwh)
+    };
+  }
+
+  const BusinessModel = { calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade, calculateSolarDay };
   if (typeof module === "object" && module.exports) module.exports = BusinessModel;
   else root.BusinessModel = BusinessModel;
 })(globalThis);

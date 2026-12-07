@@ -174,8 +174,29 @@ assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, ordersPerStop:
 assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, setupCost: 100 }).weeklyReserve, 77.38);
 assert.throws(() => BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, savingWeeks: 0 }), /Weeks to save/);
 
+const splitShift = {
+  morningStart: 420, morningEnd: 660, eveningStart: 960, eveningEnd: 1200,
+  fridgeAnnualKwh: 360, wallOnlyKwh: 1.98, sunHours: 2.5, reservePercent: 20
+};
+const solar = BusinessModel.calculateSolarDay(splitShift);
+assert.equal(solar.solarUsed.toFixed(2), "1.20");
+assert.equal(solar.gridKwh.toFixed(2), "3.45");
+assert.equal(Math.round(solar.totalShare), 26);
+assert.equal(solar.morningCharge, 20);
+assert.equal(Math.round(solar.eveningCharge), 43);
+assert.equal(solar.morningStartNeeded, 59);
+assert.equal(solar.eveningStartNeeded, 59);
+assert.equal(BusinessModel.calculateSolarDay({ ...splitShift, batteryHealth: 80 }).eveningStartNeeded, 69);
+assert.equal(BusinessModel.calculateSolarDay({ ...splitShift, lightsRun16Hours: true }).lightKwh, 3.36);
+assert.equal(BusinessModel.calculateSolarDay({ ...splitShift, sunHours: 0 }).solarUsed, 0);
+const noStorage = BusinessModel.calculateSolarDay({ ...splitShift, reservePercent: 100 });
+assert.equal(noStorage.solarUsed.toFixed(2), "0.56");
+assert.ok(noStorage.eveningStartNeeded > 100);
+assert.throws(() => BusinessModel.calculateSolarDay({ ...splitShift, eveningStart: 600 }), /nonoverlapping/);
+
 const browser = vm.createContext({});
 vm.runInContext(fs.readFileSync(require.resolve("../assets/business-model"), "utf8"), browser);
 assert.equal(browser.BusinessModel.calculate(bread).revenue, 3072);
+assert.equal(browser.BusinessModel.calculateSolarDay(splitShift).eveningStartNeeded, 59);
 
 console.log("Business model checks passed for browser and Node.");
