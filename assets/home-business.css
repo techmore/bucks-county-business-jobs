@@ -65,7 +65,8 @@
   font-size: 0.9rem;
 }
 
-.planner-save button {
+.planner-save button,
+#preorder-stretch {
   min-height: 44px;
   padding: 7px 12px;
   border: 1px solid var(--line);
@@ -310,6 +311,10 @@
 #preorder-week-form > .preorder-inputs {
   grid-column: 1;
   grid-row: 1;
+}
+
+#preorder-stretch {
+  margin-top: 12px;
 }
 
 .preorder-options,

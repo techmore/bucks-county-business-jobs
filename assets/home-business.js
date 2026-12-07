@@ -162,7 +162,7 @@ bindCostCalculator(
   const section = document.querySelector("#breakfast-small-batch");
   const form = section.querySelector("#breakfast-batch-form");
   const weekly = document.querySelector("#preorder-week-form");
-  const priceFields = [weekly.elements.sandwichPrice, weekly.elements.coffeePrice];
+  const priceFields = [weekly.elements.coffeePrice];
   const saturdayHours = new Map([
     [form.elements.kitchenHours, weekly.elements.namedItem("saturday-kitchenHours")],
     [form.elements.ownerHours, weekly.elements.namedItem("saturday-ownerHours")]
@@ -178,7 +178,7 @@ bindCostCalculator(
     if (invalid) {
       const priceInvalid = priceFields.some((input) => !input.validity.valid);
       error.textContent = priceInvalid
-        ? "Enter valid sandwich and coffee prices in the weekly plan."
+        ? "Enter a valid coffee price in the weekly plan."
         : invalid.validationMessage;
       error.hidden = false;
       for (const output of form.querySelectorAll("[data-batch-result]")) output.textContent = "—";
@@ -273,7 +273,7 @@ bindCostCalculator(
         const key = output.dataset.preorderResult;
         const value = model[key];
         if (key.startsWith("coffeeWeeks")) output.textContent = value === null ? "No coffee brewed" : `${value.toFixed(1)} weeks`;
-        else if (key === "sandwichPriceForTarget" && value === null) output.textContent = "No single-sandwich sales";
+        else if (key === "sandwichesNeededPerMorning") output.textContent = value === null ? "More than 48" : String(value);
         else if (key === "repeatSinglesForTarget" && value === null) output.textContent = "No margin on singles";
         else if (key === "weeklyHourly" && value === null) output.textContent = "No hours entered";
         else if (value === null) output.textContent = "More than 12 slots";
@@ -288,6 +288,16 @@ bindCostCalculator(
       for (const output of outputs) output.textContent = "—";
     }
   }
+
+  form.querySelector("#preorder-stretch").addEventListener("click", () => {
+    const morning = { sandwiches: 48, coffees: 19, bundles: 0, doubleBundleOrders: 0, extraBuns: 0, extraCoffees: 1, kitchenHours: 2.5, ownerHours: 4 };
+    const fields = { weekdays: 2, morningCapacity: 48, coffeePrice: 1.99, cashTarget: 700 };
+    for (const key of ["weekday", "saturday"]) {
+      for (const [name, value] of Object.entries(morning)) fields[`${key}-${name}`] = value;
+    }
+    for (const [name, value] of Object.entries(fields)) form.elements.namedItem(name).value = value;
+    form.dispatchEvent(new Event("input", { bubbles: true }));
+  });
 
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
@@ -335,7 +345,7 @@ bindCostCalculator(
     }
     status.hidden = true;
     error.hidden = !invalid;
-    error.textContent = invalid ? "Use 1–24 sandwiches, 0–120 other minutes and 1–60 minutes for each round." : "";
+    error.textContent = invalid ? "Use 1–48 sandwiches, 0–120 other minutes and 1–60 minutes for each round." : "";
   }
 
   for (const row of cases) {

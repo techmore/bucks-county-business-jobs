@@ -175,11 +175,11 @@ assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, setupCost: 100
 assert.throws(() => BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, savingWeeks: 0 }), /Weeks to save/);
 
 const smallBatch = BusinessModel.calculateBreakfastBatch({ kitchenHours: 2, ownerHours: 3.5, coffeeShare: 40 });
-assert.deepEqual(smallBatch.dozen, { coffees: 5, sales: 105.95, remaining: -58.28, hourly: -58.28 / 3.5 });
-assert.deepEqual(smallBatch.twoDozen, { coffees: 10, sales: 211.90, remaining: 18.95, hourly: 18.95 / 3.5 });
+assert.deepEqual(smallBatch.dozen, { coffees: 5, sales: 105.83, remaining: -58.39, hourly: -58.39 / 3.5 });
+assert.deepEqual(smallBatch.twoDozen, { coffees: 10, sales: 211.66, remaining: 18.72, hourly: 18.72 / 3.5 });
 assert.deepEqual(smallBatch.pairCoffee, { sale: 16, cost: 4.78, contribution: 11.22 });
 assert.deepEqual(smallBatch.twoPairs, { sale: 30, cost: 7.68, contribution: 22.32 });
-assert.equal(BusinessModel.calculateBreakfastBatch({ kitchenHours: 1, ownerHours: 3.5, coffeeShare: 40 }).twoDozen.remaining, 42.95);
+assert.equal(BusinessModel.calculateBreakfastBatch({ kitchenHours: 1, ownerHours: 3.5, coffeeShare: 40 }).twoDozen.remaining, 42.72);
 assert.deepEqual(BusinessModel.calculateMuffinPilot({ price: 2.75 }), {
   sold6: 2.55, extra6: -9.45, sold10: 13.22, extra10: 1.22, sold12: 18.56, extra12: 6.56
 });
@@ -215,6 +215,18 @@ assert.equal(ownerCash.weeklyHourly.toFixed(2), "26.23");
 assert.equal(ownerCash.afternoonMinimum, 4);
 assert.equal(BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekdays: 4 }).soldOutCash, 528.80);
 assert.equal(BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekdays: 4, sandwichPrice: 9.50 }).soldOutCash, 703.40);
+const stretchMorning = { sandwiches: 48, coffees: 19, extraCoffees: 1, kitchenHours: 2.5, ownerHours: 4 };
+const stretchPlan = {
+  ...ownerCashPlan, sandwichPrice: undefined, weekdays: 2, morningCapacity: 48,
+  weekday: stretchMorning, saturday: stretchMorning
+};
+const stretch = BusinessModel.calculatePreorderWeek(stretchPlan);
+assert.equal(stretch.morningSandwiches, 144);
+assert.equal(stretch.morningRevenue, 1263.99);
+assert.equal(stretch.morningRemaining, 740.01);
+assert.equal(stretch.sandwichesNeededPerMorning, 46);
+assert.equal(stretch.repeatOpenSlots, 48);
+assert.throws(() => BusinessModel.calculatePreorderWeek({ ...stretchPlan, morningCapacity: 47 }), /47 sandwich slots/);
 const unpaidOwnerHours = { ...morningPreorders, ownerHours: 5 };
 const longerDay = BusinessModel.calculatePreorderWeek({ ...ownerCashPlan, weekday: unpaidOwnerHours, saturday: unpaidOwnerHours });
 assert.equal(longerDay.morningRemaining, ownerCash.morningRemaining);
@@ -234,7 +246,7 @@ assert.equal(preorderResults.morningWaste, 8.05);
 assert.equal(preorderResults.morningCoffees, 45);
 assert.equal(preorderResults.morningBrewed, 50);
 assert.equal(preorderResults.cashTargetGap, 78.55);
-assert.equal(preorderResults.sandwichPriceForTarget, 8.74);
+assert.ok(preorderResults.sandwichesNeededPerMorning > 24);
 assert.equal(preorderResults.repeatOrders, 24);
 assert.equal(preorderResults.repeatRevenue, 720);
 assert.equal(preorderResults.repeatOpenSlots, 24);
@@ -278,7 +290,7 @@ assert.equal(extraWaste.afternoonMinimum, 10);
 assert.equal(extraWaste.afternoonMinimumWithoutCoffee, 11);
 const noCoffee = { sandwiches: 0, coffees: 0, kitchenHours: 0, ownerHours: 0 };
 assert.equal(BusinessModel.calculatePreorderWeek({ ...preorderWeek, weekdays: 0, saturday: noCoffee, afternoon: noCoffee }).coffeeWeeksWithAfternoon, null);
-assert.equal(BusinessModel.calculatePreorderWeek({ ...preorderWeek, weekdays: 0, saturday: noCoffee }).sandwichPriceForTarget, null);
+
 const pairMorning = { ...morningPreorders, bundles: 5 };
 const pairWeek = { ...preorderWeek, weekday: pairMorning, saturday: pairMorning };
 const bundleWithCoffee = BusinessModel.calculatePreorderWeek(pairWeek);

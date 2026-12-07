@@ -42,20 +42,20 @@
       <form id="breakfast-batch-form" class="batch-workbench" aria-labelledby="batch-compare-title">
         <div class="batch-heading">
           <h3 id="batch-compare-title">Can one morning make money?</h3>
-          <p><span data-batch-result="single.sale">$8.00</span> per sandwich · <span data-batch-result="coffeePrice">$1.99</span> per coffee</p>
+          <p><span data-batch-result="single.sale">$7.99</span> per sandwich · <span data-batch-result="coffeePrice">$1.99</span> per coffee</p>
         </div>
         <div class="batch-comparison" aria-live="polite">
           <article class="batch-case" data-batch-case="dozen" data-cash="gain">
             <h4>12 sandwiches sold</h4>
-            <strong class="batch-cash" data-batch-result="dozen.remaining">$29.22</strong>
+            <strong class="batch-cash" data-batch-result="dozen.remaining">$29.11</strong>
             <p>Cash for you after expenses</p>
-            <dl><div><dt>Sales</dt><dd data-batch-result="dozen.sales">$105.95</dd></div><div><dt>Paid coffees</dt><dd data-batch-result="dozen.coffees">5</dd></div><div><dt>Per owner-hour</dt><dd data-batch-result="dozen.hourly">$8.35</dd></div></dl>
+            <dl><div><dt>Sales</dt><dd data-batch-result="dozen.sales">$105.83</dd></div><div><dt>Paid coffees</dt><dd data-batch-result="dozen.coffees">5</dd></div><div><dt>Per owner-hour</dt><dd data-batch-result="dozen.hourly">$8.32</dd></div></dl>
           </article>
           <article class="batch-case" data-batch-case="twoDozen" data-cash="gain">
             <h4>24 sandwiches sold</h4>
-            <strong class="batch-cash" data-batch-result="twoDozen.remaining">$106.45</strong>
+            <strong class="batch-cash" data-batch-result="twoDozen.remaining">$106.22</strong>
             <p>Cash for you after expenses</p>
-            <dl><div><dt>Sales</dt><dd data-batch-result="twoDozen.sales">$211.90</dd></div><div><dt>Paid coffees</dt><dd data-batch-result="twoDozen.coffees">10</dd></div><div><dt>Per owner-hour</dt><dd data-batch-result="twoDozen.hourly">$30.41</dd></div></dl>
+            <dl><div><dt>Sales</dt><dd data-batch-result="twoDozen.sales">$211.66</dd></div><div><dt>Paid coffees</dt><dd data-batch-result="twoDozen.coffees">10</dd></div><div><dt>Per owner-hour</dt><dd data-batch-result="twoDozen.hourly">$30.35</dd></div></dl>
           </article>
         </div>
         <div class="batch-controls business-fields">
@@ -64,7 +64,7 @@
           <label>Paid coffee uptake (%) <input name="coffeeShare" type="number" min="0" max="100" step="1" value="40" required></label>
         </div>
         <p id="breakfast-batch-error" class="business-error" role="alert" hidden></p>
-        <p class="batch-caption">Uses Saturday’s hours and the prices in your <a href="#preorder-week-form">weekly plan</a>. This check assumes singles and prep to paid orders. Owner-hours show what you earn per hour. Use the weekly plan for bundles, waste, and overhead.</p>
+        <p class="batch-caption">Uses Saturday’s hours and the coffee price in your <a href="#preorder-week-form">weekly plan</a>. This check assumes singles and prep to paid orders. Owner-hours show what you earn per hour. Use the weekly plan for bundles, waste, and overhead.</p>
       </form>
       <div class="batch-operations">
         <div class="batch-ledger" aria-labelledby="batch-ledger-title">
@@ -72,8 +72,8 @@
           <table class="batch-order-table" aria-describedby="batch-cost-note">
             <thead><tr><th scope="col">One checkout</th><th scope="col">Sale</th><th scope="col">Direct cost</th><th scope="col">Left</th></tr></thead>
             <tbody>
-              <tr><th scope="row">One sandwich</th><td data-batch-result="single.sale">$8.00</td><td data-batch-result="single.cost">$2.01</td><td data-batch-result="single.contribution">$5.99</td></tr>
-              <tr><th scope="row">Sandwich + coffee</th><td data-batch-result="singleCoffee.sale">$9.99</td><td data-batch-result="singleCoffee.cost">$2.93</td><td data-batch-result="singleCoffee.contribution">$7.06</td></tr>
+              <tr><th scope="row">One sandwich</th><td data-batch-result="single.sale">$7.99</td><td data-batch-result="single.cost">$2.01</td><td data-batch-result="single.contribution">$5.98</td></tr>
+              <tr><th scope="row">Sandwich + coffee</th><td data-batch-result="singleCoffee.sale">$9.98</td><td data-batch-result="singleCoffee.cost">$2.93</td><td data-batch-result="singleCoffee.contribution">$7.05</td></tr>
               <tr><th scope="row">Two sandwiches</th><td>$15.00</td><td data-batch-result="pair.cost">$3.89</td><td data-batch-result="pair.contribution">$11.11</td></tr>
               <tr><th scope="row">Two + one coffee</th><td>$16.00</td><td data-batch-result="pairCoffee.cost">$4.78</td><td data-batch-result="pairCoffee.contribution">$11.22</td></tr>
               <tr><th scope="row">Two $15 pairs</th><td>$30.00</td><td data-batch-result="twoPairs.cost">$7.68</td><td data-batch-result="twoPairs.contribution">$22.32</td></tr>
@@ -112,7 +112,7 @@
       </section>
       <details class="batch-archive" id="bagel-test">
         <summary>Compare a bagel with the sourdough bun</summary>
-        <p>Try one bagel in place of the 46¢ bun with the same filling, wrapping, and $8 sandwich price. The 75¢ bagel is a planning assumption. Enter your cost per bagel to check the swap.</p>
+        <p>Try one bagel in place of the 46¢ bun with the same filling, wrapping, and $7.99 sandwich price. The 75¢ bagel is a planning assumption. Enter your cost per bagel to check the swap.</p>
         <form class="batch-add-on" id="bagel-test-form">
           <div class="business-fields">
             <label>Cost per bagel ($) <input type="number" name="bagelPrice" min="0" max="100" step="0.01" value="0.75" required></label>
@@ -120,7 +120,7 @@
           <p id="bagel-test-error" class="business-error" role="alert" hidden></p>
           <table class="business-scenario-table" aria-label="Bagel substitution costs">
             <tbody>
-              <tr><th scope="row">Direct cost per $8 bagel sandwich, including card fee</th><td data-bagel-result="singleCost">$2.30</td></tr>
+              <tr><th scope="row">Direct cost per $7.99 bagel sandwich, including card fee</th><td data-bagel-result="singleCost">$2.30</td></tr>
               <tr><th scope="row">Change in direct cost for 24 sandwiches</th><td data-bagel-result="batchChange">$6.96</td></tr>
             </tbody>
           </table>
@@ -180,7 +180,7 @@
       <form id="sandwich-timing-form" class="panel business-kitchen" aria-labelledby="sandwich-timing-title">
         <h3 id="sandwich-timing-title">How long will the griddle take?</h3>
         <div class="business-fields">
-          <label>Sandwiches to make <input name="sandwiches" type="number" min="1" max="24" step="1" value="24" required></label>
+          <label>Sandwiches to make <input name="sandwiches" type="number" min="1" max="48" step="1" value="24" required></label>
           <label>Other kitchen minutes <input name="setupMinutes" type="number" min="0" max="120" step="1" value="30" required></label>
         </div>
         <table class="business-scenario-table sandwich-timing-table">
@@ -196,30 +196,45 @@
         <p id="sandwich-timing-error" class="business-error" role="alert" hidden></p>
         <p id="sandwich-timing-status" role="status" hidden></p>
       </form>
+      <section class="panel" aria-labelledby="breakfast-volume-title">
+        <h3 id="breakfast-volume-title">Three mornings a week · goals at $7.99</h3>
+        <p><strong>48 sandwiches and 19 paid coffees per morning</strong> bring in $1,263.99 a week and leave $740.01 for you before personal taxes. That budgets 2½ kitchen hours each morning at $24/hour, one spare coffee pour per morning, and $0 in other weekly overhead.</p>
+        <ul>
+          <li><strong>Sales floor.</strong> With the same kitchen booking, 46 singles and 18 paid coffees each morning leave $700.92. At 40 singles and 16 coffees, you keep $586.89. Selling all 48 singles with zero paid coffees leaves $678.96.</li>
+          <li><strong>Cost ceiling.</strong> At sellout, there’s $40.01 a week for expenses beyond the modeled costs. Three kitchen hours per morning use $36 of that. Count utilities, insurance, and other overhead before committing to the schedule.</li>
+          <li><strong>Order mix.</strong> If every sandwich sells in a $16 pair with an included coffee and no extra paid coffees, a full 48 leaves $625.71 for the week. Track paid coffees and bundles separately at checkout.</li>
+          <li><strong>Capacity test.</strong> Start at 24 paid preorders. Move to 36 and then 48 when the previous batch sells out and you can bake, cook, pack, and clean up within the booked time. A 48-sandwich morning needs 48 baked buns and 96 eggs for the filling. Time the oven loads and griddle rounds, then offer timed pickup windows based on measured output.</li>
+        </ul>
+        <details>
+          <summary>Portioning 48 buns</summary>
+          <p>Use a gram scale and a stainless bench scraper. Test 85 g per bun with the filling. At that size, split 4,080 g of dough into four 1,020 g pieces. Cut each into 12, weigh and adjust each portion, then round and tray it for proofing. Keep the other portions covered while you work. Budget $35 before shipping and tax if you need both tools. <a href="https://www.webstaurantstore.com/taylor-te11ftp-11-lb-compact-5-1-4-x-5-1-4-stainless-steel-digital-portion-control-scale/608TE11FTP.html">Taylor gram scale</a> · <a href="https://www.katom.com/080-DSC2W.html">Winco bench scraper</a> · <a href="https://www.kingarthurbaking.com/blog/2019/08/21/how-to-make-hamburger-buns">King Arthur bun sizing</a></p>
+          <p>Time the dividing and rounding separately. Consider a powered or manual divider only if portioning is costing you bookable kitchen time and a test includes cleanup.</p>
+        </details>
+      </section>
       <details class="preorder-financials" id="preorder-financials">
-      <summary>Weekly sales and owner cash <span id="preorder-week-summary" class="planner-summary-value">$183.58 per week for you</span></summary>
+      <summary>Weekly sales and owner cash <span id="preorder-week-summary" class="planner-summary-value">$183.16 per week for you</span></summary>
       <form id="preorder-week-form" class="business-workspace" aria-labelledby="preorder-week-title">
         <section class="business-results" aria-labelledby="preorder-results-title">
           <h3 id="preorder-results-title">Mornings only · cash for you after expenses</h3>
           <p class="business-revenue" data-preorder-result="morningRemaining" aria-live="polite">$183.58</p>
           <dl>
-            <div><dt>Still needed to hit the weekly cash target</dt><dd data-preorder-result="cashTargetGap">$516.42</dd></div>
-            <div><dt>Cash if all 24 slots sell each morning</dt><dd data-preorder-result="soldOutCash">$211.52</dd></div>
-            <div><dt>Cash per owner-hour at these sales</dt><dd data-preorder-result="weeklyHourly">$26.23</dd></div>
+            <div><dt>Still needed to hit the weekly cash target</dt><dd data-preorder-result="cashTargetGap">$516.84</dd></div>
+            <div><dt>Cash if all morning slots sell</dt><dd data-preorder-result="soldOutCash">$211.06</dd></div>
+            <div><dt>Sandwiches needed per morning for your target</dt><dd data-preorder-result="sandwichesNeededPerMorning">More than 48</dd></div>
+            <div><dt>Cash per owner-hour at these sales</dt><dd data-preorder-result="weeklyHourly">$26.17</dd></div>
           </dl>
-          <p class="business-result-note">Cash for you is before personal taxes. The sellout case scales paid coffee to the same share of sandwiches and assumes zero unsold buns.</p>
+          <p class="business-result-note">Cash for you is before personal taxes. The sellout and target-volume estimates scale paid coffee with sandwich sales, keep the entered bundle counts where they fit, and assume zero unsold buns.</p>
           <details class="preorder-breakdown">
             <summary>View sales, costs, and coffee volume</summary>
             <dl>
-            <div><dt>Sales</dt><dd data-preorder-result="morningRevenue">$387.82</dd></div>
+            <div><dt>Sales</dt><dd data-preorder-result="morningRevenue">$387.38</dd></div>
             <div><dt>Ingredients and supplies for sales</dt><dd data-preorder-result="morningSupplies">$88.98</dd></div>
             <div><dt>Unsold buns and extra coffee</dt><dd data-preorder-result="morningWaste">$3.22</dd></div>
-            <div><dt>Payment fees</dt><dd data-preorder-result="morningFees">$16.04</dd></div>
+            <div><dt>Payment fees</dt><dd data-preorder-result="morningFees">$16.02</dd></div>
             <div><dt>Kitchen rental</dt><dd data-preorder-result="morningKitchen">$96.00</dd></div>
             <div><dt>Other weekly costs</dt><dd data-preorder-result="morningOverhead">$0.00</dd></div>
-            <div><dt>Single sandwich price needed to hit the target at these sales</dt><dd data-preorder-result="sandwichPriceForTarget">$20.10</dd></div>
-            <div><dt>Each weekday morning before shared costs</dt><dd data-preorder-result="weekdayRemaining">$91.79</dd></div>
-            <div><dt>Saturday morning before shared costs</dt><dd data-preorder-result="saturdayRemaining">$91.79</dd></div>
+            <div><dt>Each weekday morning before shared costs</dt><dd data-preorder-result="weekdayRemaining">$91.58</dd></div>
+            <div><dt>Saturday morning before shared costs</dt><dd data-preorder-result="saturdayRemaining">$91.58</dd></div>
             <div><dt>Sandwiches sold across all mornings</dt><dd data-preorder-result="morningSandwiches">44</dd></div>
             <div><dt>Estimated payment tickets across all mornings</dt><dd data-preorder-result="morningTickets">44</dd></div>
             <div><dt>Paid coffee sold across all mornings</dt><dd data-preorder-result="morningCoffees">18</dd></div>
@@ -232,35 +247,36 @@
           <details class="preorder-breakdown">
           <summary>What one afternoon adds</summary>
           <dl>
-            <div><dt>Extra cash for you after added expenses</dt><dd data-preorder-result="afternoonRemaining">$52.53</dd></div>
+            <div><dt>Extra cash for you after added expenses</dt><dd data-preorder-result="afternoonRemaining">$52.42</dd></div>
             <div><dt>Unsold buns and extra coffee included above</dt><dd data-preorder-result="afternoonWaste">$0.69</dd></div>
             <div><dt>Sandwiches needed with the entered coffee sales</dt><dd data-preorder-result="afternoonMinimum">4</dd></div>
             <div><dt>Sandwiches needed with zero paid coffee sales</dt><dd data-preorder-result="afternoonMinimumWithoutCoffee">5</dd></div>
             <div><dt>Time to use a 5 lb bag with the afternoon</dt><dd data-preorder-result="coffeeWeeksWithAfternoon">4.8 weeks</dd></div>
-            <div class="business-result-total"><dt>Weekly cash with the afternoon</dt><dd data-preorder-result="withAfternoon">$236.11</dd></div>
+            <div class="business-result-total"><dt>Weekly cash with the afternoon</dt><dd data-preorder-result="withAfternoon">$235.58</dd></div>
           </dl>
           <p class="business-result-note">Both afternoon thresholds use the entered bundles up to the number the sandwich count allows, plus any unsold buns and extra pours. Included bundle coffee still has a cost when no coffee is sold separately.</p>
           </details>
         </section>
         <div class="panel business-inputs preorder-inputs">
           <fieldset class="business-fields">
-            <legend>Schedule and prices</legend>
+            <legend>Schedule and prices · $7.99 per single sandwich</legend>
             <label>Weekday mornings open <input name="weekdays" type="number" min="0" max="5" step="1" value="1" required></label>
             <label>Other weekly costs ($) <input name="weeklyOverhead" type="number" min="0" max="10000" step="0.01" value="0" required></label>
-            <label>Sandwich ($) <input name="sandwichPrice" type="number" min="0" max="100" step="0.01" value="8.00" required></label>
+            <label>Sandwich slots per morning <input name="morningCapacity" type="number" min="1" max="48" step="1" value="24" required></label>
             <label>Coffee ($) <input name="coffeePrice" type="number" min="0" max="100" step="0.01" value="1.99" required></label>
             <label>Two-sandwich bundle ($) <input name="bundlePrice" type="number" min="0" max="200" step="0.01" value="16.00" required></label>
             <label>Coffees included per bundle <input name="bundleCoffee" type="number" min="0" max="2" step="1" value="1" required></label>
             <label>Weekly cash target for you ($) <input name="cashTarget" type="number" min="0" max="10000" step="0.01" value="700" required></label>
           </fieldset>
+          <button id="preorder-stretch" type="button">Load 48 × 3 morning plan</button>
           <details class="preorder-options">
             <summary>Weekday orders and hours</summary>
           <fieldset class="business-fields" data-preorder-shift="weekday">
-            <legend>Each weekday morning · 24 slots</legend>
-            <label>Sandwiches sold <input name="weekday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
-            <label>Paid coffees sold <input name="weekday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
-            <label>Two-sandwich bundles sold <input name="weekday-bundles" type="number" min="0" max="12" step="1" value="0" required></label>
-            <label>Orders combining two bundles <input name="weekday-doubleBundleOrders" type="number" min="0" max="6" step="1" value="0" required></label>
+            <legend>Each weekday morning</legend>
+            <label>Sandwiches sold <input name="weekday-sandwiches" type="number" min="0" max="48" step="1" value="22" required></label>
+            <label>Paid coffees sold <input name="weekday-coffees" type="number" min="0" max="48" step="1" value="9" required></label>
+            <label>Two-sandwich bundles sold <input name="weekday-bundles" type="number" min="0" max="24" step="1" value="0" required></label>
+            <label>Orders combining two bundles <input name="weekday-doubleBundleOrders" type="number" min="0" max="12" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="weekday-extraBuns" type="number" min="0" max="24" step="1" value="2" required></label>
             <label>Extra coffee pours brewed <input name="weekday-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Kitchen hours <input name="weekday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
@@ -270,11 +286,11 @@
           <details class="preorder-options">
             <summary>Saturday orders and hours</summary>
           <fieldset class="business-fields" data-preorder-shift="saturday">
-            <legend>Saturday morning · 24 slots</legend>
-            <label>Sandwiches sold <input name="saturday-sandwiches" type="number" min="0" max="24" step="1" value="22" required></label>
-            <label>Paid coffees sold <input name="saturday-coffees" type="number" min="0" max="24" step="1" value="9" required></label>
-            <label>Two-sandwich bundles sold <input name="saturday-bundles" type="number" min="0" max="12" step="1" value="0" required></label>
-            <label>Orders combining two bundles <input name="saturday-doubleBundleOrders" type="number" min="0" max="6" step="1" value="0" required></label>
+            <legend>Saturday morning</legend>
+            <label>Sandwiches sold <input name="saturday-sandwiches" type="number" min="0" max="48" step="1" value="22" required></label>
+            <label>Paid coffees sold <input name="saturday-coffees" type="number" min="0" max="48" step="1" value="9" required></label>
+            <label>Two-sandwich bundles sold <input name="saturday-bundles" type="number" min="0" max="24" step="1" value="0" required></label>
+            <label>Orders combining two bundles <input name="saturday-doubleBundleOrders" type="number" min="0" max="12" step="1" value="0" required></label>
             <label>Unsold buns baked <input name="saturday-extraBuns" type="number" min="0" max="24" step="1" value="2" required></label>
             <label>Extra coffee pours brewed <input name="saturday-extraCoffees" type="number" min="0" max="64" step="1" value="1" required></label>
             <label>Kitchen hours <input name="saturday-kitchenHours" type="number" min="0" max="24" step="any" value="2" required></label>
@@ -319,7 +335,7 @@
               <tr><th scope="row">Singles needed to reach the weekly cash target</th><td data-preorder-result="repeatSinglesForTarget">89</td></tr>
             </tbody>
           </table>
-          <p>Spread repeat orders across the open mornings and cap each morning at six four-sandwich orders. Keep a paid order count by pickup day to catch a Saturday rush before it exceeds the oven’s capacity.</p>
+          <p>Spread repeat orders across the open mornings and cap each morning based on four sandwich slots per family order. Keep a paid order count by pickup day to catch a Saturday rush before it exceeds the oven’s capacity.</p>
         </details>
       </form>
       </details>
