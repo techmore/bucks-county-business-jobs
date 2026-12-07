@@ -85,6 +85,69 @@
     };
   }
 
+  function calculateSandwich({
+    flourBagPrice, flourBagPounds, flourGramsPerBun, otherBunCost,
+    eggPackPrice, eggsPerPack, sausagePackPrice, linksPerPack, butterCost, wrapAndPayment
+  }) {
+    number(flourBagPounds, "Flour bag weight", 0.01);
+    number(flourGramsPerBun, "Flour per bun", 1);
+    count(eggsPerPack, "Eggs per carton", 1);
+    count(linksPerPack, "Links per package", 1);
+
+    const flour = Math.round(cents(flourBagPrice, "Flour bag price") * flourGramsPerBun / (flourBagPounds * 453.59237));
+    const bun = flour + cents(otherBunCost, "Other bun ingredients");
+    const eggs = Math.round(cents(eggPackPrice, "Egg carton price") * 2 / eggsPerPack);
+    const sausage = Math.round(cents(sausagePackPrice, "Sausage package price") / linksPerPack / 2);
+    const ingredients = bun + eggs + sausage + cents(butterCost, "Toasting butter");
+    const sandwich = ingredients + cents(wrapAndPayment, "Wrapper and payment");
+    if (!Number.isSafeInteger(sandwich * 24)) throw new RangeError("The sandwich costs are too large.");
+
+    return {
+      flour: flour / 100,
+      bun: bun / 100,
+      eggs: eggs / 100,
+      sausage: sausage / 100,
+      sandwich: sandwich / 100,
+      dozen: sandwich * 12 / 100,
+      twoDozen: sandwich * 24 / 100,
+      dozenIngredients: ingredients * 12 / 100,
+      twoDozenIngredients: ingredients * 24 / 100
+    };
+  }
+
+  function calculateOvenUpgrade({
+    ovenPrice, setupCost, savingWeeks, stopsPerWeek, ordersPerStop,
+    orderContribution, weeklyFixedCosts, weeklyOwnerPay
+  }) {
+    const total = cents(ovenPrice, "Oven price") + cents(setupCost, "Setup cost");
+    const contribution = cents(orderContribution, "Contribution per order", 0.01);
+    const fixedCosts = cents(weeklyFixedCosts, "Weekly fixed costs") + cents(weeklyOwnerPay, "Weekly owner pay");
+    count(savingWeeks, "Weeks to save", 1);
+    count(stopsPerWeek, "Stops per week", 1);
+    count(ordersPerStop, "Expected orders per stop");
+
+    const weeklyOrders = stopsPerWeek * ordersPerStop;
+    const weeklyContribution = weeklyOrders * contribution;
+    const weeklyReserve = Math.ceil(total / savingWeeks);
+    const weeklyTarget = fixedCosts + weeklyReserve;
+    if (![total, weeklyOrders, weeklyContribution, weeklyTarget].every(Number.isSafeInteger)) {
+      throw new RangeError("The upgrade totals are too large.");
+    }
+    const availableCash = weeklyContribution - fixedCosts;
+    const requiredOrders = breakEven(weeklyTarget, contribution);
+
+    return {
+      total: total / 100,
+      weeklyReserve: weeklyReserve / 100,
+      perStopReserve: Math.ceil(weeklyReserve / stopsPerWeek) / 100,
+      perOrderReserve: weeklyOrders ? Math.ceil(weeklyReserve / weeklyOrders) / 100 : null,
+      requiredOrders,
+      requiredOrdersPerStop: Math.ceil(requiredOrders / stopsPerWeek),
+      cashAfterReserve: (weeklyContribution - weeklyTarget) / 100,
+      weeksAtFullSurplus: breakEven(total, availableCash)
+    };
+  }
+
   function calculateCoffee({
     servingsBrewed, servingsSold, servingOunces, gramsPerServing,
     bagPrice, bagPounds, servingSupplies, standalonePrice, equipmentCost
@@ -121,7 +184,7 @@
     };
   }
 
-  const BusinessModel = { calculate, calculateCoffee };
+  const BusinessModel = { calculate, calculateCoffee, calculateSandwich, calculateOvenUpgrade };
   if (typeof module === "object" && module.exports) module.exports = BusinessModel;
   else root.BusinessModel = BusinessModel;
 })(globalThis);

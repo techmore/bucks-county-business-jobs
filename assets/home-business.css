@@ -4,7 +4,8 @@
   padding: 26px 20px 64px;
 }
 
-.business-planner section[id] {
+.business-planner section[id],
+#sandwich-cost-form {
   scroll-margin-top: 150px;
 }
 
@@ -255,11 +256,37 @@
   font-size: 0.85rem;
 }
 
-#coffee-model-form {
+.business-scenario-table {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.business-scenario-table caption {
+  margin-bottom: 8px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.business-scenario-table th,
+.business-scenario-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.business-scenario-table th:first-child {
+  text-align: left;
+}
+
+#coffee-model-form,
+#sandwich-cost-form {
   margin-top: 16px;
 }
 
-.business-kitchen + .business-kitchen {
+.business-kitchen + .business-kitchen,
+#sandwich-cost-form + .business-kitchen {
   margin-top: 14px;
 }
 

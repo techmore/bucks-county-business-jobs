@@ -8,7 +8,7 @@
     dinner: { price: 42, unitsPerSession: 18, sessions: 4, unitCost: 16, monthlyOverhead: 150, hoursPerSession: 7, ownerHourlyRate: 25, rentalPerHour: 25, rentedHoursPerSession: 4 },
     sandwich: { price: 8, unitsPerSession: 47, sessions: 8, unitCost: 4.13, monthlyOverhead: 150, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 4 },
     route: { price: 9, unitsPerSession: 28, unsoldPerSession: 2, sessions: 8, unitCost: 4.75, monthlyOverhead: 250, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 3 },
-    valueBreakfast: { price: 5.99, unitsPerSession: 42, unsoldPerSession: 1, sessions: 8, unitCost: 2.7, monthlyOverhead: 250, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 3 },
+    valueBreakfast: { price: 5.99, unitsPerSession: 42, unsoldPerSession: 1, sessions: 8, unitCost: 2.22, monthlyOverhead: 250, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 3 },
     hashbrown: { price: 10, unitsPerSession: 25, unsoldPerSession: 2, sessions: 8, unitCost: 3.75, monthlyOverhead: 250, hoursPerSession: 5, ownerHourlyRate: 25, rentalPerHour: 24, rentedHoursPerSession: 3 },
     hosting: { price: 99, unitsPerSession: 1, sessions: 31, unitCost: 12, monthlyOverhead: 80, hoursPerSession: 2, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 },
     website: { price: 300, unitsPerSession: 1, sessions: 10, unitCost: 12, monthlyOverhead: 80, hoursPerSession: 3, ownerHourlyRate: 25, rentalPerHour: 0, rentedHoursPerSession: 0 }
@@ -86,13 +86,10 @@
   render();
 })();
 
-(() => {
-  const form = document.querySelector("#coffee-model-form");
-  const error = document.querySelector("#coffee-model-error");
-  const resultFields = form.querySelectorAll("[data-coffee-result]");
+function bindCostCalculator(form, error, resultAttribute, calculate, amountKeys = []) {
+  const resultFields = form.querySelectorAll(`[${resultAttribute}]`);
   const amounts = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-  const moneyFields = new Set(["batchCost", "costPerCup", "standaloneContribution"]);
 
   function render() {
     const inputs = [...form.querySelectorAll("input")];
@@ -101,13 +98,13 @@
       if (invalid) {
         throw new RangeError(`${invalid.closest("label").textContent.trim()}. ${invalid.validationMessage}`);
       }
-      const model = BusinessModel.calculateCoffee(
+      const model = calculate(
         Object.fromEntries(inputs.map((input) => [input.name, input.valueAsNumber]))
       );
       for (const field of resultFields) {
-        const key = field.dataset.coffeeResult;
+        const key = field.getAttribute(resultAttribute);
         const value = model[key];
-        field.textContent = value === null ? "—" : (moneyFields.has(key) ? dollars : amounts).format(value);
+        field.textContent = value === null ? "—" : (amountKeys.includes(key) ? amounts : dollars).format(value);
       }
       error.hidden = true;
     } catch (problem) {
@@ -120,4 +117,25 @@
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
   render();
-})();
+}
+
+bindCostCalculator(
+  document.querySelector("#sandwich-cost-form"),
+  document.querySelector("#sandwich-cost-error"),
+  "data-sandwich-result",
+  BusinessModel.calculateSandwich
+);
+bindCostCalculator(
+  document.querySelector("#coffee-model-form"),
+  document.querySelector("#coffee-model-error"),
+  "data-coffee-result",
+  BusinessModel.calculateCoffee,
+  ["brewOunces", "brewLiters", "groundsGrams", "recoveryCups"]
+);
+bindCostCalculator(
+  document.querySelector("#oven-upgrade-form"),
+  document.querySelector("#oven-upgrade-error"),
+  "data-upgrade-result",
+  BusinessModel.calculateOvenUpgrade,
+  ["requiredOrders", "requiredOrdersPerStop", "weeksAtFullSurplus"]
+);

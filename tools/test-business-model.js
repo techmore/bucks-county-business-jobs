@@ -91,11 +91,11 @@ assert.equal(hashbrownCombo.cashRemaining, 364);
 assert.equal(hashbrownCombo.monthlyUnsold, 16);
 
 const valueBreakfastInputs = { ...route, target: 2000, price: 5.99, sessions: 8,
-  unitsPerSession: 42, unsoldPerSession: 1, unitCost: 2.7 };
+  unitsPerSession: 42, unsoldPerSession: 1, unitCost: 2.22 };
 const valueBreakfast = BusinessModel.calculate(valueBreakfastInputs);
 assert.equal(valueBreakfast.revenue, 2012.64);
 assert.equal(valueBreakfast.requiredPerSession, 42);
-assert.equal(valueBreakfast.cashRemaining, 257.84);
+assert.equal(valueBreakfast.cashRemaining, 422.96);
 assert.equal(BusinessModel.calculate({ ...valueBreakfastInputs, unitCost: 3.09 }).cashRemaining, 123.68);
 assert.equal(BusinessModel.calculate({ ...valueBreakfastInputs, unitCost: 3.04 }).cashRemaining, 140.88);
 
@@ -136,6 +136,40 @@ assert.equal(coffee.recoveryCups, 56);
 assert.equal(BusinessModel.calculateCoffee({ ...coffeeInputs, servingsSold: 0 }).costPerCup, null);
 assert.equal(BusinessModel.calculateCoffee({ ...coffeeInputs, standalonePrice: 0.50 }).recoveryCups, null);
 assert.throws(() => BusinessModel.calculateCoffee({ ...coffeeInputs, servingsSold: 25 }), /exceed cups brewed/);
+
+const sandwichCosts = {
+  flourBagPrice: 11.34, flourBagPounds: 12, flourGramsPerBun: 55, otherBunCost: 0.24,
+  eggPackPrice: 10.66, eggsPerPack: 60, sausagePackPrice: 4.59, linksPerPack: 5,
+  butterCost: 0.05, wrapAndPayment: 0.40
+};
+assert.deepEqual(BusinessModel.calculateSandwich(sandwichCosts), {
+  flour: 0.11, bun: 0.35, eggs: 0.36, sausage: 0.46, sandwich: 1.62,
+  dozen: 19.44, twoDozen: 38.88, dozenIngredients: 14.64, twoDozenIngredients: 29.28
+});
+assert.equal(BusinessModel.calculateSandwich({ ...sandwichCosts, eggPackPrice: 8.96, eggsPerPack: 24 }).sandwich, 2.01);
+assert.equal(BusinessModel.calculateSandwich({ ...sandwichCosts, sausagePackPrice: 17.01, linksPerPack: 20 }).sausage, 0.43);
+assert.throws(() => BusinessModel.calculateSandwich({ ...sandwichCosts, linksPerPack: 0 }), /Links per package/);
+
+const pilotCoffee = BusinessModel.calculateCoffee({ ...coffeeInputs, bagPrice: 70, bagPounds: 5 });
+assert.equal(pilotCoffee.batchCost, 17.53);
+assert.equal(pilotCoffee.costPerCup.toFixed(2), "0.83");
+assert.equal(pilotCoffee.recoveryCups, 69);
+
+const ovenUpgrade = {
+  ovenPrice: 518.99, setupCost: 0, savingWeeks: 8, stopsPerWeek: 2, ordersPerStop: 42,
+  orderContribution: 3.75, weeklyFixedCosts: 209.74, weeklyOwnerPay: 0
+};
+assert.deepEqual(BusinessModel.calculateOvenUpgrade(ovenUpgrade), {
+  total: 518.99, weeklyReserve: 64.88, perStopReserve: 32.44, perOrderReserve: 0.78,
+  requiredOrders: 74, requiredOrdersPerStop: 37, cashAfterReserve: 40.38, weeksAtFullSurplus: 5
+});
+const ownerPay = BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, weeklyOwnerPay: 250 });
+assert.equal(ownerPay.requiredOrdersPerStop, 70);
+assert.equal(ownerPay.cashAfterReserve, -209.62);
+assert.equal(ownerPay.weeksAtFullSurplus, null);
+assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, ordersPerStop: 0 }).perOrderReserve, null);
+assert.equal(BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, setupCost: 100 }).weeklyReserve, 77.38);
+assert.throws(() => BusinessModel.calculateOvenUpgrade({ ...ovenUpgrade, savingWeeks: 0 }), /Weeks to save/);
 
 const browser = vm.createContext({});
 vm.runInContext(fs.readFileSync(require.resolve("../assets/business-model"), "utf8"), browser);
