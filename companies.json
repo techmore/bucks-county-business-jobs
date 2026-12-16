@@ -102134,7 +102134,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://www.franconispizza.net/Welcome.tpl?action=nc&from=Top125",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "no_online_info",
     "established": false,
     "established_employer": false,
@@ -102244,7 +102244,8 @@
     "founded_label": "Founded in 1858 (per their website)",
     "founded_note": "\"…Church (Christ Church) at Cowpath and Church Roads, established in the 1750s Leidy’s Church on Cherry Lane, established in 1858, following construction of a schoolhouse and cemetery A Rural Setting with City Access…\"",
     "founded_source_url": "https://www.franconiatownship.org/details/township-history/",
-    "phone": "(215) 723-1137"
+    "phone": "(215) 723-1137",
+    "hiring_fetch_failed": "2026-12-16"
   },
   {
     "name": "Franconia Township Police Station",
@@ -102280,7 +102281,8 @@
     "founded_label": "Founded in 1971 (per their website)",
     "founded_note": "\"…Agencies in Pennsylvania. On May 14, 2018, Chief Joseph Kozeniewski retired from our Police Department after serving this community and our County since 1971. Our present Chief of Police, Michael L. Martin was sworn in on May 10, 2018. Chief…\"",
     "founded_source_url": "https://www.franconiatownship.org/township-basics/public-safety/police.aspx",
-    "phone": "(215) 723-6778"
+    "phone": "(215) 723-6778",
+    "hiring_fetch_failed": "2026-12-16"
   },
   {
     "name": "Frank Auto Repair",
@@ -102836,9 +102838,9 @@
     "hiring_signal": "hiring_possible",
     "hiring_confidence": 0.6,
     "hiring_evidence_url": "https://www.fredastaire.com/huntingdon-valley/careers/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "hiring",
-    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 checks",
+    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 and Dec 2026 checks",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
@@ -102958,7 +102960,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://www.nissanofdoylestown.com/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "no_online_info",
     "established": false,
     "established_employer": false,
@@ -102987,7 +102989,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://www.fredbeanssubaru.com/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "no_online_info",
     "established": false,
     "established_employer": false,
@@ -103016,7 +103018,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://www.vwofdoylestown.com/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "no_online_info",
     "established": false,
     "established_employer": false,
@@ -103048,7 +103050,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://fredeisenleather.com/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
@@ -103076,7 +103078,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://www.fredjmoyer.com/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "no_online_info",
     "founded_year": 1910,
     "founded_source": "website",
@@ -103099,7 +103101,7 @@
     "longitude": -75.4882805,
     "address": "411 State Avenue, Emmaus, PA, 18049",
     "total_employees": null,
-    "hiring": false,
+    "hiring": true,
     "years_in_business": null,
     "best_places_score": null,
     "onboarding_note": null,
@@ -103110,12 +103112,12 @@
     "source_name": "OpenStreetMap Overpass business candidate import",
     "source_url": "https://www.openstreetmap.org/way/1272912305",
     "data_status": "needs-website-audit",
-    "hiring_signal": "careers_page_found",
-    "hiring_confidence": 0.45,
+    "hiring_signal": "hiring_possible",
+    "hiring_confidence": 0.6,
     "hiring_evidence_url": "https://www.fredsaracino.com/jobs",
-    "hiring_last_checked": "2026-11-17",
-    "hiring_status": "careers_page",
-    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 checks",
+    "hiring_last_checked": "2026-12-16",
+    "hiring_status": "hiring",
+    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 and Dec 2026 checks",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
@@ -103375,8 +103377,8 @@
     "hiring_signal": "hiring_possible",
     "hiring_confidence": 0.6,
     "hiring_evidence_url": "https://fishermansmark.org/employment-opportunities/",
-    "hiring_last_checked": "2026-11-17",
-    "hiring_track": "Openings or a careers page seen in Nov 2026 checks",
+    "hiring_last_checked": "2026-12-16",
+    "hiring_track": "Openings or a careers page seen in Nov 2026 and Dec 2026 checks",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
@@ -103406,9 +103408,9 @@
     "hiring_signal": "hiring_likely",
     "hiring_confidence": 0.85,
     "hiring_evidence_url": "https://www.freewillbrewing.com/jobs",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "hiring",
-    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 checks",
+    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 and Dec 2026 checks",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
@@ -103438,9 +103440,9 @@
     "hiring_signal": "hiring_likely",
     "hiring_confidence": 0.85,
     "hiring_evidence_url": "https://www.freewillbrewing.com/jobs",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "hiring",
-    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 checks",
+    "hiring_track": "Openings or a careers page seen in May 2026 and Nov 2026 and Dec 2026 checks",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
@@ -103470,14 +103472,14 @@
     "hiring_signal": "hiring_possible",
     "hiring_confidence": 0.6,
     "hiring_evidence_url": "https://peddlersvillage.com/careers/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "shared_site",
-    "hiring_note": "The careers page found is Peddler's Village's, not this business's own. Ask the business directly.",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
       "peddlers-village-free-will-brewing-taproom"
-    ]
+    ],
+    "hiring_note": "The careers page found is Peddler's Village's, not this business's own. Ask the business directly."
   },
   {
     "name": "Freedom Financial Resources",
@@ -103711,7 +103713,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://freeshopambler.com/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "no_online_info",
     "established": false,
     "established_employer": false,
@@ -103851,8 +103853,8 @@
     "hiring_signal": "careers_page_found",
     "hiring_confidence": 0.45,
     "hiring_evidence_url": "https://frenchtownboro.com/job-postings/",
-    "hiring_last_checked": "2026-11-17",
-    "hiring_track": "Openings or a careers page seen in Nov 2026 checks",
+    "hiring_last_checked": "2026-12-16",
+    "hiring_track": "Openings or a careers page seen in Nov 2026 and Dec 2026 checks",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
@@ -103906,7 +103908,7 @@
     "hiring_signal": "unknown",
     "hiring_confidence": 0.25,
     "hiring_evidence_url": "https://tools.usps.com/locations/home.htm?location=1364159",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "no_online_info",
     "established": false,
     "established_employer": false,
@@ -103963,14 +103965,14 @@
     "hiring_signal": "hiring_possible",
     "hiring_confidence": 0.6,
     "hiring_evidence_url": "https://peddlersvillage.com/careers/",
-    "hiring_last_checked": "2026-11-17",
+    "hiring_last_checked": "2026-12-16",
     "hiring_status": "shared_site",
-    "hiring_note": "The careers page found is Peddler's Village's, not this business's own. Ask the business directly.",
     "established": false,
     "established_employer": false,
     "previous_slugs": [
       "peddlers-village-frescafe-food-company"
-    ]
+    ],
+    "hiring_note": "The careers page found is Peddler's Village's, not this business's own. Ask the business directly."
   },
   {
     "name": "Fresenius Kidney Care",
